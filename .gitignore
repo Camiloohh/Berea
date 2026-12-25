@@ -1,0 +1,15 @@
+node_modules
+dist
+.wrangler
+data/raw
+.dev.vars
+*.log
+test-results
+
+# Se genera con npm run data (son cientos de MB)
+public/bible
+
+# Claves que nunca deben subirse
+.env*
+client_secret*.json
+*.pem

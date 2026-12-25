@@ -1,0 +1,8 @@
+# Copia este archivo como .dev.vars para desarrollo local.
+# En producción se guardan con: npx wrangler secret put NOMBRE
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+# Correos con permiso de moderación, separados por comas
+MOD_EMAILS=
+# Acceso de prueba sin Google. Solo funciona en localhost.
+DEV_LOGIN=1

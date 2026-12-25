@@ -1,0 +1,34 @@
+{
+  "name": "berea",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "db:local": "wrangler d1 migrations apply berea --local",
+    "db:remote": "wrangler d1 migrations apply berea --remote",
+    "dev": "node scripts/dev.mjs",
+    "check": "tsc --noEmit && tsc --noEmit -p tsconfig.worker.json",
+    "build": "npm run check && vite build",
+    "preview": "npm run build && wrangler dev",
+    "test": "vitest run --environment node",
+    "test:api": "node tests/api.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "test:ui": "node tests/ui.mjs",
+    "test:perf": "node tests/perf.mjs"
+  },
+  "dependencies": {
+    "hono": "^5.0.5",
+    "solid-js": "^1.9.21"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/node": "latest",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-solid": "^2.11.17",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

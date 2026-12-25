@@ -1,0 +1,519 @@
+# Orígenes de las palabras principales, escritos para Berea. Tres líneas por palabra: número de Strong, español, inglés.
+# Las citas se convierten en enlaces solas; `npm test` avisa si un versículo citado no contiene la palabra.
+# Regla de la casa: separar lo seguro de lo probable, y el origen de una palabra de su sentido en cada pasaje.
+
+H1 av
+Una de las palabras más antiguas y comunes a las lenguas semíticas; imita el habla de un niño, como «papá». De ella viene el arameo «abba» de Marcos 14:36.
+One of the oldest words shared by the Semitic languages; it echoes a child’s speech, like “papa”. The Aramaic “abba” of Mark 14:36 comes from it.
+
+H85 Abraham
+Dios cambia «Abram» (padre enaltecido) por «Abraham» y lo explica por el parecido con «padre de multitud» en Génesis 17:5. Es un juego de sonidos con un propósito: el nombre lleva dentro la promesa.
+God changes “Abram” (exalted father) to “Abraham” and explains it by its likeness to “father of a multitude” in Genesis 17:5. It is wordplay with a purpose: the name carries the promise.
+
+H120 adam
+Suena como «adamá», la tierra o el suelo cultivable, y el relato juega con ello: Dios forma al hombre del polvo de la tierra en Génesis 2:7. Es a la vez el nombre de Adán y la palabra corriente para «ser humano», como en Salmos 8:4.
+It sounds like “adamah”, the soil, and the story plays on it: God forms the man from the dust of the ground in Genesis 2:7. It is both Adam’s name and the everyday word for “human being”, as in Psalm 8:4.
+
+H136 adonay
+De «adón», señor o dueño, con una terminación que se usa solo para Dios. Así lo llama Abram en Génesis 15:2. Por respeto, los judíos leen «Adonay» en voz alta donde está escrito el Nombre divino; de ahí que muchas Biblias pongan «Señor».
+From “adon”, lord or master, with an ending used only for God. Abram calls him this in Genesis 15:2. Out of reverence Jews read “Adonai” aloud where the divine Name is written; that is why many Bibles print “Lord”.
+
+H157 ahav
+El verbo general para amar: sirve para el amor de un padre, de unos esposos, de un amigo y de Dios. Su raíz no tiene una etimología segura. En Deuteronomio 6:5 amar a Dios es algo que se manda, no solo algo que se siente.
+The general verb for loving: it covers a father’s love, a husband’s and wife’s, a friend’s and God’s. Its root has no certain etymology. In Deuteronomy 6:5 loving God is something commanded, not only something felt.
+
+H410 el
+Palabra semítica muy antigua para «dios»; a menudo se relaciona con la idea de fuerza o poder, aunque no es seguro. Con ella se presenta Dios a Moisés en Éxodo 34:6, y forma parte de muchos nombres: Israel, Daniel, Betel, Emanuel.
+A very old Semitic word for “god”; it is often linked with the idea of strength or power, though this is not certain. God uses it as he passes before Moses in Exodus 34:6, and it is part of many names: Israel, Daniel, Bethel, Immanuel.
+
+H430 elohim
+Tiene forma de plural, pero cuando habla del Dios de Israel lleva el verbo en singular, como en Génesis 1:1. Suele explicarse como un plural de grandeza o plenitud. También puede referirse a los dioses de otros pueblos, como en Éxodo 20:3.
+Its form is plural, but when it speaks of Israel’s God it takes a singular verb, as in Genesis 1:1. It is usually explained as a plural of majesty or fullness. It can also mean the gods of other nations, as in Exodus 20:3.
+
+H530 emunah
+De la raíz «aman», ser firme o digno de confianza, la misma de «amén». Más que una creencia es firmeza y fidelidad: en Éxodo 17:12 describe las manos de Moisés, que se mantuvieron firmes, y en Habacuc 2:4 el modo de vivir del justo.
+From the root “aman”, to be firm or trustworthy, the same as “amen”. More than a belief it is steadiness and faithfulness: in Exodus 17:12 it describes Moses’ hands, which stayed steady, and in Habakkuk 2:4 the way the righteous live.
+
+H539 aman
+Su idea básica es ser firme, sostener. En la forma que significa «creer» es apoyarse en alguien a quien se considera firme: Abram le creyó a Dios en Génesis 15:6.
+Its basic idea is to be firm, to support. In the form that means “believe” it is leaning on someone held to be firm: Abram believed God in Genesis 15:6.
+
+H543 amen
+De la raíz «aman», ser firme. Decir «amén» es responder «así es» y hacer propio lo que se acaba de oír, como hace todo el pueblo en Nehemías 8:6.
+From the root “aman”, to be firm. To say “amen” is to answer “so it is” and make what was just heard one’s own, as all the people do in Nehemiah 8:6.
+
+H571 emet
+Contracción de una forma de «aman», ser firme. Por eso la verdad en hebreo no es solo exactitud: es aquello en lo que uno puede apoyarse. Aparece junto a «jésed», el amor fiel, en Éxodo 34:6.
+A contraction of a form of “aman”, to be firm. So truth in Hebrew is not only accuracy: it is what you can lean on. It stands beside “chesed”, faithful love, in Exodus 34:6.
+
+H1254 bara
+Crear. En su forma simple el Antiguo Testamento la usa solo con Dios como sujeto, y nunca menciona de qué material se sirve. Abre la Biblia en Génesis 1:1 y vuelve en la oración de Salmos 51:10.
+To create. In its simple form the Old Testament uses it only with God as the subject, and never names the material used. It opens the Bible in Genesis 1:1 and returns in the prayer of Psalm 51:10.
+
+H1285 berit
+Pacto o alianza. Su origen se discute: se ha relacionado con una palabra acadia para «lazo» o «atadura». En hebreo un pacto no se «firma», se «corta», por los animales partidos en la ceremonia de Génesis 15:18.
+Covenant. Its origin is debated: it has been linked with an Akkadian word for “bond” or “fetter”. In Hebrew a covenant is not “signed” but “cut”, after the animals divided in the ceremony of Genesis 15:18.
+
+H1288 barak
+Bendecir. Tiene las mismas letras que «rodilla» (bérek), y en algunos textos significa arrodillarse, como en Salmos 95:6; si ambas ideas vienen de un mismo origen se discute. En Números 6:24 abre la bendición sacerdotal.
+To bless. It has the same letters as “knee” (berek), and in some texts it means to kneel, as in Psalm 95:6; whether both ideas share one origin is debated. In Numbers 6:24 it opens the priestly blessing.
+
+H1350 gaal
+Actuar como pariente cercano: rescatar la tierra, la libertad o el nombre de un familiar que no puede hacerlo por sí mismo. Es lo que hace Booz en Rut 4:4, y Job llama así a Dios en Job 19:25: «mi Redentor».
+To act as next of kin: to buy back the land, freedom or name of a relative who cannot do so. It is what Boaz does in Ruth 4:4, and Job calls God this in Job 19:25: “my Redeemer”.
+
+H1697 davar
+Significa a la vez «palabra» y «cosa» o «asunto»: en hebreo lo dicho y lo hecho van juntos. Los Diez Mandamientos se llaman literalmente «las diez palabras» en Éxodo 34:28.
+It means both “word” and “thing” or “matter”: in Hebrew what is said and what is done go together. The Ten Commandments are literally called “the ten words” in Exodus 34:28.
+
+H1892 hebel
+Literalmente vapor o soplo, algo que se ve un instante y no se puede agarrar. De esa imagen sale la «vanidad» de Eclesiastés 1:2. Es también, letra por letra, el nombre de Abel.
+Literally vapor or breath, something seen for a moment that cannot be grasped. From that image comes the “vanity” of Ecclesiastes 1:2. It is also, letter for letter, the name Abel.
+
+H1984 halal
+Alabar, celebrar en voz alta. Unida a «Yah», forma breve del Nombre de Dios, da «haleluyá»: «alabad a Yah», como en Salmos 150:1.
+To praise, to celebrate aloud. Joined to “Yah”, the short form of God’s Name, it gives “hallelujah”: “praise Yah”, as in Psalm 150:1.
+
+H2403 chattat
+De «jatá», fallar. En Jueces 20:16 ese verbo se usa de honderos que no erraban el tiro; de ahí la imagen de «errar el blanco». La misma palabra nombra el pecado y la ofrenda que lo quita, como en Levítico 4:3.
+From “chata”, to miss. In Judges 20:16 that verb is used of slingers who did not miss; hence the picture of “missing the mark”. The same word names both sin and the offering that removes it, as in Leviticus 4:3.
+
+H2451 chokmah
+Sabiduría, pero muy práctica: es también la destreza de un artesano, como la de Bezaleel en Éxodo 31:3. Saber vivir es, en Proverbios 9:10, un arte que empieza por honrar a Dios.
+Wisdom, but very practical: it is also a craftsman’s skill, like Bezalel’s in Exodus 31:3. Knowing how to live is, in Proverbs 9:10, a craft that begins with honoring God.
+
+H2580 chen
+Gracia o favor, de «janán», inclinarse con bondad hacia alguien. No se gana, se encuentra: «Noé halló gracia» en Génesis 6:8.
+Grace or favor, from “chanan”, to show kindness to someone. It is not earned, it is found: “Noah found grace” in Genesis 6:8.
+
+H2617 chesed
+No tiene equivalente exacto: une amor, lealtad y bondad dentro de una relación. Por eso se traduce «misericordia», «amor fiel» o «bondad». Su raíz es oscura. Se repite en cada verso de Salmos 136:1 y define a Dios en Éxodo 34:6.
+It has no exact equivalent: it joins love, loyalty and kindness within a relationship. That is why it is rendered “mercy”, “steadfast love” or “kindness”. Its root is obscure. It returns in every line of Psalm 136:1 and defines God in Exodus 34:6.
+
+H3045 yada
+Conocer por trato y experiencia, no solo por información. Por eso puede hablar de la intimidad de los esposos, como en Génesis 4:1, y de la relación con Dios, como en Jeremías 31:34.
+To know by contact and experience, not only by information. So it can speak of the intimacy of husband and wife, as in Genesis 4:1, and of relationship with God, as in Jeremiah 31:34.
+
+H3068 YHWH
+El Nombre de Dios, cuatro consonantes. Éxodo 3:14 lo relaciona con el verbo «ser»: «Yo soy el que soy», y se revela en Éxodo 3:15. Su pronunciación se dejó de usar por reverencia; «Yahvé» es la reconstrucción más aceptada y «Jehová» combina sus consonantes con las vocales de «Adonay».
+God’s Name, four consonants. Exodus 3:14 links it with the verb “to be”: “I am who I am”, and it is given in Exodus 3:15. Out of reverence people stopped pronouncing it; “Yahweh” is the most accepted reconstruction, and “Jehovah” joins its consonants to the vowels of “Adonai”.
+
+H3091 Yehoshua
+Josué: «Yahvé es salvación» o «Yahvé salva». Moisés cambia Oseas por este nombre en Números 13:16. Abreviado «Yeshúa», pasó al griego como «Iesoús» y de ahí a «Jesús».
+Joshua: “Yahweh is salvation” or “Yahweh saves”. Moses changes Hoshea to this name in Numbers 13:16. Shortened to “Yeshua”, it passed into Greek as “Iesous” and from there to “Jesus”.
+
+H3374 yirah
+Temor, de «yaré», temer. Va desde el miedo hasta el respeto profundo; el «temor de Dios» de Proverbios 1:7 está más cerca de tomarlo en serio que de huir de él.
+Fear, from “yare”, to fear. It ranges from fright to deep respect; the “fear of the Lord” in Proverbs 1:7 is nearer to taking him seriously than to running from him.
+
+H3444 yeshuah
+Salvación, de «yashá», salvar, socorrer. Se parece mucho al nombre de Jesús en hebreo. Israel la canta junto al mar en Éxodo 15:2.
+Salvation, from “yasha”, to save, to help. It is very close to the Hebrew name of Jesus. Israel sings it by the sea in Exodus 15:2.
+
+H3478 Yisrael
+Nombre que recibe Jacob tras luchar hasta el alba. Génesis 32:28 lo explica con el verbo «luchar» y «El», Dios. Los nombres con esta forma suelen tener a Dios como sujeto, así que otros lo entienden como «Dios lucha».
+The name Jacob receives after wrestling until dawn. Genesis 32:28 explains it with the verb “to strive” and “El”, God. Names of this shape usually have God as their subject, so others understand it as “God strives”.
+
+H3519 kavod
+Gloria, de la raíz «ser pesado». Lo que tiene peso importa: de ahí honra, esplendor y la presencia visible de Dios, como en Éxodo 40:34. El griego «doxa» heredó este sentido.
+Glory, from the root “to be heavy”. What has weight matters: hence honor, splendor and the visible presence of God, as in Exodus 40:34. The Greek “doxa” inherited this meaning.
+
+H3722 kaphar
+De aquí viene «Yom Kippur», el Día de la Expiación. Se ha explicado como «cubrir», por el árabe, o como «limpiar, borrar», por el acadio. En Levítico 16:30 el propio texto dice para qué es: para limpiar.
+The source of “Yom Kippur”, the Day of Atonement. It has been explained as “to cover”, from Arabic, or as “to wipe clean”, from Akkadian. In Leviticus 16:30 the text itself says what it is for: to cleanse.
+
+H3820 lev
+El corazón. Para un hebreo es, además de donde se siente, donde se piensa y se decide. Por eso Salomón pide un «corazón» que entienda en 1 Reyes 3:9, y Dios promete uno nuevo en Ezequiel 36:26.
+The heart. For a Hebrew speaker it is not only where one feels but where one thinks and decides. So Solomon asks for a “heart” that understands in 1 Kings 3:9, and God promises a new one in Ezekiel 36:26.
+
+H4397 malakh
+Mensajero, de una raíz que significa enviar. Sirve igual para un enviado humano, como en Génesis 32:3, que para un ángel; el contexto decide. De ahí el nombre Malaquías, «mi mensajero».
+Messenger, from a root meaning to send. It serves equally for a human envoy, as in Genesis 32:3, and for an angel; the context decides. Hence the name Malachi, “my messenger”.
+
+H4899 mashiach
+«Ungido», de «mashaj», untar con aceite. Se ungía a los reyes y a los sacerdotes para consagrarlos: así llama David a Saúl en 1 Samuel 24:6. Traducido al griego es «Christós», Cristo.
+“Anointed”, from “mashach”, to rub with oil. Kings and priests were anointed to set them apart: David calls Saul this in 1 Samuel 24:6. Translated into Greek it is “Christos”, Christ.
+
+H4908 mishkan
+«Morada», de «shakán», habitar o acampar. Es el tabernáculo: la casa portátil de un Dios que acampa con su pueblo, como en Éxodo 25:9. De la misma raíz viene «Shejiná», la presencia de Dios, palabra posterior a la Biblia.
+“Dwelling”, from “shakan”, to settle or camp. It is the tabernacle: the movable home of a God who camps with his people, as in Exodus 25:9. From the same root comes “Shekinah”, God’s presence, a word later than the Bible.
+
+H4941 mishpat
+De «shafat», juzgar o gobernar. Es la sentencia y también la justicia que pone las cosas en su sitio, sobre todo para el débil. Se une a la bondad en Miqueas 6:8.
+From “shafat”, to judge or govern. It is the verdict and also the justice that sets things right, above all for the weak. It is joined to kindness in Micah 6:8.
+
+H5030 navi
+Profeta. Suele relacionarse con un verbo acadio que significa «llamar»: el que ha sido llamado, o el que proclama. Éxodo 7:1 muestra la idea: Aarón será profeta de Moisés, es decir, su portavoz.
+Prophet. It is usually linked with an Akkadian verb meaning “to call”: one who has been called, or who proclaims. Exodus 7:1 shows the idea: Aaron will be Moses’ prophet, that is, his spokesman.
+
+H5162 nacham
+Suele relacionarse con respirar hondo. Según la forma significa consolar, como en Isaías 40:1, o dolerse y cambiar de parecer, como en Jonás 3:10. De ella vienen los nombres Nahúm y Nehemías.
+Often linked with drawing a deep breath. Depending on its form it means to comfort, as in Isaiah 40:1, or to be sorry and relent, as in Jonah 3:10. The names Nahum and Nehemiah come from it.
+
+H5315 nephesh
+En su origen es la garganta, el conducto de la respiración y del hambre; de ahí aliento, vida, persona, uno mismo. En Génesis 2:7 el hombre no «recibe» un alma: llega a ser un «néfesh» viviente. En Salmos 42:1 tiene sed.
+At its origin it is the throat, the channel of breath and hunger; hence breath, life, person, self. In Genesis 2:7 the man does not “receive” a soul: he becomes a living “nephesh”. In Psalm 42:1 it thirsts.
+
+H5542 selah
+Nadie sabe con certeza qué significa. Aparece casi solo en los Salmos, como en Salmos 3:2, y probablemente era una indicación musical: una pausa, un interludio o alzar la voz.
+No one knows for certain what it means. It appears almost only in the Psalms, as in Psalm 3:2, and was probably a musical direction: a pause, an interlude or a lifting of the voice.
+
+H5769 olam
+Un tiempo tan lejano que no se alcanza a ver, hacia atrás o hacia delante. Suele relacionarse con un verbo que significa «esconder», aunque se discute. En Salmos 90:2 se usa dos veces: de eternidad a eternidad.
+A time so distant it cannot be seen, backward or forward. It is often linked with a verb meaning “to hide”, though this is debated. In Psalm 90:2 it is used twice: from everlasting to everlasting.
+
+H5771 avon
+De un verbo que significa torcer. Es la maldad como algo torcido, y también la culpa que deja y su consecuencia. En Isaías 53:6 esa carga recae sobre el Siervo.
+From a verb meaning to twist or bend. It is wrong as something crooked, and also the guilt and consequence it leaves. In Isaiah 53:6 that load falls on the Servant.
+
+H6453 pesach
+La Pascua, del verbo «pasaj», pasar por encima, que aparece en Éxodo 12:13; en Éxodo 12:11 ya es el nombre de la fiesta. Algunos lo entienden como «proteger» por Isaías 31:5. El griego «pasja» y el español «Pascua» vienen de aquí.
+Passover, from the verb “pasach”, to pass over, used in Exodus 12:13; in Exodus 12:11 it is already the name of the feast. Some take it as “to protect” from Isaiah 31:5. The Greek “pascha” comes from here.
+
+H6588 pesha
+Rebeldía: romper con alguien a quien se debía lealtad. El verbo se usa cuando un pueblo se rebela contra su rey, como en 2 Reyes 1:1. Es el más fuerte de los tres nombres del pecado en Salmos 32:1.
+Rebellion: breaking with someone to whom loyalty was owed. The verb is used when a people revolts against its king, as in 2 Kings 1:1. It is the strongest of the words for sin in Psalm 32:1.
+
+H6635 tsava
+Ejército o multitud organizada. «Yahvé Sebaot» es «Señor de los ejércitos»: los de Israel, los ángeles y las estrellas del cielo. Aparece como título de Dios por primera vez en 1 Samuel 1:3.
+Army or organized host. “Yahweh Sabaoth” is “Lord of hosts”: Israel’s armies, the angels and the stars of heaven. It first appears as a title of God in 1 Samuel 1:3.
+
+H6666 tsedaqah
+Justicia, de una raíz que habla de lo recto y conforme a la norma. No es solo inocencia: es cumplir con lo que una relación pide. Dios se la cuenta a Abram por su fe en Génesis 15:6. En el hebreo posterior llegó a significar limosna.
+Righteousness, from a root about what is right and up to standard. It is not only innocence: it is doing what a relationship calls for. God credits it to Abram for his faith in Genesis 15:6. In later Hebrew it came to mean almsgiving.
+
+H6918 qadosh
+Santo. Suele explicarse por la idea de «apartado», aunque otros parten de «consagrado» o «puro». Repetido tres veces en Isaías 6:3 es el superlativo hebreo: santísimo.
+Holy. It is usually explained by the idea of “set apart”, though others start from “consecrated” or “pure”. Repeated three times in Isaiah 6:3 it is the Hebrew superlative: most holy.
+
+H7307 ruach
+Viento, aliento y espíritu son en hebreo una misma palabra, que probablemente imita el soplo. Génesis 1:2 la usa del Espíritu de Dios sobre las aguas, y Ezequiel 37:9 juega con todos sus sentidos.
+Wind, breath and spirit are one word in Hebrew, probably echoing the sound of blowing. Genesis 1:2 uses it of God’s Spirit over the waters, and Ezekiel 37:9 plays on all its meanings.
+
+H7356 rachamim
+Compasión, de la misma familia que «réjem», el vientre materno. Es la ternura que se siente por un hijo; en Lamentaciones 3:22 es nueva cada mañana.
+Compassion, from the same family as “rechem”, the womb. It is the tenderness felt for one’s own child; in Lamentations 3:22 it never comes to an end.
+
+H7462 raah
+Apacentar, llevar el rebaño a pastar. El que lo hace es el pastor: «Yahvé es mi pastor» en Salmos 23:1. También se usa de los reyes, que debían cuidar a su pueblo, como en Ezequiel 34:2.
+To graze, to take the flock to pasture. The one who does it is the shepherd: “Yahweh is my shepherd” in Psalm 23:1. It is also used of kings, who were to care for their people, as in Ezekiel 34:2.
+
+H7585 sheol
+El lugar de los muertos, un mundo de silencio al que bajan justos e injustos. Su origen se desconoce. No equivale al infierno posterior: Jacob espera ir allí en Génesis 37:35. El griego lo traduce «hades».
+The place of the dead, a world of silence to which righteous and unrighteous go down. Its origin is unknown. It is not the later hell: Jacob expects to go there in Genesis 37:35. Greek renders it “hades”.
+
+H7676 shabbat
+El día de reposo, emparentado con «shabat», cesar, dejar de trabajar, que es lo que Dios hace en Génesis 2:2. El mandamiento está en Éxodo 20:8. De aquí viene la palabra «sábado».
+The day of rest, akin to “shavat”, to cease, to stop working, which is what God does in Genesis 2:2. The commandment is in Exodus 20:8. The word “Sabbath” comes from here.
+
+H7706 Shaddai
+Nombre antiguo de Dios, el que conocieron los patriarcas, como en Génesis 17:1. Se suele traducir «Todopoderoso» siguiendo al griego y al latín, pero su origen se discute: una propuesta es «el de la montaña».
+An ancient name of God, the one the patriarchs knew, as in Genesis 17:1. It is usually rendered “Almighty”, following the Greek and Latin, but its origin is debated: one proposal is “the one of the mountain”.
+
+H7725 shuv
+Volver, darse la vuelta y regresar por donde se vino. Es la palabra de los profetas para el arrepentimiento: menos un sentimiento que un cambio de rumbo, como en Oseas 14:1.
+To return, to turn around and go back the way one came. It is the prophets’ word for repentance: less a feeling than a change of direction, as in Hosea 14:1.
+
+H7965 shalom
+De una raíz que significa estar completo. La paz hebrea es más que ausencia de guerra: es salud, bienestar y buenas relaciones. En Números 6:26 cierra la bendición sacerdotal.
+From a root meaning to be whole or complete. Hebrew peace is more than the absence of war: it is health, well-being and right relationships. In Numbers 6:26 it closes the priestly blessing.
+
+H8085 shama
+Oír, y también atender y obedecer: en hebreo escuchar de verdad es hacer caso. Da nombre al «Shemá», la confesión de Deuteronomio 6:4, y está en el nombre de Simeón.
+To hear, and also to heed and obey: in Hebrew to really listen is to act on it. It names the “Shema”, the confession of Deuteronomy 6:4, and it is in the name Simeon.
+
+H8451 torah
+De «yará», que en esta forma significa instruir, señalar el camino. Más que «ley» es enseñanza: la de una madre en Proverbios 1:8 y la de Dios en Salmos 1:2.
+From “yarah”, which in this form means to instruct, to point the way. More than “law” it is teaching: a mother’s in Proverbs 1:8 and God’s in Psalm 1:2.
+
+H8615 tiqvah
+Esperanza, de «qavá», esperar con tensión. La misma palabra significa «cordón» en Josué 2:18, el cordón rojo de Rahab. En Jeremías 29:11 es el futuro que Dios promete.
+Hope, from “qavah”, to wait with expectancy. The same word means “cord” in Joshua 2:18, Rahab’s scarlet cord. In Jeremiah 29:11 it is the future God promises.
+
+G5 abba
+Palabra aramea que significa «padre», con la confianza de casa. No es exactamente «papito»: también la usaban los adultos. Jesús ora así en Marcos 14:36, y sus seguidores en Romanos 8:15.
+An Aramaic word for “father”, with the closeness of home. It is not exactly “daddy”: adults used it too. Jesus prays this way in Mark 14:36, and his followers in Romans 8:15.
+
+G25 agapao
+Verbo griego corriente para amar o apreciar, de origen incierto. La Biblia griega lo eligió para traducir el hebreo «ahav». No siempre indica un amor elevado: en 2 Timoteo 4:10 es amar este mundo. En Juan 3:16 lo que lo define es lo que Dios da.
+An ordinary Greek verb for loving or valuing, of uncertain origin. The Greek Bible chose it to translate the Hebrew “ahav”. It does not always mean a lofty love: in 2 Timothy 4:10 it is loving this world. In John 3:16 what defines it is what God gives.
+
+G26 agape
+Del verbo «agapáo», amar. Era una palabra poco frecuente fuera de la Biblia, y los cristianos la llenaron de contenido: el amor que se entrega, descrito en 1 Corintios 13:4 y dicho de Dios mismo en 1 Juan 4:8.
+From the verb “agapao”, to love. It was uncommon outside the Bible, and Christians filled it with content: the love that gives itself, described in 1 Corinthians 13:4 and said of God himself in 1 John 4:8.
+
+G32 angelos
+«Mensajero». Traduce el hebreo «malaj» y, como él, sirve para personas y para seres celestiales: en Lucas 7:24 son los enviados de Juan. Está dentro de «evangelio», la buena noticia que se anuncia.
+“Messenger”. It translates the Hebrew “malakh” and, like it, serves for people and heavenly beings: in Luke 7:24 they are John’s envoys. It is inside “evangel”, the good news that is announced.
+
+G40 hagios
+Santo, dedicado a Dios. Era raro en el griego común, que prefería otras palabras para lo sagrado. Traduce el hebreo «qadosh». En plural nombra a todos los creyentes, no solo a unos pocos, como en Filipenses 1:1.
+Holy, dedicated to God. It was rare in everyday Greek, which preferred other words for the sacred. It translates the Hebrew “qadosh”. In the plural it names all believers, not just a few, as in Philippians 1:1.
+
+G86 hades
+En la mitología griega, el dios de los muertos y su reino. Los judíos de habla griega la usaron para traducir «Seol», el lugar de los muertos. Jesús promete que no vencerá a su iglesia en Mateo 16:18. Es distinto de «gehena».
+In Greek mythology, the god of the dead and his realm. Greek-speaking Jews used it to translate “Sheol”, the place of the dead. Jesus promises it will not overcome his church in Matthew 16:18. It is distinct from “gehenna”.
+
+G166 aionios
+De «aión», una era o un tiempo muy largo. La «vida eterna» no es solo la que no termina: es la vida de la era que Dios trae, y según Juan 17:3 consiste en conocerlo.
+From “aion”, an age or a very long time. “Eternal life” is not only life that does not end: it is the life of the age God brings, and according to John 17:3 it consists in knowing him.
+
+G225 aletheia
+Verdad. Los griegos la entendían como «lo que no está oculto», de «a-» (no) y una raíz que significa pasar inadvertido. En Juan 14:6 no es una idea sino una persona.
+Truth. The Greeks understood it as “what is not hidden”, from “a-” (not) and a root meaning to escape notice. In John 14:6 it is not an idea but a person.
+
+G239 hallelouia
+No es griego: es el hebreo «hallelu-Yah», «alabad a Yah». En el Nuevo Testamento solo aparece en el canto de Apocalipsis 19:1 y los versículos siguientes.
+It is not Greek: it is the Hebrew “hallelu-Yah”, “praise Yah”. In the New Testament it appears only in the song of Revelation 19:1 and the verses that follow.
+
+G266 hamartia
+De un verbo que en el griego antiguo era fallar el tiro. En la Biblia ese sentido ya casi no se oye: traduce el hebreo «jattat» y habla de una falta contra Dios. En Romanos 6:12 Pablo la pinta como un tirano que quiere reinar.
+From a verb that in ancient Greek meant to miss with a throw. In the Bible that sense is barely heard: it translates the Hebrew “chattat” and speaks of a wrong against God. In Romans 6:12 Paul pictures it as a tyrant who wants to reign.
+
+G281 amen
+Palabra hebrea conservada tal cual, de «ser firme». Lo habitual era decirla al final, para asentir. Jesús la pone al comienzo de sus propias palabras, como en Juan 3:3: algo muy poco común.
+A Hebrew word kept as it was, from “to be firm”. It was normally said at the end, to agree. Jesus puts it at the start of his own words, as in John 3:3: something most unusual.
+
+G386 anastasis
+De «aná», arriba o de nuevo, y «estar en pie»: levantarse, volver a ponerse en pie. Es la palabra corriente para levantarse, usada para los muertos. Jesús la dice de sí mismo en Juan 11:25.
+From “ana”, up or again, and “to stand”: a rising, getting back on one’s feet. It is the ordinary word for rising, used of the dead. Jesus says it of himself in John 11:25.
+
+G602 apokalypsis
+De «apó», quitar, y «kalýpto», cubrir: quitar el velo. No significa catástrofe sino revelación, y así se presenta el libro en Apocalipsis 1:1.
+From “apo”, off, and “kalypto”, to cover: taking off the veil. It does not mean catastrophe but unveiling, and that is how the book introduces itself in Revelation 1:1.
+
+G629 apolytrosis
+Rescate: de «lýtron», el precio que se pagaba para liberar a un cautivo o a un esclavo. Pablo la usa para lo que Cristo hizo en Romanos 3:24 y Efesios 1:7.
+Redemption: from “lytron”, the price paid to free a captive or a slave. Paul uses it for what Christ did in Romans 3:24 and Ephesians 1:7.
+
+G652 apostolos
+«Enviado», de «apostéllo», enviar con un encargo. No es solo un título: en Hebreos 3:1 el apóstol es Jesús mismo, enviado por Dios.
+“One who is sent”, from “apostello”, to send on a commission. It is not only a title: in Hebrews 3:1 the apostle is Jesus himself, sent by God.
+
+G907 baptizo
+De «bápto», mojar o sumergir. Fuera de la Biblia se decía de barcos hundidos y de telas metidas en tinte. En Marcos 7:4 habla de lavados; en Romanos 6:3 es ser sumergido en la muerte de Cristo.
+From “bapto”, to dip. Outside the Bible it was said of sunken ships and cloth plunged in dye. In Mark 7:4 it speaks of washings; in Romans 6:3 it is being immersed into Christ’s death.
+
+G932 basileia
+De «basiléus», rey. Es más el acto de reinar que un territorio: «el reino de Dios» es Dios reinando. Así empieza la predicación de Jesús en Marcos 1:15.
+From “basileus”, king. It is more the act of reigning than a territory: “the kingdom of God” is God reigning. That is how Jesus’ preaching begins in Mark 1:15.
+
+G1067 geenna
+Del hebreo «gue Hinnom», el valle de Hinom, junto a Jerusalén, donde se habían sacrificado niños según Jeremías 7:31. Con esa memoria, el nombre pasó a significar el juicio final, como en Marcos 9:43.
+From the Hebrew “ge Hinnom”, the valley of Hinnom by Jerusalem, where children had been sacrificed according to Jeremiah 7:31. With that memory the name came to mean final judgment, as in Mark 9:43.
+
+G1228 diabolos
+De «diabállo», literalmente lanzar a través y, de ahí, calumniar o acusar. Significa «calumniador», y así se usa de personas en 1 Timoteo 3:11. En la Biblia griega traduce «satán», el adversario, como en Mateo 4:1.
+From “diaballo”, literally to throw across and hence to slander or accuse. It means “slanderer”, and it is used of people in 1 Timothy 3:11. In the Greek Bible it translates “satan”, the adversary, as in Matthew 4:1.
+
+G1242 diatheke
+En griego era sobre todo un testamento: lo que alguien dispone sobre sus bienes. Los traductores judíos la eligieron para «berit», pacto, porque es Dios quien pone los términos. Hebreos 9:16 juega con los dos sentidos. Está en Lucas 22:20: «el nuevo pacto».
+In Greek it was above all a will: what someone decides about their goods. Jewish translators chose it for “berit”, covenant, because God is the one who sets the terms. Hebrews 9:16 plays on both senses. It is in Luke 22:20: “the new covenant”.
+
+G1249 diakonos
+Servidor, el que atiende o lleva un encargo. Su origen es incierto; la idea popular de «entre el polvo» no se sostiene. Jesús la propone como medida de la grandeza en Marcos 10:43. De ahí «diácono».
+Servant, one who attends or carries out an errand. Its origin is uncertain; the popular idea of “through the dust” does not hold up. Jesus makes it the measure of greatness in Mark 10:43. Hence “deacon”.
+
+G1342 dikaios
+Justo, de «díke», lo recto o la justicia. En el griego común era quien cumplía con lo debido; en la Biblia recoge el hebreo «tsadiq», el que vive en buena relación con Dios, como en Romanos 1:17.
+Righteous, from “dike”, right or justice. In everyday Greek it was one who did what was due; in the Bible it takes up the Hebrew “tsaddiq”, one who lives in right relationship with God, as in Romans 1:17.
+
+G1343 dikaiosyne
+De «díkaios», justo. Reúne lo que en español decimos con dos palabras: justicia y rectitud. Es el gran tema de Romanos 3:22, y lo que Jesús invita a buscar primero en Mateo 6:33.
+From “dikaios”, just. It brings together what English says with two words: justice and righteousness. It is the great theme of Romans 3:22, and what Jesus invites us to seek first in Matthew 6:33.
+
+G1344 dikaioo
+De «díkaios», justo. Es lenguaje de tribunal: declarar justo a alguien, darle la razón. En Lucas 18:14 el que vuelve justificado es el que solo pidió misericordia; véase también Romanos 5:1.
+From “dikaios”, just. It is courtroom language: to declare someone in the right. In Luke 18:14 the one who goes home justified is the one who only asked for mercy; see also Romans 5:1.
+
+G1391 doxa
+En griego era «opinión» y de ahí fama, buen nombre. Al traducir con ella el hebreo «kavod», gloria, tomó un sentido nuevo: el esplendor de Dios. En Juan 1:14 se ve en Jesús.
+In Greek it was “opinion” and hence reputation, good name. When it was used to translate the Hebrew “kavod”, glory, it took on a new sense: God’s splendor. In John 1:14 it is seen in Jesus.
+
+G1401 doulos
+Esclavo, alguien que pertenece a otro; más fuerte que «siervo». Pablo se presenta así en Romanos 1:1, y de Cristo dice lo mismo en Filipenses 2:7.
+Slave, someone who belongs to another; stronger than “servant”. Paul introduces himself this way in Romans 1:1, and says the same of Christ in Philippians 2:7.
+
+G1411 dynamis
+De «dýnamai», poder, ser capaz. De ella salió «dinamita» en el siglo XIX, pero no explica la palabra: el poder de Dios en Romanos 1:16 no destruye, salva. También se usa para los milagros.
+From “dynamai”, to be able. “Dynamite” was coined from it in the nineteenth century, but it does not explain the word: God’s power in Romans 1:16 does not destroy, it saves. It is also used for miracles.
+
+G1515 eirene
+En griego era ante todo ausencia de guerra. En la Biblia recoge el «shalom» hebreo: bienestar completo y relaciones sanas, con Dios y con los demás. Es el regalo de Jesús en Juan 14:27.
+In Greek it was above all the absence of war. In the Bible it takes up the Hebrew “shalom”: complete well-being and healthy relationships, with God and others. It is Jesus’ gift in John 14:27.
+
+G1577 ekklesia
+De «ek», fuera, y «kaléo», llamar. Pero en tiempos de Jesús nadie oía ya «los llamados fuera»: era la asamblea de los ciudadanos, como en Hechos 19:39. La Biblia griega la usó para la congregación de Israel. En Mateo 16:18 Jesús habla de «mi» asamblea.
+From “ek”, out, and “kaleo”, to call. But by Jesus’ time nobody heard “the called-out ones” anymore: it was the assembly of citizens, as in Acts 19:39. The Greek Bible used it for the congregation of Israel. In Matthew 16:18 Jesus speaks of “my” assembly.
+
+G1680 elpis
+En griego podía ser cualquier expectativa, buena o mala. En la Biblia es esperar con confianza lo que Dios ha prometido: no «ojalá», sino «así será». En Hebreos 6:19 es un ancla.
+In Greek it could be any expectation, good or bad. In the Bible it is waiting with confidence for what God has promised: not “I wish” but “it will be so”. In Hebrews 6:19 it is an anchor.
+
+G1849 exousia
+Derecho o libertad de actuar, de un verbo que significa «es lícito». Se distingue de «dýnamis»: una cosa es tener fuerza y otra tener autoridad. En Mateo 28:18 Jesús dice que le fue dada toda.
+The right or freedom to act, from a verb meaning “it is lawful”. It is distinct from “dynamis”: it is one thing to have strength and another to have authority. In Matthew 28:18 Jesus says all of it was given to him.
+
+G1985 episkopos
+De «epí», sobre, y «skopós», el que observa: supervisor, el que vela por otros. En Hechos 20:28 lo son los ancianos de Éfeso, y en 1 Pedro 2:25 lo es Cristo. De ahí «obispo».
+From “epi”, over, and “skopos”, one who watches: overseer, one who looks after others. In Acts 20:28 the elders of Ephesus are called this, and in 1 Peter 2:25 Christ is. Hence “bishop”.
+
+G2098 euangelion
+De «eu», bueno, y «ángelos», mensajero: buena noticia. Se usaba para anunciar victorias y también el nacimiento o el reinado del emperador. Marcos 1:1 abre con ella para hablar de otro Rey.
+From “eu”, good, and “angelos”, messenger: good news. It was used to announce victories and also the birth or reign of the emperor. Mark 1:1 opens with it to speak of another King.
+
+G2168 eucharisteo
+De «eu», bien, y «járis», gracia: dar gracias. Es lo que hace Jesús con el pan en Lucas 22:19, y por eso la Cena del Señor se llama también «Eucaristía».
+From “eu”, well, and “charis”, grace: to give thanks. It is what Jesus does with the bread in Luke 22:19, and so the Lord’s Supper is also called “Eucharist”.
+
+G2222 zoe
+Vida. El griego tiene también «bíos», el modo o los medios de vida. En Juan 10:10 y Juan 1:4 «zoé» es la vida que viene de Dios, aunque en otros textos es simplemente estar vivo.
+Life. Greek also has “bios”, one’s manner or means of living. In John 10:10 and John 1:4 “zoe” is the life that comes from God, though in other texts it is simply being alive.
+
+G2316 theos
+La palabra griega corriente para «dios». Su origen es incierto y no está emparentada con el latín «deus», aunque se parezcan. La Biblia griega la usó para «Elohim», y así llegó a nombrar al único Dios, como en Juan 1:1.
+The ordinary Greek word for “god”. Its origin is uncertain, and it is not related to the Latin “deus” despite the likeness. The Greek Bible used it for “Elohim”, and so it came to name the one God, as in John 1:1.
+
+G2424 Iesous
+Forma griega del hebreo «Yeshúa», abreviatura de «Yehoshúa», Josué: «Yahvé salva». Mateo 1:21 explica el nombre: «él salvará a su pueblo». En Hebreos 4:8 el mismo nombre designa a Josué.
+Greek form of the Hebrew “Yeshua”, short for “Yehoshua”, Joshua: “Yahweh saves”. Matthew 1:21 explains the name: “he will save his people”. In Hebrews 4:8 the same name refers to Joshua.
+
+G2435 hilasterion
+De un verbo que significa hacer propicio o expiar. En la Biblia griega es la tapa del arca, donde se rociaba la sangre el Día de la Expiación, como en Hebreos 9:5. Con esa imagen habla Pablo de Cristo en Romanos 3:25.
+From a verb meaning to appease or atone. In the Greek Bible it is the cover of the ark, where the blood was sprinkled on the Day of Atonement, as in Hebrews 9:5. With that image Paul speaks of Christ in Romans 3:25.
+
+G2842 koinonia
+De «koinós», común: tener algo en común, compartir. Describe la vida de los primeros creyentes en Hechos 2:42, la participación en el cuerpo de Cristo en 1 Corintios 10:16 y hasta una ofrenda en Romanos 15:26.
+From “koinos”, common: having something in common, sharing. It describes the life of the first believers in Acts 2:42, participation in the body of Christ in 1 Corinthians 10:16 and even a collection in Romans 15:26.
+
+G2962 kyrios
+Dueño, el que tiene autoridad. Podía ser un trato cortés, «señor». Pero es también la palabra con que la Biblia griega lee el Nombre de Dios, y ahí está la fuerza de «Jesús es Señor» en Romanos 10:9 y Filipenses 2:11.
+Owner, one who has authority. It could be a polite form of address, “sir”. But it is also the word with which the Greek Bible reads God’s Name, and there lies the force of “Jesus is Lord” in Romans 10:9 and Philippians 2:11.
+
+G3056 logos
+De «légo», decir. Es palabra, mensaje, razón. Los filósofos griegos la usaban para el orden del universo; en la Biblia resuena la palabra con que Dios crea en Génesis 1. En Juan 1:1 esa Palabra es alguien, y en Juan 1:14 se hace carne.
+From “lego”, to say. It is word, message, reason. Greek philosophers used it for the order of the universe; in the Bible it echoes the word by which God creates in Genesis 1. In John 1:1 that Word is someone, and in John 1:14 it becomes flesh.
+
+G3101 mathetes
+De «mantháno», aprender: aprendiz. No es solo un alumno que escucha, sino quien sigue a su maestro para vivir como él. El encargo de Mateo 28:19 usa el verbo de esta familia; véase Lucas 14:27.
+From “manthano”, to learn: an apprentice. Not just a pupil who listens but one who follows a teacher in order to live like him. The commission of Matthew 28:19 uses the verb of this family; see Luke 14:27.
+
+G3126 mamonas
+Palabra aramea para la riqueza o los bienes. Quizá viene de la raíz de «amén»: aquello en lo que uno confía, aunque no es seguro. Jesús la trata como un amo rival de Dios en Mateo 6:24.
+An Aramaic word for wealth or possessions. It may come from the root of “amen”: that in which one trusts, though this is not certain. Jesus treats it as a master who rivals God in Matthew 6:24.
+
+G3144 martys
+Testigo, el que cuenta lo que ha visto, como en Hechos 1:8. Tantos testigos murieron por no callar que la palabra acabó significando «mártir»; el paso ya se intuye en Apocalipsis 2:13.
+Witness, one who tells what they have seen, as in Acts 1:8. So many witnesses died for not keeping silent that the word came to mean “martyr”; the shift can already be sensed in Revelation 2:13.
+
+G3340 metanoeo
+De «metá», después o cambio, y «noéo», pensar: cambiar de mente. En labios de Jesús, en Marcos 1:15, recoge además el «volver» de los profetas hebreos: no solo pensar distinto, sino cambiar de rumbo.
+From “meta”, after or change, and “noeo”, to think: to change one’s mind. On Jesus’ lips, in Mark 1:15, it also takes up the “return” of the Hebrew prophets: not only thinking differently but changing direction.
+
+G3341 metanoia
+De «metá», cambio, y «nous», mente: un cambio de mente. En la Biblia abarca a toda la persona, y por eso se ve en los frutos, como pide Juan el Bautista en Mateo 3:8.
+From “meta”, change, and “nous”, mind: a change of mind. In the Bible it takes in the whole person, and so it shows in its fruit, as John the Baptist asks in Matthew 3:8.
+
+G3439 monogenes
+De «mónos», único, y «génos», clase o familia: único en su clase, hijo único. La traducción «unigénito» lo relaciona con engendrar. En Hebreos 11:17 se dice de Isaac, que no era el único hijo de Abraham pero sí irrepetible. Véase Juan 3:16.
+From “monos”, only, and “genos”, kind or family: one of a kind, only child. The rendering “only begotten” links it with begetting. In Hebrews 11:17 it is said of Isaac, who was not Abraham’s only son but was one of a kind. See John 3:16.
+
+G3466 mysterion
+De un verbo que significa iniciar en un secreto. En Pablo no es un enigma sin solución, sino un plan de Dios antes oculto y ahora contado a todos, como en Colosenses 1:26 y Efesios 3:3.
+From a verb meaning to initiate into a secret. In Paul it is not a puzzle without an answer but a plan of God once hidden and now told to all, as in Colossians 1:26 and Ephesians 3:3.
+
+G3870 parakaleo
+De «pará», al lado, y «kaléo», llamar: llamar a alguien junto a uno. Según el momento es animar, rogar o consolar. Se repite cuatro veces, con su sustantivo, en torno a 2 Corintios 1:4.
+From “para”, beside, and “kaleo”, to call: to call someone to one’s side. Depending on the moment it is to encourage, to urge or to comfort. It recurs, with its noun, around 2 Corinthians 1:4.
+
+G3875 parakletos
+El «llamado al lado» para ayudar: un abogado o defensor, alguien que habla a favor de otro. De ahí «Consolador», «Abogado», «Ayudador». En Juan 14:16 es el Espíritu; en 1 Juan 2:1, Jesús.
+One “called alongside” to help: an advocate or defender, someone who speaks up for another. Hence “Comforter”, “Advocate”, “Helper”. In John 14:16 it is the Spirit; in 1 John 2:1, Jesus.
+
+G3952 parousia
+«Presencia» y «llegada», de «estar al lado». Se usaba también para la visita oficial de un rey a una ciudad. Los cristianos la aplicaron a la venida de Cristo, como en 1 Tesalonicenses 4:15.
+“Presence” and “arrival”, from “to be beside”. It was also used for a king’s official visit to a city. Christians applied it to the coming of Christ, as in 1 Thessalonians 4:15.
+
+G4100 pisteuo
+De «pístis», fe: confiar, apoyarse en alguien. Juan la une a menudo a una preposición que indica dirección, creer «hacia dentro de» alguien, como en Juan 3:16: más que aceptar un dato, confiarse a una persona.
+From “pistis”, faith: to trust, to rely on someone. John often joins it to a preposition of direction, to believe “into” someone, as in John 3:16: more than accepting a fact, entrusting oneself to a person.
+
+G4102 pistis
+De «peítho», persuadir, confiar. Significa fe y también fidelidad, igual que el hebreo «emuná». Por eso en Gálatas 5:22 suele traducirse «fidelidad», y en Hebreos 11:1 «fe».
+From “peitho”, to persuade, to trust. It means faith and also faithfulness, like the Hebrew “emunah”. So in Galatians 5:22 it is often rendered “faithfulness”, and in Hebrews 11:1 “faith”.
+
+G4151 pneuma
+De «pnéo», soplar: viento, aliento, espíritu, como el hebreo «ruaj». Jesús juega con ello en Juan 3:8, donde viento y Espíritu son la misma palabra. De ahí «neumático» y «neumonía».
+From “pneo”, to blow: wind, breath, spirit, like the Hebrew “ruach”. Jesus plays on it in John 3:8, where wind and Spirit are the same word. Hence “pneumatic” and “pneumonia”.
+
+G4166 poimen
+Pastor de ovejas. Jesús se llama así en Juan 10:11, y Efesios 4:11 lo usa para quienes cuidan de la iglesia. En la Biblia es una imagen de gobierno que cuida, no de mando.
+Shepherd of sheep. Jesus calls himself this in John 10:11, and Ephesians 4:11 uses it for those who care for the church. In the Bible it is a picture of rule that cares, not of command.
+
+G4245 presbyteros
+Comparativo de «présbys», anciano: «mayor». Puede hablar solo de edad, como el hermano mayor de Lucas 15:25, o de quienes dirigen una comunidad, como en Hechos 14:23. De ahí «presbítero».
+Comparative of “presbys”, old: “elder”. It can speak only of age, like the older brother in Luke 15:25, or of those who lead a community, as in Acts 14:23. Hence “presbyter” and “priest”.
+
+G4352 proskyneo
+De «pros», hacia, y «kynéo», besar: el gesto de inclinarse o postrarse ante alguien superior. De ese gesto pasó a significar adorar, como en Juan 4:23. La relación con «perro» es una confusión de sonido.
+From “pros”, toward, and “kyneo”, to kiss: the gesture of bowing or falling down before someone greater. From that gesture it came to mean worship, as in John 4:23. The link with “dog” is a confusion of sounds.
+
+G4396 prophetes
+De «pro» y «phemí», decir: quien habla en nombre de otro o ante otros. Predecir es solo una parte de su tarea. Traduce el hebreo «naví», como en Mateo 1:22.
+From “pro” and “phemi”, to say: one who speaks on behalf of or before others. Foretelling is only part of the task. It translates the Hebrew “navi”, as in Matthew 1:22.
+
+G4561 sarx
+Carne: el cuerpo y, de ahí, lo humano con su fragilidad. En Juan 1:14 no tiene nada de malo: el Verbo se hizo «sarx». En Pablo a menudo es el ser humano que vive de espaldas a Dios, como en Gálatas 5:17.
+Flesh: the body and, from there, the human with its frailty. In John 1:14 there is nothing bad about it: the Word became “sarx”. In Paul it is often the human being living with their back to God, as in Galatians 5:17.
+
+G4567 satanas
+Del hebreo y arameo «satán», adversario, el que acusa en un juicio. En Job 1:6 lleva artículo: «el acusador». Jesús se lo dice a Pedro en Marcos 8:33 cuando se le pone en contra.
+From the Hebrew and Aramaic “satan”, adversary, the accuser in a trial. In Job 1:6 it has the article: “the accuser”. Jesus says it to Peter in Mark 8:33 when he sets himself against him.
+
+G4716 stauros
+En su origen un poste o estaca clavado en tierra; en época romana, el instrumento de la crucifixión. Era una palabra que no se decía en sociedad. Pablo la convierte en el centro de su mensaje en 1 Corintios 1:18.
+At its origin an upright post or stake; in Roman times, the instrument of crucifixion. It was a word not spoken in polite company. Paul makes it the center of his message in 1 Corinthians 1:18.
+
+G4982 sozo
+Salvar, y también sanar: de «sóos», sano y salvo. En Marcos 5:34 la mujer oye «tu fe te ha salvado», dicho de su salud, y en Efesios 2:8 es la salvación por gracia. El mismo verbo une cuerpo y alma.
+To save, and also to heal: from “soos”, safe and sound. In Mark 5:34 the woman hears “your faith has saved you”, said of her health, and in Ephesians 2:8 it is salvation by grace. The same verb joins body and soul.
+
+G4983 soma
+Cuerpo. Para Pablo no es la cárcel del alma, como para algunos griegos, sino la persona misma, que resucitará, como en 1 Corintios 15:44. En 1 Corintios 12:27 es la imagen de la iglesia.
+Body. For Paul it is not the soul’s prison, as for some Greeks, but the person, who will rise, as in 1 Corinthians 15:44. In 1 Corinthians 12:27 it is the image of the church.
+
+G4991 soteria
+De «sotér», salvador, y «sózo», salvar o sanar. Es rescate y bienestar completo. En Lucas 19:9 llega a una casa concreta, la de Zaqueo.
+From “soter”, savior, and “sozo”, to save or heal. It is rescue and complete well-being. In Luke 19:9 it comes to one particular house, that of Zacchaeus.
+
+G5055 teleo
+De «télos», meta o fin: llevar algo hasta su término. También se usaba para pagar una deuda o un impuesto, como en Mateo 17:24. Es la última palabra de Jesús en Juan 19:30: «consumado es».
+From “telos”, goal or end: to bring something to its completion. It was also used for paying a debt or a tax, as in Matthew 17:24. It is Jesus’ last word in John 19:30: “it is finished”.
+
+G5206 huiothesia
+De «huiós», hijo, y «poner»: adopción. En Roma el adoptado recibía nombre, herencia y todos los derechos de un hijo. Pablo la usa en Romanos 8:15 y Gálatas 4:5.
+From “huios”, son, and “to place”: adoption. In Rome the adopted person received the name, the inheritance and all the rights of a son. Paul uses it in Romans 8:15 and Galatians 4:5.
+
+G5368 phileo
+Querer, tener afecto, de «phílos», amigo. A menudo se opone a «agapáo», pero Juan usa los dos casi como sinónimos: en Juan 5:20 así ama el Padre al Hijo. En Juan 21:17 es la pregunta que entristece a Pedro.
+To love, to have affection, from “philos”, friend. It is often contrasted with “agapao”, but John uses the two almost as synonyms: in John 5:20 this is how the Father loves the Son. In John 21:17 it is the question that grieves Peter.
+
+G5479 chara
+Alegría, de «jaíro», alegrarse, de la misma familia que «járis», gracia. En Santiago 1:2 no depende de que todo vaya bien, y en Lucas 2:10 es el anuncio de los ángeles.
+Joy, from “chairo”, to rejoice, of the same family as “charis”, grace. In James 1:2 it does not depend on everything going well, and in Luke 2:10 it is the angels’ announcement.
+
+G5485 charis
+De la familia de «jaíro», alegrarse. En griego era encanto y también un favor hecho con gusto, junto con la gratitud que despierta. En Pablo es el favor que Dios regala a quien no lo merece, como en Efesios 2:8. De ella vienen «carisma» y «eucaristía».
+From the family of “chairo”, to rejoice. In Greek it was charm and also a favor gladly done, along with the gratitude it awakens. In Paul it is the favor God gives to those who do not deserve it, as in Ephesians 2:8. “Charisma” and “eucharist” come from it.
+
+G5547 christos
+«Ungido», de «jrío», ungir. Traduce el hebreo «mashíaj», Mesías, como explica Juan 1:41. Antes de sonar a nombre propio era un título: Jesús es el Rey prometido, como confiesa Pedro en Mateo 16:16.
+“Anointed”, from “chrio”, to anoint. It translates the Hebrew “mashiach”, Messiah, as John 1:41 explains. Before it sounded like a name it was a title: Jesus is the promised King, as Peter confesses in Matthew 16:16.
+
+G5590 psyche
+Vida, aliento, uno mismo. Para Platón era un alma separable del cuerpo; en la Biblia suele seguir al hebreo «néfesh», la persona viva. Por eso en Marcos 8:35 unas versiones dicen «vida» y otras «alma».
+Life, breath, self. For Plato it was a soul separable from the body; in the Bible it usually follows the Hebrew “nephesh”, the living person. So in Mark 8:35 some versions say “life” and others “soul”.
+
+G5614 hosanna
+Del hebreo «hoshía na», «salva, por favor», el ruego de Salmos 118:25. Con el uso se volvió un grito de alabanza, como en Mateo 21:9, pero dentro sigue estando la petición.
+From the Hebrew “hoshia na”, “save, please”, the plea of Psalm 118:25. With use it became a shout of praise, as in Matthew 21:9, but the request is still inside it.
