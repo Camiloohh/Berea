@@ -217,7 +217,7 @@ const parts = [
   }],
   ['llegar desde un buscador: idioma de la página, título y dirección oficial', async () => {
     const p = await page(); await p.at('/biblia/john/3'); assert.match(await p.title(), /^John 3 · Berean Standard Bible/); assert.equal(await p.locator('#pre').count(), 0)
-    assert.equal(await p.evaluate(() => document.querySelector('link[rel=canonical]').href), U + '/biblia/john/3'); await p.goto(U + '/nada'); await p.waitForSelector('meta[name=robots][content=noindex]', { state: 'attached' })
+    assert.equal(await p.evaluate(() => new URL(document.querySelector('link[rel=canonical]').href).pathname), '/biblia/john/3'); await p.goto(U + '/nada'); await p.waitForSelector('meta[name=robots][content=noindex]', { state: 'attached' })
     const q = await page({ javaScriptEnabled: false }); await q.goto(U + '/biblia/juan/3'); assert.ok(await q.locator('#pre >> text=Nicodemo').first().isVisible()); await q.context().close()
     const r = await page({}, none); await r.at('/es'); await r.waitForSelector('.day .vt'); await r.waitForSelector('.mine .cb'); assert.deepEqual(r.errors, []); await r.context().close(); return p
   }],

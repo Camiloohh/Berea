@@ -11,13 +11,13 @@
     "run_worker_first": ["/api/*", "/aporte/*", "/robots.txt", "/sitemap.xml", "/sitemap-*.xml"]
   },
   // Dirección pública sin barra final, p. ej. "https://midominio.com". Se usa en las etiquetas para buscadores y redes.
-  "vars": { "SITE_URL": "" },
+  "vars": { "SITE_URL": "https://berea.site" },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "berea",
       // Se reemplaza con el id que devuelve `wrangler d1 create berea`
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "1220aa1d-0866-458f-87d7-72461cd57532",
       "migrations_dir": "migrations"
     }
   ],
