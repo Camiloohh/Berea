@@ -215,6 +215,26 @@ const parts = [
     const p = await page({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }, none); await p.at('/biblia/juan/3'); await p.tap('.pill >> nth=0'); await p.tap('.pick >> text=Romanos'); await p.tap('.pick-c >> text="8"'); await p.waitForURL('**/romanos/8'); await p.waitForSelector('.half .v, .scr .v'); await p.tap('text=Capítulo siguiente'); await p.waitForURL('**/romanos/9')
     for (const path of ['/', '/biblia/juan/3', '/comunidad', '/comunidad/nuevo', '/mi-estudio', '/acerca']) { await p.goto(U + path); await p.waitForTimeout(350); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'desborda a lo ancho: ' + path) } return p
   }],
+  ['celular: la barra del versículo se quita y no vuelve sola', async () => {
+    const p = await page({ viewport: { width: 360, height: 664 }, isMobile: true, hasTouch: true }, none), bars = () => p.locator('.bar').count()
+    await p.at('/biblia'); await p.waitForTimeout(400); assert.equal(await bars(), 0, 'entrar a la Biblia no selecciona nada')
+    await p.at('/biblia/juan/3/16'); await p.waitForSelector('.bar'); for (const x of await p.locator('.bar button').all()) { const r = await x.boundingBox(); assert.ok(r.x >= 0 && r.x + r.width <= 360, 'botón fuera de la pantalla') }
+    await p.tap('.bar > .icon'); await p.waitForTimeout(500); assert.equal(await bars(), 0, 'la ✕ la cierra'); await p.tapVerse(18); await p.waitForSelector('.bar'); await p.tapVerse(18); await p.waitForTimeout(300); assert.equal(await bars(), 0)
+    await p.tapVerse(18); await p.waitForSelector('.bar'); await p.keyboard.press('Escape'); await p.waitForTimeout(300); assert.equal(await bars(), 0, 'el botón Atrás del teléfono también')
+    // Cambiar de versión conserva el sitio y no selecciona
+    await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(1100); await p.tap('.pill.thin'); await p.tap('.vers >> text=Versión Biblia Libre'); await p.waitForTimeout(700); assert.equal(await bars(), 0); assert.ok(await p.evaluate(() => scrollY > 700)); return p
+  }],
+  ['celular: cambiar de libro con el panel abierto, volver y seguir donde se iba', async () => {
+    const p = await page({ viewport: { width: 360, height: 664 }, isMobile: true, hasTouch: true }, none); await p.at('/biblia/juan/3/16'); await p.tap('.bar >> text=Estudiar'); await p.waitForSelector('.study')
+    assert.ok(await p.waitForFunction(() => { const v = document.querySelector('.scr .v[data-v="16"]').getBoundingClientRect(); return v.top > 100 && v.top < document.querySelector('.study').getBoundingClientRect().top }), 'el versículo queda a la vista')
+    await p.tap('.pill >> nth=0'); await p.tap('.pick >> text="Salmos"'); await p.tap('.pick-c >> text="119"'); await p.waitForURL('**/salmos/119'); await p.waitForSelector('.scr .v[data-v="176"]') // Juan no tiene capítulo 119
+    assert.deepEqual([await p.locator('.study, .bar, dialog').count(), await p.evaluate(() => scrollY)], [0, 0])
+    await p.evaluate(() => scrollTo(0, 4000)); await p.waitForTimeout(1100); await p.tap('.nav.bottom >> text=Inicio'); await p.waitForSelector('.day'); await p.goBack(); await p.waitForSelector('.scr .v'); await p.waitForTimeout(300); assert.ok(await p.evaluate(() => Math.abs(scrollY - 4000) < 60), 'Atrás vuelve a la misma altura')
+    await p.tap('.nav.bottom >> text=Inicio'); await p.waitForSelector('.day'); await p.tap('.nav.bottom >> text=Biblia'); await p.waitForSelector('.scr .v'); await p.waitForTimeout(300); assert.ok(await p.evaluate(() => scrollY > 3000), 'la pestaña Biblia sigue donde se iba')
+    // La hoja se cierra arrastrando su encabezado
+    await p.tapVerse(60); await p.tap('.bar >> text=Estudiar'); await p.waitForSelector('.study'); await p.waitForTimeout(500); const cdp = await p.context().newCDPSession(p), h = await p.locator('.study-h').boundingBox(), T = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: y ? [{ x: 150, y }] : [] })
+    await T('touchStart', h.y + 20); for (let i = 1; i <= 8; i++) await T('touchMove', h.y + 20 + i * 20); await T('touchEnd'); await p.waitForTimeout(200); assert.equal(await p.locator('.study').count(), 0); return p
+  }],
   ['llegar desde un buscador: idioma de la página, título y dirección oficial', async () => {
     const p = await page(); await p.at('/biblia/john/3'); assert.match(await p.title(), /^John 3 · Berean Standard Bible/); assert.equal(await p.locator('#pre').count(), 0)
     assert.equal(await p.evaluate(() => new URL(document.querySelector('link[rel=canonical]').href).pathname), '/biblia/john/3'); await p.goto(U + '/nada'); await p.waitForSelector('meta[name=robots][content=noindex]', { state: 'attached' })

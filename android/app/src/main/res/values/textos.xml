@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nombre" translatable="false">Berea</string>
+    <string name="casa" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://berea.site\"}}]</string>
+    <string name="sin_navegador">Instala Google Chrome para usar Berea.</string>
+    <string name="leer">Seguir leyendo</string>
+    <string name="comunidad">Comunidad</string>
+    <string name="estudio">Mi estudio</string>
+</resources>

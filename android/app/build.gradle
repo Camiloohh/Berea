@@ -1,0 +1,41 @@
+plugins { id 'com.android.application' version '8.10.1' }
+
+// La firma de publicación vive fuera del repositorio: android/firma.properties (ver README)
+def firma = new Properties(), datos = rootProject.file('firma.properties')
+if (datos.exists()) datos.withInputStream { firma.load(it) }
+
+android {
+    namespace 'site.berea.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'site.berea.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        // Otra dirección para probar: gradle assembleDebug -Psitio=https://…
+        def sitio = project.findProperty('sitio') ?: 'https://berea.site'
+        buildConfigField 'String', 'SITIO', "\"${sitio}\""
+        manifestPlaceholders = [host: new URI(sitio).host]
+    }
+    buildFeatures { aidl true; buildConfig true }
+    signingConfigs {
+        if (datos.exists()) publicar {
+            storeFile rootProject.file(firma.archivo)
+            storePassword firma.clave
+            keyAlias firma.alias
+            keyPassword firma.clave
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (datos.exists()) signingConfig signingConfigs.publicar
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    dependenciesInfo { includeInApk false }
+    lint { checkReleaseBuilds false } // sus piezas no vienen en las herramientas sin conexión
+}

@@ -1,1 +1,43 @@
-{ "name": "Berea · Biblia y comunidad", "short_name": "Berea", "start_url": "/", "lang": "es", "description": "Lee, estudia y comparte la Biblia.", "display": "standalone", "background_color": "#f7f5f4", "theme_color": "#8c1320", "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }, { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }] }
+{
+  "name": "Berea · Biblia y comunidad",
+  "short_name": "Berea",
+  "start_url": "/",
+  "lang": "es",
+  "description": "Lee, estudia y comparte la Biblia.",
+  "display": "standalone",
+  "background_color": "#f7f5f4",
+  "theme_color": "#f7f5f4",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/",
+  "shortcuts": [
+    {
+      "name": "Seguir leyendo",
+      "url": "/biblia"
+    },
+    {
+      "name": "Comunidad",
+      "url": "/comunidad"
+    },
+    {
+      "name": "Mi estudio",
+      "url": "/mi-estudio"
+    }
+  ]
+}

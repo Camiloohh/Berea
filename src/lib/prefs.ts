@@ -44,5 +44,7 @@ createRoot(() => createEffect(() => {
   d.lang = prefs.lang
   if (prefs.theme === 'auto') delete d.dataset.theme
   else d.dataset.theme = prefs.theme
+  // La barra de estado del teléfono acompaña al tema elegido
+  for (const m of document.querySelectorAll<HTMLMetaElement>('meta[name=theme-color]')) m.content = prefs.theme === 'dark' || (prefs.theme === 'auto' && m.media.includes('dark')) ? '#141011' : '#f7f5f4'
   try { localStorage.setItem('prefs', JSON.stringify(prefs)) } catch { /* modo privado */ }
 }))

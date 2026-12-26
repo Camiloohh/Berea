@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fondo">#F7F5F4</color>
+    <color name="logo">#9B1420</color>
+    <color name="rojo">#8C1320</color>
+    <color name="crema">#FDF3EA</color>
+    <bool name="claro">true</bool>
+    <style name="Portada" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/portada</item>
+        <item name="android:colorBackground">@color/fondo</item>
+        <item name="android:statusBarColor">@color/fondo</item>
+        <item name="android:navigationBarColor">@color/fondo</item>
+        <item name="android:windowLightStatusBar">@bool/claro</item>
+    </style>
+</resources>

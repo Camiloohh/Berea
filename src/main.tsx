@@ -9,7 +9,9 @@ import { go, home, path, url } from './lib/router'
 import { api, askLogin, attempt, loadMe, modes, setAskLogin, setUser, unread, user } from './lib/session'
 import { current, setCurrent, toast } from './lib/toast'
 import { Avatar, Dialog, Icon } from './lib/ui'
+import { Logo } from './lib/logo'
 import { view } from './lib/view'
+import './lib/popover'
 import { dialog, setDialog, speaking, spot } from './bible/state'
 import { Tip } from './bible/Tip'
 import './styles.css'
@@ -118,7 +120,7 @@ function App() {
   return (
     <>
       <header class="bar-top" classList={{ reading: reading() }}>
-        <a class="logo" href="/" aria-label="Berea"><img src="/icon.svg" width="30" height="30" alt="" /><b>Berea</b></a>
+        <a class="logo" href="/" aria-label="Berea"><Logo size={30} /><b>Berea</b></a>
         <Nav />
         <Show when={reading()} fallback={<><span class="gap" /><button class="icon" aria-label={t('search')} title={t('search')} onClick={() => setDialog('search')}><Icon n="search" /></button><button class="icon" aria-label={t('settings')} title={t('settings')} onClick={() => setDialog('read')}><Icon n="abc" /></button></>}><ReaderTools /></Show>
         <Account />

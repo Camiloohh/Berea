@@ -5,13 +5,13 @@ import { prefs, SIZES, textDir, textLang, verName, verShort, version } from '../
 import { t } from '../lib/i18n'
 import { head } from '../lib/head'
 import { chapterMarks, get, marksRev, paint, put, type Ribbon } from '../lib/marks'
-import { go, parsePath, path, quietReplace, refPath, url } from '../lib/router'
-import { Failed, Icon, Loading } from '../lib/ui'
+import { backY, go, parsePath, path, quietReplace, refPath, url } from '../lib/router'
+import { backCloses, Failed, Icon, Loading } from '../lib/ui'
 import { toast } from '../lib/toast'
 import { Engine, type Spot } from './engine'
 import { blockHtml, chapterBlocks, plain, type Decor } from './blocks'
 import { loadBook } from './data'
-import { backTo, idLabel, linking, panel, sel, selLabel, setBackTo, setLinkTo, setPanel, setSel, setSpeaking, setSpot, speaking, spot } from './state'
+import { backTo, idLabel, linking, panel, sel, selLabel, setBackTo, setLinking, setLinkTo, setPanel, setSel, setSpeaking, setSpot, speaking, spot } from './state'
 import { talkKey, talkOf } from './talk'
 import { DrawBar } from './Actions'
 import { Pages } from './Pages'
@@ -131,7 +131,7 @@ function BookView() {
       if (!path().startsWith('/biblia')) return
       const r = target()
       void eng.open(vid(r.b, r.c || 1, r.v1 || 1))
-      if (r.v1) setSel({ b: r.b, c: r.c, v1: r.v1, v2: r.v2 })
+      setSel(parsePath(path())?.v1 ? { b: r.b, c: r.c, v1: r.v1, v2: r.v2 } : null)
     }))
     createEffect(on([size, () => prefs.size, () => prefs.cols, () => prefs.lines], () => { if (measure()) void eng.open(eng.anchor, false); else eng.refresh() }, { defer: true }))
     createEffect(on(() => prefs.ver, (v) => { eng.ver = v; setSel(null); void eng.open(eng.anchor, false) }, { defer: true }))
@@ -193,31 +193,73 @@ function ScrollView() {
   let el!: HTMLDivElement
   const at = createMemo(() => { url(); return target() }, undefined, { equals: (a, z) => a.b === z.b && a.c === z.c && a.v1 === z.v1 })
   const place = createMemo(() => `${at().b}.${at().c || 1}`)
-  const [data, { refetch }] = createResource(() => [prefs.ver, at().b] as const, ([ver, b]) => loadBook(ver, b))
+  const [data, { refetch }] = createResource(() => [prefs.ver, at().b] as const, async ([ver, b]) => ({ ver, b, d: await loadBook(ver, b) }))
+  /** El libro pedido. Mientras llega, el anterior no vale: puede no tener ni el capítulo. */
+  const text = () => { const x = data.error ? undefined : data.latest; return x && x.b === at().b && x.ver === prefs.ver ? x.d : undefined }
   useSelection(() => el)
   usePen(() => el, false)
   const step = (d: 1 | -1) => {
     let b = at().b, c = (at().c || 1) + d
     if (c < 1) { if (b === 1) return; b--; c = book(b).ch } else if (c > book(b).ch) { if (b === 66) return; b++; c = 1 }
-    setSel(null)
     go(refPath({ b, c, v1: 0, v2: 0 }))
-    scrollTo(0, 0)
   }
   const html = createMemo(() => {
-    const d = data.latest
-    if (!d || data.loading) return ''
+    const d = text()
+    if (!d) return ''
     const [b, c] = place().split('.').map(Number) as [number, number]
     look(); prefs.lines; prefs.lang
     const ver = prefs.ver, dec = decor(b, c)
     return chapterBlocks(d, ver, b, c, true).map((x) => blockHtml(x, b, ver, dec)).join('')
   })
-  createEffect(() => { el.innerHTML = html() })
-  createEffect(on([() => !!html(), at], ([ok]) => {
-    if (!ok) return
-    const r = at(), c = r.c || 1, n = data()?.c[c - 1]?.length ?? 1
-    remember({ id: vid(r.b, c, r.v1 || 1), b: r.b, c1: c, v1: 1, c2: c, v2: n, page: 0, pages: 0, done: true })
-    if (r.v1) { setSel({ b: r.b, c, v1: r.v1, v2: r.v2 }); requestAnimationFrame(() => [...el.querySelectorAll<HTMLElement>('.v')].findLast((x) => +x.dataset.v! <= r.v1)?.scrollIntoView({ block: 'center' })) }
+  // Un repintado del mismo capítulo (llegan las marcas de la comunidad…) espera a que se suelte el texto
+  // que se está seleccionando: cambiarlo debajo del dedo deshace la selección
+  const held = () => { const s = getSelection(); return !!s && !s.isCollapsed && el.contains(s.anchorNode) }
+  let shown = ''
+  createEffect(() => {
+    const h = html(), p = place(), draw = () => { el.innerHTML = h }
+    if (!h || p !== shown || !held()) { shown = h && p; draw(); return }
+    const free = () => { if (!held()) { document.removeEventListener('selectionchange', free); draw() } }
+    document.addEventListener('selectionchange', free)
+    onCleanup(() => document.removeEventListener('selectionchange', free))
+  })
+  const ready = createMemo(() => !!html())
+  let seen: URL | undefined
+  const mark = (id: number) => { const { b, c } = unvid(id); remember({ id, b, c1: c, v1: 1, c2: c, v2: text()?.c[c - 1]?.length ?? 1, page: 0, pages: 0, done: true }) }
+  /** Guarda por qué versículo va la lectura; se llama cuando la página lleva un momento quieta. */
+  const here = () => {
+    const v = [...el.querySelectorAll<HTMLElement>('.v')].find((x) => x.getBoundingClientRect().bottom > 130), id = v && vid(at().b, +v.dataset.c!, +v.dataset.v!)
+    if (id && id !== spot()?.id) mark(id)
+  }
+  const show = (v: number, block: 'center' | 'start') => requestAnimationFrame(() => [...el.querySelectorAll<HTMLElement>('.v')].filter((x) => +x.dataset.v! <= v).at(-1)?.scrollIntoView({ block }))
+  createEffect(on([ready, url, () => prefs.lang], ([ok, u], old) => {
+    if (!ok || !path().startsWith('/biblia')) return
+    const r = at(), c = r.c || 1
+    if (seen === u) { // otra versión u otro idioma: se sigue en el mismo versículo, sin volver a seleccionar el de la dirección
+      const id = untrack(spot)?.id ?? vid(r.b, c, 1)
+      mark(id)
+      if (old && !old[0] && id % 1000 > 1) show(id % 1000, 'start')
+      return
+    }
+    seen = u
+    mark(vid(r.b, c, r.v1 || 1))
+    setPanel(null)
+    const asked = !!parsePath(path())?.v1 && backY === null // sin versículo en la dirección se sigue donde se dejó, sin seleccionar nada
+    setSel(asked ? { b: r.b, c, v1: r.v1, v2: r.v2 } : null)
+    const y = backY
+    if (y !== null) requestAnimationFrame(() => { scrollTo(0, y); here() }) // cuando el texto ya está puesto
+    else if (asked) show(r.v1, 'center')
+    else if (r.v1 > 1) show(r.v1, 'start')
+    else scrollTo(0, 0)
   }))
+  // Lo elegido queda siempre a la vista: ni la barra de acciones ni el panel lo tapan
+  createEffect(on([sel, panel], ([s, open]) => { if (s && !s.parts) requestAnimationFrame(() => {
+    const r = el.querySelector(`.v[data-c="${s.c}"][data-v="${s.v1}"]`)?.getBoundingClientRect(), top = 122, low = innerHeight * (open ? 0.3 : 1) - (open ? 0 : 205)
+    if (r && (r.bottom > low || r.top < top)) scrollBy({ top: Math.min(r.top - top, r.bottom > low ? r.bottom - low : 0) || r.top - top, behavior: 'smooth' })
+  }) }))
+  let still = 0
+  const read = () => { clearTimeout(still); still = window.setTimeout(here, 900) }
+  addEventListener('scroll', read, { passive: true })
+  onCleanup(() => { clearTimeout(still); removeEventListener('scroll', read) })
   createEffect(on(speaking, (id) => { if (id) el.querySelector(`.v[data-v="${id % 1000}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }) }))
   // Deslizar a los lados cambia de capítulo
   let x0 = 0, y0 = 0, t0 = 0
@@ -278,6 +320,10 @@ export function toggleRibbon() {
 }
 
 export default function Reader() {
+  backCloses(sel, () => { getSelection()?.removeAllRanges(); setSel(null) })
+  backCloses(panel, () => setPanel(null))
+  backCloses(linking, () => setLinking(null))
+  backCloses(pen, () => setPen(null))
   onCleanup(() => { setSel(null); setPanel(null); setSpot(null); if (speaking()) { setSpeaking(null); speechSynthesis.cancel() } })
   return (
     <div class="reader" classList={{ book: bookMode() }}>

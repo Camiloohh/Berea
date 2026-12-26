@@ -1,0 +1,6 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": { "namespace": "android_app", "package_name": "site.berea.app", "sha256_cert_fingerprints": ["27:DE:B1:4F:C7:56:F1:C8:95:54:67:16:69:62:A5:0B:B8:FA:BF:6B:C7:FF:5F:F3:C5:6A:B4:99:09:22:C4:28"] }
+  }
+]

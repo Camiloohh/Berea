@@ -1,3 +1,5 @@
+<img src="docs/logo/berea-fiel.svg" width="96" alt="">
+
 # Berea
 
 **La Biblia en la web, como un libro real, con una comunidad que estudia junto a cada versículo.**
@@ -6,6 +8,8 @@ El nombre viene de Hechos 17:11: los de Berea «escudriñaban cada día las Escr
 
 ![Estudio palabra por palabra del Salmo 23](docs/estudio.png)
 
+<p><img src="docs/celular-leer.png" width="240" alt="Lectura en el celular con Juan 3:16 elegido"> <img src="docs/celular-estudiar.png" width="240" alt="Panel de estudio en el celular, con tema oscuro"></p>
+
 ## Qué hace
 
 - **Leer.** Un libro 3D que se hojea con el ratón, el teclado o el dedo; en celulares, lectura continua. Voz en alto, temas claro y oscuro, y funciona sin conexión con lo que ya abriste.
@@ -13,6 +17,7 @@ El nombre viene de Hechos 17:11: los de Berea «escudriñaban cada día las Escr
 - **Estudiar.** Comparar versiones, leer palabra por palabra con su origen, seguir referencias cruzadas y buscar en todo el texto, también en el original escribiendo con letras latinas (`agape`).
 - **Marcar.** Rotulador de colores, notas, marcapáginas y conexiones entre pasajes. Sin cuenta se guardan en el dispositivo; con cuenta, viajan contigo.
 - **Compartir.** Reflexiones, preguntas, testimonios y enseñanzas unidas al versículo del que hablan, con respuestas, denuncias y moderación.
+- **En el celular**, como web o como aplicación de Android.
 - **En español e inglés**, para invitados y para quien entra con Google.
 
 ## Principios
@@ -28,6 +33,7 @@ El nombre viene de Hechos 17:11: los de Berea «escudriñaban cada día las Escr
 | Interfaz | SolidJS, TypeScript y Vite. El libro es HTML y CSS 3D, sin motor gráfico |
 | Servidor | Cloudflare Workers con Hono |
 | Datos | Cloudflare D1 (SQLite) con búsqueda de texto completo |
+| Android | Java sin librerías: abre la web a pantalla completa con Chrome (Trusted Web Activity). Pesa 30 KB |
 | Pruebas | Vitest y Playwright |
 
 ## Verla en tu computador
@@ -70,6 +76,8 @@ Las pruebas crean usuarios y aportes en la base **local**. Para vaciarla: borra 
 - `shared`: libros, citas y tipos que usan ambos lados.
 - `worker/pages.ts`, `scripts/prerender.mjs`: lo que leen los buscadores.
 - `shared/versions.ts`: catálogo de versiones, con su idioma y su licencia.
+- `src/lib/logo.tsx`: el logo, que toma el color del sitio donde se pone. El original está en `docs/logo`.
+- `android`: la aplicación.
 - `scripts`: convierten los textos originales en `public/bible`. `data/etym.txt` y `data/gloss-es.txt` se editan a mano.
 - `migrations`: tablas de la base de datos.
 
@@ -95,6 +103,26 @@ El origen de cada palabra tiene tres capas, y la web distingue siempre cuál es 
 Para añadir una versión: una línea en `shared/versions.ts`, otra en `SRC` y `npm run data`. Antes, lee su página de licencia: que esté en eBible no significa que se pueda redistribuir. El plan gratuito de Cloudflare admite 20.000 archivos por publicación; ahora son unos 11.100.
 
 Todas las versiones usan la numeración más común, para que el mismo versículo coincida al compararlas.
+
+## Aplicación de Android
+
+`android/` es una aplicación mínima que muestra https://berea.site con el Chrome del teléfono, sin su barra. Todo cambio de la web llega solo; únicamente hay que publicar otra versión si cambian el icono, el nombre o los atajos. Necesita Android 8 o superior.
+
+Con JDK 17, el SDK de Android 35 y Gradle 8.14, desde `android/`:
+
+```
+gradle assembleDebug
+```
+
+**Pantalla completa.** Chrome solo quita su barra si `public/.well-known/assetlinks.json`, ya publicado en la web, contiene la huella SHA-256 de la firma con la que se hizo la aplicación. Cada computador firma las pruebas con su propia clave: mira la tuya con `gradle signingReport`.
+
+**Firma de publicación.** Se crea una sola vez y no se puede perder. Desde `android/`:
+
+```
+keytool -genkeypair -v -keystore berea.jks -alias berea -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Después crea `android/firma.properties` con `archivo=berea.jks`, `alias=berea` y `clave=` la que elegiste, añade su huella a `assetlinks.json` y compila con `gradle bundleRelease` (Google Play) o `gradle assembleRelease` (APK). Si se publica en Google Play, añade también la huella que muestra Play Console en «Firma de aplicaciones». Git ignora la clave y ese archivo: nunca los subas.
 
 ## Buscadores
 

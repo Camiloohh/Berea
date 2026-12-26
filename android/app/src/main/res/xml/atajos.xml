@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="leer" android:enabled="true" android:icon="@drawable/atajo_leer" android:shortcutShortLabel="@string/leer">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="site.berea.app" android:targetClass="site.berea.app.Inicio" android:data="https://berea.site/biblia" />
+    </shortcut>
+    <shortcut android:shortcutId="comunidad" android:enabled="true" android:icon="@drawable/atajo_comunidad" android:shortcutShortLabel="@string/comunidad">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="site.berea.app" android:targetClass="site.berea.app.Inicio" android:data="https://berea.site/comunidad" />
+    </shortcut>
+    <shortcut android:shortcutId="estudio" android:enabled="true" android:icon="@drawable/atajo_estudio" android:shortcutShortLabel="@string/estudio">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="site.berea.app" android:targetClass="site.berea.app.Inicio" android:data="https://berea.site/mi-estudio" />
+    </shortcut>
+</shortcuts>

@@ -110,7 +110,7 @@ export function Search(p: { onClose: () => void; initial?: string }) {
           <Show when={state() !== 'fail'} fallback={<p class="dim">{t('offline')}</p>}>
             <Show when={res()} fallback={<Show when={state() === 'busy'} fallback={<Show when={!ref()}><p class="dim">{t('search_hint')}</p></Show>}><Loading /></Show>}>
               {(r) => <>
-                <p class="dim" role="status">{r().total ? tn(r().total, 'result', 'results') : t('no_results')} {r().total > r().hits.length ? t('first_n', { n: r().hits.length }) : ''}</p>
+                <p class="dim" role="status">{r().total ? tn(r().total, 'result', 'results') : t('no_results')}{r().total > r().hits.length ? '. ' : ''}{r().total > r().hits.length ? t('first_n', { n: r().hits.length }) : ''}</p>
                 <Show when={!r().total && version(prefs.ver).lang !== prefs.lang && !inMain()}><button class="btn" onClick={() => setInMain(true)}>{t('search_in', { x: version(MAIN[prefs.lang]).name })}</button></Show>
                 <ul class="hits"><For each={r().hits}>{(h) => <li><button onClick={() => open(fromSpan(h.id, h.id))}><b>{idLabel(h.id)}</b><span lang={textLang(searched(late()), Math.floor(h.id / 1e6))} dir={textDir(searched(late()), Math.floor(h.id / 1e6))}><Marked text={h.text} terms={r().terms} /></span></button></li>}</For></ul>
               </>}
@@ -140,12 +140,12 @@ export function ReadSettings(p: { onClose: () => void; reading: boolean }) {
       <Row k="theme"><Segmented label={t('theme')} value={prefs.theme} onChange={(v) => setPrefs('theme', v)} options={[['auto', t('auto')], ['light', t('light')], ['dark', t('dark')]]} /></Row>
       <Row k="language"><Segmented label={t('language')} value={prefs.lang} onChange={(v) => setPrefs('lang', v)} options={[['es', 'Español'], ['en', 'English']]} /></Row>
       <Row k="version"><button class="btn pickv" onClick={() => { p.onClose(); setDialog('ver') }}><bdi>{verName(version(prefs.ver), prefs.lang)}</bdi><Icon n="right" size={18} /></button></Row>
-      <Row k="view"><Segmented label={t('view')} value={prefs.mode} onChange={(v) => setPrefs('mode', v)} options={[['auto', t('auto')], ['book', t('view_book')], ['scroll', t('view_scroll')]]} /></Row>
+      <div class="wideonly"><Row k="view"><Segmented label={t('view')} value={prefs.mode} onChange={(v) => setPrefs('mode', v)} options={[['auto', t('auto')], ['book', t('view_book')], ['scroll', t('view_scroll')]]} /></Row></div>
       <div class="set col"><span>{t('layout')}</span><Segmented label={t('layout')} value={prefs.lines} onChange={(v) => setPrefs('lines', v)} options={[['auto', t('auto')], ['verse', t('layout_verse')], ['para', t('layout_para')]]} /></div>
-      <Show when={p.reading}>
+      <Show when={p.reading}><div class="wideonly">
         <Row k="columns"><Segmented label={t('columns')} value={prefs.cols} onChange={(v) => setPrefs('cols', v)} options={[[0, t('auto')], [1, '1'], [2, '2']]} /></Row>
         <div class="set col"><span>{t('motion')}</span><Segmented label={t('motion')} value={prefs.motion} onChange={(v) => setPrefs('motion', v)} options={[['auto', t('auto')], ['full', t('motion_full')], ['simple', t('motion_simple')], ['none', t('motion_none')]]} /></div>
-      </Show>
+      </div></Show>
     </Dialog>
   )
 }

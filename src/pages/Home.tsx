@@ -55,7 +55,7 @@ function MyBible() {
   const last = () => get<Ribbon>('pos:last')?.v
   const open = () => {
     if (opening()) return
-    const to = last() ? refPath({ ...fromSpan(last()!, last()!), v1: 0, v2: 0 }) : '/biblia'
+    const to = '/biblia' // sigue donde se dejó
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || prefs.motion === 'none') { go(to); return }
     setOpening(true)
     setTimeout(() => go(to), 640)

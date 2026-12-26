@@ -1,4 +1,4 @@
-import { createEffect, onCleanup, onMount, Show, type JSX } from 'solid-js'
+import { createEffect, createMemo, on, onCleanup, onMount, Show, type JSX } from 'solid-js'
 import { t } from './i18n'
 
 const P: Record<string, string> = {
@@ -27,11 +27,30 @@ export const Icon = (p: { n: string; size?: number; fill?: boolean }) => (
 )
 export const TYPE_ICON = { comment: 'chat', idea: 'bulb', question: 'help', teaching: 'cap', sermon: 'mic', testimony: 'heart', revelation: 'sun', word: 'abc' } as const
 
+/** En pantallas táctiles, el botón Atrás del sistema cierra primero lo que esté abierto encima. */
+export function backCloses(open: () => unknown, close: () => void) {
+  const W = (window as { CloseWatcher?: new () => EventTarget & { destroy(): void } }).CloseWatcher
+  if (!W || !matchMedia('(pointer: coarse)').matches) return
+  createEffect(on(createMemo(() => !!open()), (is) => {
+    if (!is) return
+    const w = new W()
+    w.addEventListener('close', close)
+    onCleanup(() => w.destroy())
+  }))
+}
+/** En el celular, las hojas que suben desde abajo también se cierran arrastrando su encabezado. */
+export function pullDown(el: HTMLElement, max: number, close: () => void) {
+  let y0 = 0, d = 0, on = false
+  el.addEventListener('touchstart', (e) => { on = innerWidth <= max && !!(e.target as Element).closest('.dlg-h, .study-h, .tabs'); y0 = e.touches[0]!.clientY; d = 0 }, { passive: true })
+  el.addEventListener('touchmove', (e) => { if (on) { d = Math.max(0, e.touches[0]!.clientY - y0); el.style.transform = d > 6 ? `translateY(${d}px)` : '' } }, { passive: true })
+  const end = (e: TouchEvent) => { if (!on) return; on = false; if (d > 90 && e.type === 'touchend') close(); el.style.transform = '' }
+  el.addEventListener('touchend', end); el.addEventListener('touchcancel', end)
+}
 /** Ventana modal nativa: el navegador se encarga del foco, Esc y el fondo. */
 export function Dialog(p: { title: string; onClose: () => void; children: JSX.Element; wide?: boolean; plain?: boolean }) {
   let el!: HTMLDialogElement
   const id = `d${Math.random().toString(36).slice(2, 8)}`
-  onMount(() => { el.showModal() })
+  onMount(() => { el.showModal(); pullDown(el, 600, () => el.close()) })
   let gone = false // al desmontarse, su «close» llega tarde y no debe cerrar la ventana siguiente
   onCleanup(() => { gone = true; if (el.open) el.close() })
   return (

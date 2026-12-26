@@ -8,6 +8,7 @@ import { crossRefs, loadBook, verses } from './data'
 import { jump, setPanel, setSel, spot } from './state'
 import { parsePath, refPath } from '../lib/router'
 import { talkAt } from './talk'
+import { isOpen } from '../lib/popover'
 
 type Target = { kind: 'ref'; a: number; z: number } | { kind: 'verse'; b: number; c: number; v: number } | { kind: 'note'; text: string }
 
@@ -50,7 +51,7 @@ export function Tip() {
     box.style.left = `${x}px`
     box.style.top = `${y}px`
   }
-  const hide = () => { clearTimeout(timer); if (box.matches(':popover-open')) box.hidePopover(); setTarget(null); anchor = null }
+  const hide = () => { clearTimeout(timer); if (isOpen(box)) box.hidePopover(); setTarget(null); anchor = null }
   const read = async (el: Element): Promise<Target | null> => {
     const d = (el as HTMLElement).dataset
     if (d.ref) { const [a, z] = d.ref.split('-').map(Number); return { kind: 'ref', a: a!, z: z! } }
@@ -61,11 +62,11 @@ export function Tip() {
     return { kind: 'note', text: (notes && notes[v!]?.[i!]) || '' }
   }
   const show = async (el: Element, byTouch = false) => {
-    if (anchor === el && box.matches(':popover-open')) return
+    if (anchor === el && isOpen(box)) return
     const x = await read(el)
     if (!x || !el.isConnected) return
     anchor = el; setTouch(byTouch); setTarget(x)
-    if (!box.matches(':popover-open')) box.showPopover()
+    if (!isOpen(box)) box.showPopover()
     place()
   }
   const HOT = '[data-ref], a.n, a.fn'

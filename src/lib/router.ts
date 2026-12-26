@@ -7,11 +7,17 @@ export { url }
 export const path = () => url().pathname
 /** El inicio, también en sus direcciones por idioma. */
 export const home = () => /^\/(es|en)?$/.test(path())
-addEventListener('popstate', () => setUrl(new URL(location.href)))
+/** Al volver con «Atrás», la altura a la que se había dejado esa página. */
+export let backY: number | null = null
+addEventListener('popstate', (e) => { backY = (e.state as { y?: number } | null)?.y ?? null; setUrl(new URL(location.href)) })
 
 export function go(to: string, replace = false) {
   // Repetir la dirección actual no añade historial, pero sí vuelve a llevar al pasaje
-  if (to !== location.pathname + location.search) history[replace ? 'replaceState' : 'pushState'](null, '', to)
+  if (to !== location.pathname + location.search) {
+    if (!replace) history.replaceState({ y: Math.round(scrollY) }, '')
+    history[replace ? 'replaceState' : 'pushState'](null, '', to)
+  }
+  backY = null
   setUrl(new URL(location.href))
   if (!replace && !to.startsWith('/biblia')) scrollTo(0, 0)
 }

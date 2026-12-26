@@ -13,3 +13,15 @@ public/bible
 .env*
 client_secret*.json
 *.pem
+
+# Aplicación de Android: lo que se genera y la firma, que nunca se publica
+android/.gradle
+android/.usuario
+android/build
+android/app/build
+android/local.properties
+android/firma.properties
+*.jks
+*.keystore
+*.apk
+*.aab

@@ -8,7 +8,7 @@ const API = 'http://localhost:8787'
 export default defineConfig({
   plugins: [solid(), { name: 'paginas', apply: 'build', closeBundle: () => prerender() }],
   publicDir: fast ? false : 'public',
-  build: { target: 'es2022', modulePreload: { polyfill: false }, emptyOutDir: !fast },
+  build: { target: ['chrome90', 'firefox90', 'safari15'], modulePreload: { polyfill: false }, emptyOutDir: !fast },
   server: {
     // En desarrollo la API corre en wrangler; el Worker solo acepta escrituras de su propio origen
     proxy: { '/api': { target: API, changeOrigin: true, configure: (p) => { p.on('proxyReq', (r) => { if (r.getHeader('origin')) r.setHeader('origin', API) }) } } },

@@ -1,5 +1,5 @@
 // Panel de estudio: todo lo que rodea a un versículo, sin salir de la página.
-import { createEffect, createMemo, createResource, createSignal, For, Match, on, onCleanup, Show, Switch } from 'solid-js'
+import { createEffect, createMemo, createResource, createSignal, For, Match, on, onCleanup, onMount, Show, Switch } from 'solid-js'
 import { bookName, fromSpan, label, span, unvid, vid } from '../../shared/refs'
 import { LIMITS, type Link, type Post } from '../../shared/types'
 import { prefs, setPrefs, textDir, textLang, verName, verShort } from '../lib/prefs'
@@ -9,7 +9,7 @@ import { api, attempt, needUser, user } from '../lib/session'
 import { go } from '../lib/router'
 import { toast } from '../lib/toast'
 import { Cited, RefLink } from '../lib/rich'
-import { Failed, Grow, Icon, Loading } from '../lib/ui'
+import { Failed, Grow, Icon, Loading, pullDown } from '../lib/ui'
 import { AmenButton, PostCard } from '../community/Post'
 import { crossRefs, interlinear, verses } from './data'
 import { panel, sel, selLabel, selRef, setDialog, setLinking, setPanel, setSel, setTalkRev, spot, talkRev, type Sel, type Tab } from './state'
@@ -180,10 +180,11 @@ function MyNote(p: { s: Sel }) {
 export function Study() {
   // Sin versículo elegido, el panel habla del primero visible
   const s = createMemo<Sel | null>(() => { const x = sel(), p = spot(); return x ? { b: x.b, c: x.c, v1: x.v1, v2: x.v2 } : p ? { b: p.b, c: unvid(p.id).c, v1: unvid(p.id).v, v2: unvid(p.id).v } : null }, null, { equals: (a, z) => JSON.stringify(a) === JSON.stringify(z) })
-  let body!: HTMLDivElement
+  let body!: HTMLDivElement, el!: HTMLElement
+  onMount(() => pullDown(el, 860, () => setPanel(null)))
   createEffect(on(panel, () => { body.scrollTop = 0 }))
   return (
-    <aside class="study" aria-label={s() ? selLabel(s()!) : undefined}>
+    <aside ref={el} class="study" aria-label={s() ? selLabel(s()!) : undefined}>
       <Show when={s()}>{(x) => <>
         <header class="study-h">
           <h2>{selLabel(x())}</h2>
