@@ -19,10 +19,10 @@ Lo que falta para que Berea sirva también a teólogos, escatólogos, pastores y
 
 ## Fase 2. Taller de estudio
 
-- [ ] **Cuadernos por tema** que reúnan versículos, palabras, notas y conexiones, en el orden que se quiera.
-- [ ] **Exportar a Word y PDF** con las citas bien puestas.
-- [ ] **Evangelios en paralelo**: el mismo relato en Mateo, Marcos, Lucas y Juan.
-- [ ] **Comentarios clásicos** de dominio público junto al versículo.
+- [x] **Cuadernos por tema** que reúnan versículos, palabras, notas y conexiones, en el orden que se quiera.
+- [x] **Exportar a Word y PDF** con las citas bien puestas.
+- [x] **Evangelios en paralelo**: el mismo relato en Mateo, Marcos, Lucas y Juan.
+- [x] **Comentarios clásicos** de dominio público junto al versículo (en inglés: no hay ninguno libre en español).
 
 ## Fase 3. Profecía y escatología
 

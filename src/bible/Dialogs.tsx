@@ -35,6 +35,7 @@ export function Picker(p: { onClose: () => void }) {
                   <div class="pick-b"><For each={BOOKS.filter((x) => x.group === g)}>{(x) => (
                     <button classList={{ on: here() === x.n }} onClick={() => (x.ch === 1 ? open({ b: x.n, c: 1, v1: 0, v2: 0 }) : setB(x.n))}>{x[prefs.lang]}</button>
                   )}</For></div>
+                  <Show when={g === 'gospels'}><a class="pick-a" href="/evangelios" onClick={p.onClose}><Icon n="compare" size={19} />{t('gsp')}</a></Show>
                 </div>
               )}</For>
             </section>

@@ -54,3 +54,5 @@ export const textDir = (id: Ver, b: number): 'rtl' | 'ltr' => (/^(he|ar|fa)$/.te
 export const PACK = 8, IL_PACK = 3
 /** Una palabra con tantas apariciones tiene su propio archivo de concordancia. */
 export const OWN_FILE = 1500
+/** Capítulos por archivo de cada comentario clásico. */
+export const COM_PACK = { jfb: 3, mhenry: 1 } as const

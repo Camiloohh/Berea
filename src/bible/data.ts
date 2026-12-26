@@ -1,4 +1,4 @@
-import { IL_PACK, OWN_FILE, PACK } from '../../shared/versions'
+import { COM_PACK, IL_PACK, OWN_FILE, PACK } from '../../shared/versions'
 import type { Ver } from '../lib/prefs'
 import type { Lang } from '../../shared/refs'
 import { span, unvid, type Ref } from '../../shared/refs'
@@ -87,6 +87,19 @@ export async function concordance(s: string, n: number): Promise<Conc | null> {
 }
 /** Diccionario completo en inglés: Abbott-Smith (griego) o Brown-Driver-Briggs (hebreo y arameo). */
 export const dictionary = async (s: string) => (await file<Record<string, string>>(`dict/${s[0]}${Math.floor(+s.slice(1) / 100)}.json`))[s]
+export type Classic = keyof typeof COM_PACK
+export interface Remark { a: number; z: number; text: string; intro?: true; cut?: true }
+/** Lo que un comentario clásico dice de un versículo: la nota que lo cubre y, al empezar el capítulo, su introducción. */
+export async function commentary(which: Classic, id: number): Promise<Remark[]> {
+  const { b, c, v } = unvid(id), size = COM_PACK[which], base = id - v
+  const ch = (await file<(0 | { n: number; i?: string; v: [number, string, 1?][] })[]>(`com/${which}/${b}-${Math.floor((c - 1) / size)}.json`))[(c - 1) % size]
+  if (!ch) return []
+  const i = ch.v.findLastIndex((x) => x[0] <= v), x = ch.v[i], out: Remark[] = []
+  if (ch.i && i < 1 && (i < 0 || v === x![0])) out.push({ a: base, z: base + 999, text: ch.i, intro: true })
+  // El breve no dice hasta dónde llega cada nota; el amplio va por secciones seguidas
+  if (x) out.push({ a: base + x[0], z: base + (which === 'jfb' ? x[0] : (ch.v[i + 1]?.[0] ?? ch.n + 1) - 1), text: x[1], ...(x[2] ? { cut: true as const } : {}) })
+  return out
+}
 export const refSpanKey = (r: Ref) => span(r).join('-')
 
 /** Un versículo por día, el mismo para todos. */

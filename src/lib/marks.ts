@@ -53,7 +53,7 @@ export function put(id: string, value: unknown) {
   bump((n) => n + 1)
   later()
   if (user()) { clearTimeout(syncTimer); syncTimer = window.setTimeout(sync, 2500) }
-  else if (data && /^(hl|note|link):/.test(id)) nudge()
+  else if (data && /^(hl|note|link|nb):/.test(id)) nudge()
 }
 let nudged = !!sessionStorage.getItem('nudged')
 function nudge() {

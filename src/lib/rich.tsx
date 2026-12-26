@@ -22,24 +22,24 @@ export function Cited(p: { text: string }) {
 const Inline = (p: { text: string }) => <For each={p.text.split(/\*\*(.+?)\*\*/)}>{(s, i) => (i() % 2 ? <strong><Cited text={s} /></strong> : <Cited text={s} />)}</For>
 
 /** Formato mínimo: párrafos, «## subtítulo», «- lista», «> cita» y **negrita**. Nunca interpreta HTML. */
-export function Rich(p: { text: string }) {
-  const blocks = () => {
-    const out: { k: 'p' | 'h' | 'l' | 'q'; lines: string[] }[] = []
-    for (const line of p.text.split('\n')) {
-      const m = line.match(/^(##? |- |> )(.*)$/)
-      const k = !m ? 'p' : m[1]![0] === '#' ? 'h' : m[1]![0] === '-' ? 'l' : 'q'
-      const text = m ? m[2]! : line
-      const last = out.at(-1)
-      if (!line.trim()) { out.push({ k: 'p', lines: [] }); continue }
-      if (last && last.k === k && last.lines.length && k !== 'h') last.lines.push(text)
-      else out.push({ k, lines: [text] })
-    }
-    return out.filter((b) => b.lines.length)
+export function blocksOf(source: string) {
+  const out: { k: 'p' | 'h' | 'l' | 'q'; lines: string[] }[] = []
+  for (const line of source.split('\n')) {
+    const m = line.match(/^(##? |- |> )(.*)$/)
+    const k = !m ? 'p' : m[1]![0] === '#' ? 'h' : m[1]![0] === '-' ? 'l' : 'q'
+    const text = m ? m[2]! : line
+    const last = out.at(-1)
+    if (!line.trim()) { out.push({ k: 'p', lines: [] }); continue }
+    if (last && last.k === k && last.lines.length && k !== 'h') last.lines.push(text)
+    else out.push({ k, lines: [text] })
   }
+  return out.filter((b) => b.lines.length)
+}
+export function Rich(p: { text: string }) {
   const lines = (l: string[]) => <For each={l}>{(s, i) => <>{i() ? <br /> : null}<Inline text={s} /></>}</For>
   return (
     <div class="rich">
-      <For each={blocks()}>{(b) => b.k === 'h' ? <h3><Inline text={b.lines[0]!} /></h3>
+      <For each={blocksOf(p.text)}>{(b) => b.k === 'h' ? <h3><Inline text={b.lines[0]!} /></h3>
         : b.k === 'l' ? <ul><For each={b.lines}>{(s) => <li><Inline text={s} /></li>}</For></ul>
         : b.k === 'q' ? <blockquote>{lines(b.lines)}</blockquote> : <p>{lines(b.lines)}</p>}</For>
     </div>

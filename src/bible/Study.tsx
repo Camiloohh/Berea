@@ -5,6 +5,7 @@ import { LIMITS, type Link, type Post } from '../../shared/types'
 import { prefs, setPrefs, textDir, textLang, verName, verShort } from '../lib/prefs'
 import { t, type Key } from '../lib/i18n'
 import { get, list, noteId, put, type MyLink, type Note } from '../lib/marks'
+import { setSaving } from '../lib/notebooks'
 import { api, attempt, needUser, user } from '../lib/session'
 import { go } from '../lib/router'
 import { toast } from '../lib/toast'
@@ -17,7 +18,10 @@ import { panel, sel, selLabel, selRef, setDialog, setLinking, setPanel, setSel, 
 import { VerseText } from './Tip'
 import { compared } from './Versions'
 import { WordCard } from './Word'
+import { view } from '../lib/view'
 
+const Commentaries = view(() => import('../study/Commentary').then((m) => m.Commentaries), true)
+const Parallel = view(() => import('../study/Gospels').then((m) => m.Parallel), true)
 const TABS: [Tab, Key, string][] = [['community', 'tab_community', 'people'], ['refs', 'tab_refs', 'link'], ['compare', 'tab_compare', 'compare'], ['words', 'tab_words', 'abc'], ['note', 'tab_note', 'pen']]
 
 function Community(p: { s: Sel }) {
@@ -89,11 +93,13 @@ function Refs(p: { s: Sel }) {
     <>
       <button class="btn wide" onClick={() => { setLinking(p.s); setPanel(null); setSel(null) }}><Icon n="link" size={19} />{t('connect_other')}</button>
       <Show when={mine().length}><h3 class="sub">{t('my_links')}</h3><ul class="plain"><For each={mine()}>{([key, l]) => (
-        <LinkRow at={[id(), end()]} to={other(l)} note={l.note}><button class="link" onClick={() => void drop(key, l)}>{t('delete')}</button></LinkRow>
+        <LinkRow at={[id(), end()]} to={other(l)} note={l.note}><div class="row"><button class="link" onClick={() => setSaving([{ k: 'l', a1: l.a1, z1: l.z1, a2: l.a2, z2: l.z2, ...(l.note ? { n: l.note } : {}) }])}>{t('nb_save')}</button><button class="link" onClick={() => void drop(key, l)}>{t('delete')}</button></div></LinkRow>
       )}</For></ul></Show>
       <Show when={com.latest?.filter((l) => l.user_id !== user()?.id).length}><h3 class="sub">{t('com_links')}</h3><ul class="plain"><For each={com.latest!.filter((l) => l.user_id !== user()?.id)}>{(l) => (
         <LinkRow at={[id(), end()]} to={other(l)} note={l.note}><div class="row"><small class="dim">{l.author}</small><AmenButton kind="link" id={l.id} n={l.amens} on={!!l.amened} /></div></LinkRow>
       )}</For></ul></Show>
+      <Show when={p.s.b >= 40 && p.s.b <= 43}><Parallel id={id()} /></Show>
+      <Commentaries id={id()} />
       <h3 class="sub">{t('refs_related')}</h3>
       <Show when={!x.error} fallback={<Failed retry={() => void refetch()} />}>
         <Show when={x.latest} fallback={<Loading />}><ul class="plain"><For each={x.latest} fallback={<p class="dim">{t('refs_none')}</p>}>{(r) => <LinkRow at={[id(), end()]} to={r} note="" />}</For></ul></Show>
@@ -191,6 +197,7 @@ export function Study() {
       <Show when={s()}>{(x) => <>
         <header class="study-h">
           <h2>{selLabel(x())}</h2>
+          <button class="btn sm soft nb-b" aria-label={t('nb_save')} title={t('nb_save')} onClick={() => { const [a, z] = span(selRef(x())); setSaving([{ k: 'v', a, z }]) }}><Icon n="notebook" size={19} />{t('nb_one')}</button>
           <button class="icon" aria-label={t('close')} onClick={() => setPanel(null)}><Icon n="x" /></button>
         </header>
         <div class="tabs" role="tablist"><For each={TABS}>{([id, k, icon]) => (

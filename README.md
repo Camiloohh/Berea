@@ -16,6 +16,7 @@ El nombre viene de Hechos 17:11: los de Berea «escudriñaban cada día las Escr
 - **31 Biblias en 20 idiomas**, más el hebreo, el arameo y el griego originales y su romanización.
 - **Estudiar.** Comparar versiones, leer palabra por palabra con su origen, seguir referencias cruzadas y buscar en todo el texto, también en el original escribiendo con letras latinas (`agape`).
 - **Lenguas originales.** La gramática de cada palabra explicada con sencillez, las diferencias entre ocho ediciones griegas, los diccionarios de Abbott-Smith (griego) y Brown-Driver-Briggs (hebreo) y una concordancia completa que se filtra por libro y por forma.
+- **Taller de estudio.** Cuadernos por tema con versículos, palabras, conexiones y textos propios en el orden que quieras; se exportan a Word y PDF con sus citas. Los cuatro evangelios en paralelo, relato por relato. Y dos comentarios clásicos junto a cada versículo, en inglés.
 - **Marcar.** Rotulador de colores, notas, marcapáginas y conexiones entre pasajes. Sin cuenta se guardan en el dispositivo; con cuenta, viajan contigo.
 - **Compartir.** Reflexiones, preguntas, testimonios y enseñanzas unidas al versículo del que hablan, con respuestas, denuncias y moderación.
 - **En el celular**, como web o como aplicación de Android.
@@ -100,9 +101,10 @@ El origen de cada palabra tiene tres capas, y la web distingue siempre cuál es 
 - `data/raw/step/`: `tahot-*`, `tagnt-*`, `tbesh` y `tbesg`, de [STEPBible-Data](https://github.com/STEPBible/STEPBible-Data).
 - `data/raw/strongs/`: `greek.js` y `hebrew.js`, de [Open Scriptures](https://github.com/openscriptures/strongs).
 - `data/raw/bdb/`: `BrownDriverBriggs.xml` y `LexicalIndex.xml`, de [HebrewLexicon](https://github.com/openscriptures/HebrewLexicon).
+- `data/raw/jfb/complete.json` y `data/raw/mhenry/complete.json`: comentarios `jamieson-fausset-brown` y `matthew-henry` de [bible.helloao.org](https://bible.helloao.org) (`/api/c/<comentario>/complete.json`).
 - `data/raw/xref/x/cross_references.txt`: de OpenBible.info.
 
-Para añadir una versión: una línea en `shared/versions.ts`, otra en `SRC` y `npm run data`. Antes, lee su página de licencia: que esté en eBible no significa que se pueda redistribuir. El plan gratuito de Cloudflare admite 20.000 archivos por publicación; ahora son unos 12.000.
+Para añadir una versión: una línea en `shared/versions.ts`, otra en `SRC` y `npm run data`. Antes, lee su página de licencia: que esté en eBible no significa que se pueda redistribuir. El plan gratuito de Cloudflare admite 20.000 archivos por publicación; ahora son unos 13.600.
 
 Todas las versiones usan la numeración más común, para que el mismo versículo coincida al compararlas.
 

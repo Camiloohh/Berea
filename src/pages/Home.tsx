@@ -60,14 +60,14 @@ function MyBible() {
     setOpening(true)
     setTimeout(() => go(to), 640)
   }
-  const stats = () => ([['hl', 'pg_hl1', 'pg_hl'], ['note', 'pg_note1', 'pg_note'], ['link', 'pg_link1', 'pg_link']] as [string, Key, Key][]).map(([k, one, many]) => [list(k).length, one, many] as const).filter(([n]) => n)
+  const stats = () => ([['nb', 'pg_nb1', 'pg_nb'], ['hl', 'pg_hl1', 'pg_hl'], ['note', 'pg_note1', 'pg_note'], ['link', 'pg_link1', 'pg_link']] as [string, Key, Key][]).map(([k, one, many]) => [list(k).length, one, many] as const).filter(([n]) => n)
   return (
     <aside class="mine" aria-label={t('my_bible')}>
       <button class="mine-b" aria-label={t('open_bible')} onClick={open}><ClosedBook opening={opening()} /></button>
       <div class="mine-t">
         <Show when={!last()}><p>{t('hero_sub')}</p></Show>
         <button class="btn main" onClick={open}><Icon n="book" size={20} />{last() ? t('continue_at', { x: label({ ...fromSpan(last()!, last()!), v1: 0, v2: 0 }, prefs.lang) }) : t('open_bible')}</button>
-        <Show when={stats().length}><a class="stats" href="/mi-estudio"><For each={stats()}>{([n, one, many]) => <span>{tn(n, one, many)}</span>}</For></a></Show>
+        <Show when={stats().length}><a class="stats" href={list('nb').length ? '/mi-estudio' : `/mi-estudio?t=${list('hl').length ? 'hl' : list('note').length ? 'notes' : 'links'}`}><For each={stats()}>{([n, one, many]) => <span>{tn(n, one, many)}</span>}</For></a></Show>
       </div>
     </aside>
   )

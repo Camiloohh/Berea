@@ -3,6 +3,7 @@ import { render } from 'solid-js/web'
 import { label, unvid } from '../shared/refs'
 import { t, type Key } from './lib/i18n'
 import { forget, sync } from './lib/marks'
+import { saving } from './lib/notebooks'
 import { prefs, verName, verShort, version } from './lib/prefs'
 import { head } from './lib/head'
 import { go, home, path, url } from './lib/router'
@@ -22,6 +23,9 @@ const Feed = view(() => import('./community/Feed').then((m) => m.default))
 const Compose = view(() => import('./community/Compose').then((m) => m.default))
 const PostPage = view(() => import('./community/Post').then((m) => m.default))
 const Mine = view(() => import('./pages/Mine').then((m) => m.default))
+const Gospels = view(() => import('./study/Gospels').then((m) => m.default))
+const NotebookPage = view(() => import('./study/Notebook').then((m) => m.default))
+const SaveTo = view(() => import('./study/SaveTo').then((m) => m.default), true)
 const People = () => import('./pages/People')
 const Person = view(() => People().then((m) => m.Person))
 const Notices = view(() => People().then((m) => m.Notices))
@@ -36,7 +40,7 @@ const ReadSettings = view(() => Dialogs().then((m) => m.ReadSettings), true)
 const Versions = view(() => import('./bible/Versions').then((m) => m.Versions), true)
 
 const NAV: [string, Key, string][] = [['/', 'home', 'home'], ['/biblia', 'bible', 'book'], ['/comunidad', 'community', 'people'], ['/mi-estudio', 'study', 'pen']]
-const at = (p: string) => (p === '/' ? home() : path().startsWith(p) || (p === '/comunidad' && path().startsWith('/aporte')))
+const at = (p: string) => (p === '/' ? home() : path().startsWith(p) || (p === '/comunidad' && path().startsWith('/aporte')) || (p === '/biblia' && path().startsWith('/evangelios')))
 const Nav = (p: { bottom?: boolean }) => (
   <nav class={p.bottom ? 'nav bottom' : 'nav'} aria-label="Berea">
     {NAV.map(([href, k, icon]) => <a href={href} aria-current={at(href) ? 'page' : undefined}><Icon n={icon} size={p.bottom ? 25 : 20} /><span>{t(k)}</span></a>)}
@@ -107,7 +111,7 @@ function App() {
   })
   // La Biblia y los aportes ponen su propio título cuando conocen su contenido
   createEffect(on([path, () => prefs.lang], ([p]) => {
-    if (p.startsWith('/biblia') || p.startsWith('/aporte/')) return
+    if (p.startsWith('/biblia') || p.startsWith('/aporte/') || p.startsWith('/evangelios')) return
     if (home()) head(t('seo_home'), p)
     else if (p === '/comunidad') head(`${t('community')} | Berea`, p)
     else if (p === '/acerca') head(`${t('about')} | Berea`, p)
@@ -132,9 +136,11 @@ function App() {
         <Match when={path() === '/comunidad/nuevo' && url().search + 'x'} keyed>{(_) => <Compose />}</Match>
         <Match when={/^\/aporte\/\d+$/.test(path())}><PostPage /></Match>
         <Match when={path() === '/mi-estudio'}><Mine /></Match>
+        <Match when={/^\/mi-estudio\/cuaderno\/\w+$/.test(path()) && path()} keyed>{(_) => <NotebookPage />}</Match>
         <Match when={/^\/persona\/\d+$/.test(path())}><Person /></Match>
         <Match when={path() === '/avisos'}><Notices /></Match>
         <Match when={path() === '/moderacion'}><Mod /></Match>
+        <Match when={/^\/evangelios(\/\d+)?$/.test(path())}><Gospels /></Match>
         <Match when={path() === '/acerca'}><About /></Match>
       </Switch>
       <Nav bottom />
@@ -144,6 +150,7 @@ function App() {
       <Show when={dialog() === 'read'}><ReadSettings onClose={close} reading={reading()} /></Show>
       <Show when={dialog() === 'ver'}><Versions onClose={close} /></Show>
       <Show when={dialog() === 'cmp'}><Versions onClose={close} compare /></Show>
+      <Show when={saving()}><SaveTo /></Show>
       <Show when={askLogin()}><Login /></Show>
       <div class="toast" role="status" classList={{ on: !!current() }}><Show when={current()}>{(x) => <><span>{x().text}</span><Show when={x().action}>{(a) => <button onClick={() => { a().run(); setCurrent(null) }}>{a().label}</button>}</Show></>}</Show></div>
     </>

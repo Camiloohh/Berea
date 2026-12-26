@@ -3,6 +3,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { BOOKS } from '../shared/books.ts'
+import { EVENTS } from '../shared/gospels.ts'
 import { label, slug } from '../shared/refs.ts'
 import { version } from '../shared/versions.ts'
 import { plain } from './usfm.mjs'
@@ -64,6 +65,7 @@ export function prerender() {
     }
   }
   write('/comunidad', { title: 'Comunidad: reflexiones, preguntas y testimonios | Berea', desc: 'Enseñanzas, preguntas, testimonios y reflexiones sobre la Biblia, unidas al pasaje del que hablan. Lee, responde y comparte la tuya.', body: '<h1>Comunidad</h1><p>Enseñanzas, preguntas, testimonios y reflexiones sobre la Biblia.</p>' })
+  write('/evangelios', { title: 'Evangelios en paralelo: Mateo, Marcos, Lucas y Juan | Berea', desc: 'Lee el mismo relato en Mateo, Marcos, Lucas y Juan, uno al lado del otro y en la versión que prefieras.', body: `<h1>Evangelios en paralelo</h1><p>El mismo relato en Mateo, Marcos, Lucas y Juan.</p><ul>${EVENTS.map((e) => `<li><a href="/evangelios/${e.id}">${esc(e.es)}</a></li>`).join('')}</ul>` })
   write('/acerca', { title: 'Acerca de Berea', desc: 'Qué es Berea, cómo cuida tu privacidad y de dónde salen sus textos bíblicos, con sus licencias.', body: '<h1>Acerca de Berea</h1><p>Un lugar para leer y estudiar la Biblia juntos.</p>' })
   console.log(`${n} capítulos listos para buscadores`)
 }

@@ -5,6 +5,7 @@ import { fromSpan, label, unvid } from '../../shared/refs'
 import type { Post } from '../../shared/types'
 import { PostCard } from '../community/Post'
 import { t, tn } from '../lib/i18n'
+import { setSaving } from '../lib/notebooks'
 import { prefs } from '../lib/prefs'
 import { Cited } from '../lib/rich'
 import { go } from '../lib/router'
@@ -72,6 +73,7 @@ export function WordCard(p: { k: string; touched?: Touched; at?: [number, number
             <h4 class="sub">{t('word_community')}</h4>
             <For each={posts()} fallback={<Show when={!posts.loading}><p class="dim">{t('word_empty')}</p></Show>}>{(x) => <PostCard post={x} compact />}</For>
             <button class="btn wide" onClick={() => teach(i().t)}><Icon n="cap" size={19} />{t('word_teach')}</button>
+            <button class="btn wide" onClick={() => setSaving([{ k: 'w', s: p.k, ...(p.at ? { a: p.at[0] } : {}) }])}><Icon n="notebook" size={19} />{t('nb_save')}</button>
             <footer class="sources"><p>{t('word_code', { x: p.k })}</p><p>{t(ot() ? 'word_src_he' : 'word_src_el')} <a href="/acerca">{t('word_src_more')}</a></p></footer>
           </>
         }}</Show>
