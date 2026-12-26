@@ -13,7 +13,7 @@ import { setTalkRev } from '../bible/state'
 import { VerseText } from '../bible/Tip'
 import { NotFound } from '../pages/Static'
 
-export function AmenButton(p: { kind: 'post' | 'comment' | 'link'; id: number; n: number; on: boolean }) {
+export function AmenButton(p: { kind: 'post' | 'comment' | 'link' | 'talk'; id: number; n: number; on: boolean }) {
   const [on_, setOn] = createSignal(p.on)
   const [n, setN] = createSignal(p.n)
   createEffect(on(() => [p.on, p.n] as const, ([a, b]) => { setOn(a); setN(b) }, { defer: true }))
@@ -34,7 +34,7 @@ function SaveButton(p: { post: Post }) {
   }
   return <button class="act" classList={{ on: saved() }} aria-pressed={saved()} onClick={flip}><Icon n="bookmark" size={19} fill={saved()} />{t(saved() ? 'saved_post' : 'save_post')}</button>
 }
-export function ReportDialog(p: { kind: 'post' | 'comment' | 'link'; id: number; onClose: () => void }) {
+export function ReportDialog(p: { kind: 'post' | 'comment' | 'link' | 'talk'; id: number; onClose: () => void }) {
   const [why, setWhy] = createSignal('')
   const send = async () => { if (await attempt(() => api('/report', { kind: p.kind, target: p.id, reason: why() }))) toast(t('reported')); p.onClose() }
   return (
@@ -83,7 +83,7 @@ export function PostCard(p: { post: Post; compact?: boolean }) {
         <Show when={count()}><a class="act seen" href={link()}>{tn(count(), 'reply1', 'replies')}</a></Show>
       </footer>
       <For each={sent()}>{(x) => <div class="cm mini"><Avatar id={user()?.id ?? 0} name={user()?.name ?? ''} size={30} /><div><Rich text={x} /></div></div>}</For>
-      <Show when={reply()}><CommentBox post={p.post.id} autofocus onDone={(x) => { setSent([...sent(), x]); setReply(false) }} /></Show>
+      <Show when={reply()}><CommentBox to={`/posts/${p.post.id}/comments`} autofocus onDone={(x) => { setSent([...sent(), x]); setReply(false) }} /></Show>
     </article>
   )
 }
@@ -92,7 +92,7 @@ export function PostList(p: { items: Post[]; empty: JSX.Element }) {
   return <div class="feed"><For each={p.items} fallback={<Show when={typeof p.empty === 'string'} fallback={p.empty}><div class="empty"><p>{p.empty}</p></div></Show>}>{(x) => <PostCard post={x} />}</For></div>
 }
 
-function CommentBox(p: { post: number; parent?: number; onDone: (text: string) => void; autofocus?: boolean }) {
+export function CommentBox(p: { to: string; label?: string; ok?: string; parent?: number; onDone: (text: string) => void; autofocus?: boolean }) {
   let area!: HTMLTextAreaElement
   if (p.autofocus) onMount(() => area.focus())
   const [text, setText] = createSignal('')
@@ -101,14 +101,14 @@ function CommentBox(p: { post: number; parent?: number; onDone: (text: string) =
     e.preventDefault()
     if (!needUser()) return
     setBusy(true)
-    const ok = await attempt(() => api(`/posts/${p.post}/comments`, { body: text(), parent_id: p.parent }))
+    const ok = await attempt(() => api(p.to, { body: text(), parent_id: p.parent }))
     setBusy(false)
     if (ok) { const x = text().trim(); setText(''); p.onDone(x) }
   }
   return (
     <form class="quick" onSubmit={send}>
-      <Grow label={t('comment_ph')} placeholder={t('comment_ph')} value={text()} onInput={setText} max={LIMITS.comment} ref={(el) => (area = el)} />
-      <div class="row"><button class="btn main sm" disabled={busy() || !text().trim()}>{t('reply')}</button></div>
+      <Grow label={p.label ?? t('comment_ph')} placeholder={p.label ?? t('comment_ph')} value={text()} onInput={setText} max={LIMITS.comment} ref={(el) => (area = el)} />
+      <div class="row"><button class="btn main sm" disabled={busy() || !text().trim()}>{p.ok ?? t('reply')}</button></div>
     </form>
   )
 }
@@ -137,7 +137,7 @@ export default function PostPage() {
           <button class="act" onClick={() => setAnswer(answer() === q.c.id ? 0 : q.c.id)}>{t('reply')}</button>
           <Show when={can(q.c.user_id)} fallback={<button class="act" onClick={() => needUser() && setRep({ kind: 'comment', id: q.c.id })}>{t('report')}</button>}><button class="act" onClick={() => setAsk({ kind: 'comment', id: q.c.id })}>{t('delete')}</button></Show>
         </div>
-        <Show when={answer() === q.c.id}><CommentBox post={q.c.post_id} parent={q.c.id} autofocus onDone={() => { setAnswer(0); void refetch() }} /></Show>
+        <Show when={answer() === q.c.id}><CommentBox to={`/posts/${q.c.post_id}/comments`} parent={q.c.id} autofocus onDone={() => { setAnswer(0); void refetch() }} /></Show>
       </div>
     </article>
   )
@@ -163,7 +163,7 @@ export default function PostPage() {
           </article>
           <section class="cms">
             <h2>{t('comments')}</h2>
-            <CommentBox post={d().post.id} onDone={() => void refetch()} />
+            <CommentBox to={`/posts/${d().post.id}/comments`} onDone={() => void refetch()} />
             <For each={d().comments.filter((c) => !c.parent_id)} fallback={<p class="dim">{t('no_comments')}</p>}>{(c) => (
               <div class="thread"><One c={c} /><div class="kids"><For each={d().comments.filter((x) => x.parent_id === c.id)}>{(x) => <One c={x} />}</For></div></div>
             )}</For>

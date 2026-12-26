@@ -1,7 +1,7 @@
 // Línea de tiempo de la Biblia. Años negativos: antes de Cristo.
 // Reyes de Judá e Israel: cronología de E. R. Thiele, la más usada; otras difieren en unos pocos años.
 // En la fecha: «~» aproximada, «?» discutida (y la nota dice por qué). Cuando un rey gobernó junto a su padre, se cuenta desde ese momento.
-import { findBook, vid, type Lang } from './refs'
+import { spansOf, type Lang } from './refs'
 
 export type Lane = 'e' | 'f' | 'u' | 'j' | 'i' | 'p' | 's'
 /** e imperios · f gobernantes de otros pueblos · u el reino unido · j Judá · i Israel · p profetas · s sucesos */
@@ -174,14 +174,9 @@ const when = (s: string): When => {
   const m = s.match(/^(-?\d+)([?~]*)$/); if (!m || !+m[1]!) throw new Error('Fecha mal escrita: ' + s)
   return { y: +m[1]!, disputed: m[2]!.includes('?'), about: m[2]!.includes('~') }
 }
-const refsOf = (s: string): [number, number][] => s.split(';').filter((x) => x.trim()).map((x) => {
-  const r = x.trim().match(/^(?:([123]) )?([A-Za-z]+) (\d+):(\d+)(?:-(\d+))?$/), b = r && findBook(r[1], r[2]!)
-  if (!r || !b) throw new Error('Cita mal escrita: ' + x)
-  return [vid(b, +r[3]!, +r[4]!), vid(b, +r[3]!, +(r[5] ?? r[4]!))]
-})
 export const FACTS: Fact[] = TABLE.trim().split('\n').map((line, i) => {
   const [lane, a, z, es, en, refs, nes, nen] = line.split('|').map((x) => x.trim())
-  return { id: i, lane: lane as Lane, from: when(a!), to: when(z!), es: es!, en: en!, refs: refsOf(refs!), ...(nes ? { note: { es: nes, en: nen! } } : {}) }
+  return { id: i, lane: lane as Lane, from: when(a!), to: when(z!), es: es!, en: en!, refs: spansOf(refs!), ...(nes ? { note: { es: nes, en: nen! } } : {}) }
 })
 /** Pasar del año 1 a. C. al 1 d. C. es un solo paso: no hubo año cero. */
 export const pos = (y: number) => (y < 0 ? y : y - 1)
@@ -221,7 +216,7 @@ export type Kind = 'b' | 'n' | 'h' | 'd' | 'v'
 export interface Prophecy { said: [number, number]; done?: [number, number]; kind: Kind; es: string; en: string; note?: Record<Lang, string> }
 export const PROPHECIES: Prophecy[] = PROPHECY.trim().split('\n').map((line) => {
   const [a, z, kind, es, en, nes, nen] = line.split('|').map((x) => x.trim())
-  return { said: refsOf(a!)[0]!, ...(z !== '-' ? { done: refsOf(z!)[0]! } : {}), kind: kind as Kind, es: es!, en: en!, ...(nes ? { note: { es: nes, en: nen! } } : {}) }
+  return { said: spansOf(a!)[0]!, ...(z !== '-' ? { done: spansOf(z!)[0]! } : {}), kind: kind as Kind, es: es!, en: en!, ...(nes ? { note: { es: nes, en: nen! } } : {}) }
 })
 /** Coloca las barras de un carril en el menor número de filas sin que se pisen. `w`: ancho que ocupa cada una con su nombre. */
 export function rows<X>(items: X[], at: (x: X) => [number, number]): X[][] {

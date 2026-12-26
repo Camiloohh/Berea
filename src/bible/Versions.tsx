@@ -4,6 +4,8 @@ import { fold } from '../../shared/fold'
 import { prefs, setPrefs, verName, VERSIONS, type Ver, type Version } from '../lib/prefs'
 import { t } from '../lib/i18n'
 import { Dialog, Icon } from '../lib/ui'
+import { offline } from '../lib/offline'
+import { setDialog } from './state'
 
 const nameIn = (lang: string, ui: string) => { try { const x = new Intl.DisplayNames(ui, { type: 'language' }).of(lang) ?? lang; return x[0]!.toUpperCase() + x.slice(1) } catch { return lang } }
 /** Versiones que se comparan: originales, las de tu idioma, la que lees y las que hayas añadido. */
@@ -42,11 +44,12 @@ export function Versions(p: { onClose: () => void; compare?: boolean }) {
           <h3>{g.title}</h3>
           <For each={g.items}>{(v) => (
             <button role={p.compare ? 'checkbox' : 'radio'} aria-checked={on(v.id)} onClick={() => pick(v.id)}>
-              <b><bdi>{verName(v, prefs.lang)}</bdi><Show when={v.year}> <span>{v.year}</span></Show></b><small>{v[prefs.lang]}</small><Show when={on(v.id)}><Icon n="check" /></Show>
+              <b><bdi>{verName(v, prefs.lang)}</bdi><Show when={v.year}> <span>{v.year}</span></Show></b><small>{v[prefs.lang]}{offline.have.includes(v.id) ? ` · ${t('off_have').toLowerCase()}` : ''}</small><Show when={on(v.id)}><Icon n="check" /></Show>
             </button>
           )}</For>
         </>}</For>
       </div>
+      <Show when={!p.compare}><button class="btn soft wide" onClick={() => { p.onClose(); setDialog('off') }}><Icon n="get" size={20} />{t('off')}</button></Show>
       <Show when={p.compare}><div class="row end"><button class="btn main" onClick={p.onClose}>{t('done')}</button></div></Show>
     </Dialog>
   )

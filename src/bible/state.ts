@@ -16,7 +16,7 @@ export const [spot, setSpot] = createSignal<Spot | null>(null)
 export const [backTo, setBackTo] = createSignal<number | null>(null)
 export const [speaking, setSpeaking] = createSignal<number | null>(null)
 export const [talkRev, setTalkRev] = createSignal(0) // sube cuando se publica algo, para refrescar las marcas
-export const [dialog, setDialog] = createSignal<'pick' | 'search' | 'read' | 'ver' | 'cmp' | null>(null)
+export const [dialog, setDialog] = createSignal<'pick' | 'search' | 'read' | 'ver' | 'cmp' | 'off' | null>(null)
 
 export const selRef = (s: Sel): Ref => ({ b: s.b, c: s.c, v1: s.v1, v2: s.v2 })
 export const selLabel = (s: Sel) => label(selRef(s), prefs.lang)

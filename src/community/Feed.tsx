@@ -51,6 +51,7 @@ export default function Feed() {
     <main class="page narrow">
       <header class="top">
         <div><h1>{t('feed_title')}</h1><p class="dim">{t('feed_sub')}</p></div>
+        <a class="btn" href="/grupos"><Icon n="group" size={20} />{t('gr')}</a>
         <a class="btn main" href="/comunidad/nuevo"><Icon n="plus" size={20} />{t('new_post')}</a>
       </header>
       <div class="find slim"><Icon n="search" size={20} /><input type="search" value={q()} placeholder={t('feed_search')} aria-label={t('feed_search')} onInput={(e) => { setQ(e.currentTarget.value); clearTimeout(timer); timer = window.setTimeout(() => setLate(q().trim()), 350) }} /></div>

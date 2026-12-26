@@ -209,7 +209,7 @@ const parts = [
     await p.tap('.tabs >> text=Palabras'); await p.locator('.il button', { hasText: 'vachesed' }).tap(); await p.locator('.study .btn', { hasText: 'Guardar en un cuaderno' }).tap(); await p.tap('.nb-pick button'); await p.waitForSelector('.toast >> text=Guardado en'); await p.tap('.toast button'); await p.waitForURL('**/mi-estudio/cuaderno/*')
     const n = (k) => p.waitForFunction((k) => document.querySelectorAll('.nb-l > li').length === k, k), order = () => p.locator('.nb-l > li').evaluateAll((x) => x.map((e) => e.querySelector('.nb-v .ref, h3')?.textContent))
     await n(2); await p.waitForSelector('.nb-l >> text=Mi nota del salmo'); await p.fill('.nb-add .field', 'Éxodo 34:6-7; Juan 1:14'); await p.tap('.nb-add .btn.main'); await n(4)
-    await p.tap('text=Escribir un texto'); await p.keyboard.type('## Idea central\nComo dice Malaquías 3:6, **no cambia**.'); await p.tap('.nb-e >> text=Listo'); await p.waitForSelector('.nb-l .rich a >> text=Malaquías 3:6')
+    await p.tap('text=Escribir un texto'); await p.keyboard.type('## Idea central\nComo dice Malaquías 3:6, **no cambia**.'); await p.tap('.nb-e >> text=Listo'); await p.waitForSelector('.nb-l .rich a >> text=Malaquías 3:6'); await p.waitForLoadState('networkidle') // al llegar los textos, los botones se mueven
     // Subir con el menú, mover con el teclado y arrastrar con el ratón
     await p.locator('.nb-l > li').last().locator('[aria-expanded]').tap(); await p.tap('.nb-o >> text=Subir'); assert.equal((await order())[3], 'Idea central')
     await p.locator('.grip').nth(3).focus(); await p.keyboard.press('ArrowUp'); assert.equal((await order())[2], 'Idea central'); assert.ok(await p.evaluate(() => document.activeElement.matches('.nb-l > li:nth-child(3) .grip')), 'el foco acompaña a la pieza')
@@ -285,7 +285,7 @@ const parts = [
   }],
   ['elegir pasaje y leer en celular', async () => {
     const p = await page({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }, none); await p.at('/biblia/juan/3'); await p.tap('.pill >> nth=0'); await p.tap('.pick >> text=Romanos'); await p.tap('.pick-c >> text="8"'); await p.waitForURL('**/romanos/8'); await p.waitForSelector('.half .v, .scr .v'); await p.tap('text=Capítulo siguiente'); await p.waitForURL('**/romanos/9')
-    for (const path of ['/', '/biblia/juan/3', '/comunidad', '/comunidad/nuevo', '/mi-estudio', '/evangelios', '/evangelios/98', '/acerca']) { await p.goto(U + path); await p.waitForTimeout(350); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'desborda a lo ancho: ' + path) } return p
+    for (const path of ['/', '/biblia/juan/3', '/comunidad', '/comunidad/nuevo', '/mi-estudio', '/evangelios', '/evangelios/98', '/planes', '/grupos', '/mapas', '/mapas?ruta=pablo-3', '/mapas?lugar=jerusalem', '/acerca']) { await p.goto(U + path); await p.waitForTimeout(350); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'desborda a lo ancho: ' + path) } return p
   }],
   ['celular: la barra del versículo se quita y no vuelve sola', async () => {
     const p = await page({ viewport: { width: 360, height: 664 }, isMobile: true, hasTouch: true }, none), bars = () => p.locator('.bar').count()
@@ -313,10 +313,44 @@ const parts = [
     const q = await page({ javaScriptEnabled: false }); await q.goto(U + '/biblia/juan/3'); assert.ok(await q.locator('#pre >> text=Nicodemo').first().isVisible()); await q.context().close()
     const r = await page({}, none); await r.at('/es'); await r.waitForSelector('.day .vt'); await r.waitForSelector('.mine .cb'); assert.deepEqual(r.errors, []); await r.context().close(); return p
   }],
+  ['sin internet: descargar una Biblia, cortar la red y abrir lo que no se había visto', async () => {
+    const p = await page({ serviceWorkers: 'allow' }, none); await p.at('/biblia/juan/1'); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForSelector('.half .v')
+    await p.click('.pill.thin'); await p.click('.dlg >> text=Usar sin internet'); await p.click('[aria-label="Descargar: Reina-Valera 1909"]'); await p.waitForSelector('[aria-label="Borrar: Reina-Valera 1909"], [aria-label="Eliminar: Reina-Valera 1909"]', { timeout: 45000 })
+    await p.context().setOffline(true)
+    for (const [path, sel] of [['/biblia/job/3', '.half .v[data-c="3"]'], ['/biblia/apocalipsis/22', '.half .v'], ['/planes', '.pl-g .card'], ['/mapas?ruta=exodo', '.mp canvas'], ['/linea-de-tiempo', '.tl-b']]) { await p.goto(U + path); await p.waitForSelector(sel, { timeout: 8000 }) }
+    await p.keyboard.press('/'); await p.goto(U + '/biblia/juan/3'); await p.waitForSelector('.half .v'); await p.keyboard.press('/'); await p.fill('.find input', 'de tal manera amó'); await p.waitForSelector('.hits >> text=Juan 3:16', { timeout: 8000 }); await p.context().setOffline(false); return p
+  }],
+  ['planes: empezar, leer desde el inicio, marcar en la Biblia, atrasarse y ponerse al día', async () => {
+    const p = await page({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }, none); await p.at('/planes'); await p.tap('.pl-g >> text=Los evangelios en un mes'); const back = await p.evaluate(() => { const d = new Date(Date.now() - 3 * 864e5); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x) => String(x).padStart(2, '0')).join('-') })
+    await p.fill('.dlg input[type=date]', back); await p.tap('.dlg >> text="Empezar"'); await p.waitForURL('**/planes/*'); await p.waitForSelector('text=3 días de atraso'); await p.tap('text=Seguir desde hoy'); await p.waitForSelector('text=al día')
+    await p.at('/'); await p.waitForSelector('.pl-t >> text=Día 1 de 30'); await p.tap('.pl-t .pl-r a >> nth=0'); await p.waitForURL('**/biblia/mateo/1'); const mark = p.locator('.pl-m'); for (let i = 0; i < 8 && !(await mark.count()); i++) { await p.tap('text=Capítulo siguiente'); await p.waitForTimeout(250) }
+    await mark.tap(); await p.waitForSelector('text=Leído: Mateo'); await p.at('/'); await p.waitForSelector('.pl-t >> text=Día 2 de 30')
+    await p.tap('.pl-t h2 a'); await p.waitForSelector('text=1 de 30 días'); await p.tap('text=Recordarme'); const url = new URL(await p.getAttribute('.dlg a:has-text("Google Calendar")', 'href')); assert.equal(url.origin, 'https://calendar.google.com'); assert.match(url.searchParams.get('recur'), /^RRULE:FREQ=DAILY;COUNT=29/)
+    const [file] = await Promise.all([p.waitForEvent('download'), p.tap('.dlg >> text=/\\.ics/')]); assert.match(file.suggestedFilename(), /\.ics$/); await p.reload(); await p.waitForSelector('text=1 de 30 días'); return p
+  }],
+  ['grupos: crear, invitar, conversar y seguir juntos un plan', async () => {
+    const p = await page({}, none); await p.at('/grupos'); await p.login(`Guía ${run}`); await p.goto(U + '/grupos'); await p.click('text=Crear grupo'); await p.fill('.dlg input', `Célula ${run}`); await p.click('.dlg form button >> text=Crear'); await p.waitForURL('**/grupo/*')
+    await p.waitForSelector('.dlg input[readonly]') /* al crearlo se ofrece invitar */; const link = await p.inputValue('.dlg input[readonly]'); await p.click('.dlg-x'); await p.fill('.gr-t textarea', 'Lean Juan 3:16 para el viernes'); await p.click('.gr-t >> text=Enviar'); await p.waitForSelector('.gr-t .cm a.ref')
+    await p.click('[role=radio] >> text=Lectura'); await p.click('.pl-g >> text=Siete días con Jesús'); await p.click('.dlg >> text="Empezar"'); await p.waitForSelector('.gr-m')
+    const q = await page({}, none), path = new URL(link).pathname; await q.at(path); await q.waitForSelector(`h1 >> text=Célula ${run}`); await q.login(`Resto ${run}`); await q.goto(U + path); await q.click('text="Unirme"'); await q.waitForURL('**/grupo/*'); await q.waitForSelector('text=para el viernes')
+    await q.click('[role=radio] >> text=Lectura'); await q.click('.pl-r [role=checkbox] >> nth=0'); await q.waitForTimeout(900); await p.reload(); await p.click('[role=radio] >> text=Lectura'); await p.waitForSelector('.gr-m >> text=leyó hoy')
+    const r = await page({}, none); await r.at(new URL(p.url()).pathname); await r.waitForTimeout(500); assert.equal(await r.locator('text=para el viernes').count(), 0); await r.context().close()
+    assert.deepEqual(q.errors, []); await q.context().close(); await p.click('[role=radio] >> text=Miembros'); await p.click('text=Eliminar grupo'); await p.click('dialog .btn.danger'); await p.waitForURL('**/grupos'); return p
+  }],
+  ['mapas: buscar un lugar, tocarlo, ver sus versículos y seguir un recorrido', async () => {
+    const p = await page({}, none); await p.at('/mapas'); await p.waitForSelector('.mp canvas'); await p.waitForTimeout(700)
+    const inks = () => p.evaluate(() => { const c = document.querySelector('.mp canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, s = new Set(); for (let i = 0; i < d.length; i += 4 * 97) s.add((d[i] >> 3) * 1024 + (d[i + 1] >> 3) * 32 + (d[i + 2] >> 3)); return s.size }); assert.ok(await inks() > 25, 'el mapa se dibuja con relieve')
+    await p.fill('.mp input', 'belen'); await p.click('.mp-l a >> nth=0'); await p.waitForURL('**/mapas?lugar=bethlehem-1'); await p.waitForSelector('.mp-i h2 >> text=Belén'); await p.click('.mp-b summary >> text=Miqueas'); await p.waitForSelector('.mp-b a.ref >> text=Miqueas 5:2')
+    const box = await p.locator('.mp canvas').boundingBox(), mid = [box.x + box.width / 2, box.y + box.height / 2]; await p.mouse.click(box.x + 40, box.y + box.height / 2); await p.waitForURL((u) => !u.search); await p.waitForTimeout(400); await p.mouse.click(...mid); await p.waitForURL('**/mapas?lugar=bethlehem-1')
+    await p.goto(U + '/mapas'); await p.click('.mp-l >> text=Primer viaje de Pablo'); await p.waitForURL('**ruta=pablo-1'); await p.click('[aria-label="Parada siguiente"]'); await p.waitForURL('**parada=2'); assert.equal((await p.textContent('.mp-o .on b')).trim(), 'Seleucia'); await p.click('.mp-o button >> text=Pafos'); await p.waitForURL('**parada=4')
+    await p.focus('.mp canvas'); for (const k of ['+', 'ArrowLeft', '-']) await p.keyboard.press(k); await p.click('[aria-label="Agrandar el mapa"]'); await p.waitForTimeout(200); assert.ok((await p.locator('.mp canvas').boundingBox()).width > 1300)
+    await p.at('/biblia/hechos/13/13'); await p.click('.bar >> text=Estudiar'); await p.click('.tabs >> text=Referencias'); await p.click('.study .chips a >> text=Perge'); await p.waitForURL('**/mapas?lugar=perga'); return p
+  }],
   ['dirección inexistente', async () => { const p = await page({}, none); await p.at('/nada'); await p.waitForSelector('text=Esta página no existe'); return p }],
 ]
 const only = process.argv[2]
-const queue = parts.filter(([n]) => !only || n.includes(only))
+const chosen = parts.filter(([n]) => !only || n.includes(only)), heavy = ([n]) => n.startsWith('sin internet'), queue = chosen.filter((x) => !heavy(x))
 await Promise.all(Array.from({ length: 4 }, async () => { for (let x; (x = queue.shift());) await test(...x) }))
+for (const x of chosen.filter(heavy)) await test(...x) // descarga una Biblia entera: a la vez que las demás, las frenaría
 await b.close()
 console.log(`${ok} recorridos correctos`)

@@ -1,5 +1,5 @@
 // Una casilla por página del libro. Se colorean las que tienen algo marcado o escrito.
-import { createEffect, createMemo, createSignal, For, on, Show } from 'solid-js'
+import { createEffect, createMemo, createSignal, For, on, Show, untrack } from 'solid-js'
 import { bookName, unvid } from '../../shared/refs'
 import { t, tn, type Key } from '../lib/i18n'
 import { list, marksRev, type Highlight, type MyLink, type Note } from '../lib/marks'
@@ -39,17 +39,18 @@ function Bar(p: { eng: () => Engine }) {
     const xs = [...(c.note + c.link + c.talk ? ['var(--accent)'] : []), ...[...c.colors].slice(0, 3).map((n) => `var(--k${n})`)], w = 100 / xs.length
     return xs.length === 1 ? xs[0]! : `linear-gradient(${xs.map((x, i) => `${x} ${i * w}% ${(i + 1) * w}%`).join(',')})`
   }
+  function mark() {
+    const now = held() && over() !== null ? over()! & ~1 : spot()?.page ?? 0
+    ;[...row.children].forEach((x, i) => { x.classList.toggle('past', i < now); x.classList.toggle('now', i === now || i === now + 1) })
+  }
   createEffect(() => {
     const m = cells(), n = Number(shape().split(',')[1] ?? 0)
     let html = ''
     for (let i = 0; i < n; i++) { const c = m.get(i); html += c ? `<i class="has" style="--m:${fill(c)}"></i>` : '<i></i>' }
     row.innerHTML = html
+    untrack(mark) // el otro efecto pudo correr antes que este
   })
-  createEffect(() => {
-    cells()
-    const now = held() && over() !== null ? over()! & ~1 : spot()?.page ?? 0
-    ;[...row.children].forEach((x, i) => { x.classList.toggle('past', i < now); x.classList.toggle('now', i === now || i === now + 1) })
-  })
+  createEffect(mark)
   const pageOf = (e: PointerEvent) => { const r = row.getBoundingClientRect(); return Math.min(s().pages - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * s().pages))) }
   const jump = (n: number) => void p.eng().toPage(n)
   const info = createMemo(() => {

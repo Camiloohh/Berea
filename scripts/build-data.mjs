@@ -14,6 +14,7 @@ import { readAbbott } from './abbott.mjs'
 import { readBdb } from './bdb.mjs'
 import { readCommentaries } from './commentary.mjs'
 import { mainCode } from '../shared/grammar.ts'
+import { makePacks } from './packs.mjs'
 import { readGlosses } from './glosses.mjs'
 import { verb, whole } from './derivation.mjs'
 
@@ -289,6 +290,7 @@ byBook.forEach((o, i) => write(`xref/${i + 1}.json`, o))
 const com = readCommentaries(RAW, BOOKS, REF)
 for (const { id, b, chapters } of com.out) for (let k = 0; k * COM_PACK[id] < BOOKS[b - 1].ch; k++) write(`com/${id}/${b}-${k}.json`, Array.from({ length: COM_PACK[id] }, (_, i) => chapters.get(k * COM_PACK[id] + i + 1) ?? 0))
 await Promise.all(jobs)
+await makePacks()
 console.log(stats.map(([id, n, l]) => `${id} ${n}${l > 1500 ? ` (¡versículo de ${l} letras!)` : ''}`).join(' · '))
 console.log(`Diccionarios: ${[...pages.values()].reduce((n, x) => n + Object.keys(x).length, 0)} palabras, ${abbott.links + bdb.links} citas enlazadas, ${abbott.plain + bdb.plain} sin enlazar`)
 console.log('Comentarios:', Object.entries(com.stats).map(([id, s]) => `${id} ${s.n} notas (${s.cut} cortadas en la fuente, ${s.odd} descartadas)`).join(' · '))

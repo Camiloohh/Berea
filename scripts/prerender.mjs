@@ -1,9 +1,11 @@
 // Páginas para buscadores: cada capítulo tiene su propio HTML, con título, descripción y texto.
 // Son archivos estáticos: no gastan servidor. Quien tiene JavaScript ve la aplicación normal.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { BOOKS } from '../shared/books.ts'
 import { EVENTS } from '../shared/gospels.ts'
+import { JOURNEYS } from '../shared/journeys.ts'
+import { PLANS, planName } from '../shared/plans.ts'
 import { ALLUSIONS, CHAPTERS } from '../shared/revelation.ts'
 import { FACTS, PERIODS } from '../shared/timeline.ts'
 import { PASSAGES, SCHOOLS } from '../shared/views.ts'
@@ -75,6 +77,12 @@ export function prerender() {
   mkdirSync(join(DIST, 'posturas'), { recursive: true })
   for (const p of PASSAGES) write(`/posturas/${p.id}`, { title: `${p.q.es} ${cite(p.a, p.z)} | Berea`, desc: clip(`${cite(p.a, p.z)} según las posturas amilenial, postmilenial, premilenial y preterista. ${p.same.es}`, 158), body: `<h1>${esc(p.q.es)}</h1><p>${cite(p.a, p.z)}</p><p>${esc(p.same.es)}</p>${SCHOOLS.map((s) => `<h2>${s.name.es}</h2><p>${esc(p.v[s.id].say.es)}</p>${li(p.v[s.id].why.map((w) => esc(w.es)))}<p>${esc(p.v[s.id].ask.es)}</p>`).join('')}` })
   write('/linea-de-tiempo', { title: 'Línea de tiempo de la Biblia: reyes, profetas, imperios y profecías | Berea', desc: 'De Abraham a la primera iglesia: reyes de Judá e Israel, profetas, imperios y profecías, con las fechas discutidas marcadas.', body: `<h1>Línea de tiempo de la Biblia</h1>${PERIODS.map((p) => `<h2>${p.es}</h2>`).join('')}${li(FACTS.map((f) => `${esc(f.es)} (${f.from.y < 0 ? `${-f.from.y} a. C.` : `${f.from.y} d. C.`})`))}` })
+  const places = JSON.parse(readFileSync(join(ROOT, 'public/geo/places.json'), 'utf8')), placeName = new Map(places.map((p) => [p[0], p[1]]))
+  write('/mapas', { title: 'Mapas de la Biblia: lugares y recorridos | Berea', desc: `${places.length} lugares de la Biblia en un mapa con relieve, con sus versículos, y los viajes de Abraham, el Éxodo, Jesús y Pablo paso a paso.`, body: `<h1>Mapas de la Biblia</h1>${JOURNEYS.map((j) => `<h2>${esc(j.es)}</h2>${li(j.stops.map((s) => `${esc(placeName.get(s.place))}: ${esc(s.es)} (${s.refs.map(([a, z]) => cite(a, z)).join('; ')})`))}`).join('')}` })
+  write('/planes', { title: 'Planes de lectura de la Biblia | Berea', desc: 'Lee la Biblia en un año, los Evangelios en un mes o un plan a tu medida, con tu avance y recordatorios, solo o en grupo.', body: `<h1>Planes de lectura</h1>${li(PLANS.map((p) => esc(planName(p.id, undefined, 'es'))))}` })
   write('/acerca', { title: 'Acerca de Berea', desc: 'Qué es Berea, cómo cuida tu privacidad y de dónde salen sus textos bíblicos, con sus licencias.', body: '<h1>Acerca de Berea</h1><p>Un lugar para leer y estudiar la Biblia juntos.</p>' })
+  // Lo que necesita la web para abrirse sin internet (src/lib/offline.ts)
+  const files = (dir) => { try { return readdirSync(join(DIST, dir)).map((f) => `/${dir}/${f}`) } catch { return [] } }
+  writeFileSync(join(DIST, 'app.json'), JSON.stringify([...files('assets'), ...files('geo'), '/boot.js', '/icon.svg', '/manifest.webmanifest']))
   console.log(`${n} capítulos listos para buscadores`)
 }

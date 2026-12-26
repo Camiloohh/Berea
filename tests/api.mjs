@@ -39,7 +39,7 @@ await test('publicar extrae las citas y aparece en cada pasaje', async () => {
 await test('buscadores: robots, mapas y título propio de cada aporte', async () => {
   const page = async (p) => { const r = await fetch(BASE + p); return [r.status, await r.text(), r.headers] }
   const [, robots] = await page('/robots.txt'); assert.match(robots, /Sitemap: http.+\/sitemap\.xml/); assert.doesNotMatch(robots, /Disallow: \/(api\/)?\n/)
-  const [, map] = await page('/sitemap-biblia.xml'); assert.equal(map.match(/<loc>[^<]+\/biblia\//g).length, 1189 * 2)
+  const [, map] = await page('/sitemap-biblia.xml'); assert.equal(map.match(/<loc>[^<]+\/biblia\//g).length, 1189 * 2); assert.ok(['/mapas', '/planes'].every((x) => map.includes(`${x}</loc>`)))
   const [s, html, h] = await page(`/aporte/${id}`); assert.equal(s, 200); assert.ok(html.includes(`<title>Gracia ${run} | Berea</title>`)); assert.ok(!html.replace(/content="[^"]*"/g, '').includes('<script>alert')); assert.ok(h.get('content-security-policy'))
   assert.equal((await page('/aporte/999999999'))[0], 404)
   const [, john] = await page('/biblia/john/3'); assert.match(john, /<html lang="en"/); assert.match(john, /<title>John 3 · Berean/); assert.ok(john.includes('only Son') || john.includes('Son'))
@@ -122,6 +122,40 @@ await test('paginación sin repetidos en ambos órdenes', async () => {
   const otro = await login('Otro'); for (let i = 0; i < 10; i++) await otro.post('/posts', { type: 'idea', title: `m${i} ${run}`, body: 'texto de relleno para probar', lang: 'es' })
   for (const sort of ['new', 'top']) { const seen = []; let cur = ''; for (let i = 0; i < 2; i++) { const r = (await guest.get(`/posts?sort=${sort}${cur}`)).body; seen.push(...r.items.map((x) => x.id)); cur = '&cursor=' + r.next } assert.equal(new Set(seen).size, seen.length); assert.ok(seen.length > 20) }
   await many.req('DELETE', '/me'); await otro.req('DELETE', '/me')
+})
+await test('grupos: solo entra quien tiene la invitación, y para los demás no existe', async () => {
+  const g = (await ana.post('/groups', { name: `Célula ${run}`, about: 'Romanos' })).body.id, at = `/groups/${g}`
+  assert.equal((await guest.get('/groups')).status, 401); assert.equal((await guest.get(at)).status, 401)
+  const out = [['GET', at], ['PATCH', at, { name: 'Robado' }], ['DELETE', at], ['GET', at + '/talks'], ['POST', at + '/talks', { body: 'hola' }], ['PUT', at + '/days', { k: 'x', days: [] }], ['DELETE', `${at}/members/${ana.id}`], ['PATCH', `${at}/members/${luis.id}`, { lead: 1 }]]
+  for (const [m, p, b] of out) assert.equal((await luis.req(m, p, b)).status, 404, `${m} ${p}`)
+  const { code } = (await ana.get(at)).body; assert.match(code, /^[a-z2-9]{12}$/)
+  const seen = (await luis.get(`/groups/invite/${code}`)).body; assert.deepEqual([seen.id, seen.name, seen.code], [0, `Célula ${run}`, undefined]); assert.equal((await luis.get('/groups/invite/aaaaaaaaaaaa')).status, 404)
+  assert.equal((await guest.post(`/groups/invite/${code}`, {})).status, 401); for (let i = 0; i < 2; i++) assert.equal((await luis.post(`/groups/invite/${code}`, {})).body.id, g)
+  assert.deepEqual((await luis.get(at)).body.members.map((x) => [x.id, x.lead]), [[ana.id, 1], [luis.id, 0]])
+  // Un miembro no puede hacer lo de quien guía
+  for (const [m, p, b] of [['PATCH', at, { name: 'Robado' }], ['DELETE', at], ['DELETE', `${at}/members/${ana.id}`], ['PATCH', `${at}/members/${luis.id}`, { lead: 1 }]]) assert.equal((await luis.req(m, p, b)).status, 403, `${m} ${p}`)
+  // Cambiar el enlace deja sin efecto el anterior
+  assert.equal((await ana.req('PATCH', at, { code: 1 })).status, 200); assert.equal((await eva.post(`/groups/invite/${code}`, {})).status, 404)
+  // Plan y avance de cada quien
+  const today = new Date().toISOString().slice(0, 10); assert.equal((await ana.req('PATCH', at, { plan: { p: 'xx', s: today } })).status, 400); assert.equal((await ana.req('PATCH', at, { plan: { p: 'jesus', s: today } })).status, 200)
+  const k = (await luis.get(at)).body.plan.k; assert.equal((await luis.req('PUT', at + '/days', { k: 'otro', days: [0] })).status, 400); assert.equal((await luis.req('PUT', at + '/days', { k, days: [0, 1, 1, 99, -4, 'x'] })).status, 200)
+  assert.deepEqual((await ana.get(`${at}?date=${today}`)).body.members.map((x) => [x.done, x.today]), [[0, 0], [2, 1]])
+  // Conversación
+  const t1 = (await ana.post(at + '/talks', { body: 'Lean Romanos 8' })).body.id, t2 = (await luis.post(at + '/talks', { body: 'Leído', parent_id: t1 })).body; assert.equal(t2.parent_id, t1)
+  assert.equal((await luis.get('/groups')).body.items[0].fresh, 1); assert.equal((await luis.get(at + '/talks')).body.items[0].id, t1); assert.equal((await luis.get('/groups')).body.items[0].fresh, 0)
+  assert.equal((await luis.req('DELETE', `${at}/talks/${t1}`)).status, 404, 'no borra lo de otro'); assert.equal((await eva.post('/report', { kind: 'talk', target: t1 })).status, 404, 'quien no es miembro no puede ni denunciar')
+  assert.equal((await luis.post('/amen', { kind: 'talk', target: t1, on: true })).status, 400); assert.ok(!(await guest.get(`/posts?q=${encodeURIComponent('Lean Romanos')}`)).body.items.some((x) => /Lean Romanos 8/.test(x.body)), 'lo privado no sale en la comunidad')
+  assert.equal((await luis.post('/report', { kind: 'talk', target: t1, reason: 'prueba' })).status, 200); assert.ok((await mod.get('/mod')).body.items.some((x) => x.kind === 'talk' && x.id === t1))
+  assert.equal((await mod.post('/mod', { kind: 'talk', target: t1, action: 'remove' })).status, 200); assert.equal((await luis.get(at + '/talks')).body.items.length, 0)
+  // Si se va quien guía, sigue otro; al quedar vacío, el grupo desaparece
+  await ana.req('DELETE', `${at}/members/${ana.id}`); assert.equal((await ana.get(at)).status, 404); assert.equal((await luis.get(at)).body.lead, 1)
+  await luis.req('DELETE', `${at}/members/${luis.id}`); assert.equal((await luis.get(at)).status, 404); const c2 = (await luis.get('/groups')).body.items; assert.equal(c2.length, 0)
+})
+await test('grupos: eliminar la cuenta borra lo suyo y no deja al grupo sin guía', async () => {
+  const [a, z] = await Promise.all([login('Guía'), login('Resto')]), g = (await a.post('/groups', { name: 'Otro grupo' })).body.id, { code } = (await a.get(`/groups/${g}`)).body
+  await z.post(`/groups/invite/${code}`, {}); await a.post(`/groups/${g}/talks`, { body: 'adiós' }); await a.req('DELETE', '/me')
+  const r = (await z.get(`/groups/${g}`)).body; assert.deepEqual([r.lead, r.members.length], [1, 1]); assert.equal((await z.get(`/groups/${g}/talks`)).body.items.length, 0)
+  await z.req('DELETE', '/me'); assert.equal((await mod.get(`/groups/invite/${code}`)).status, 404)
 })
 await test('bloquear y eliminar cuentas', async () => {
   const c = (await eva.post(`/posts/${id}/comments`, { body: 'spam' })).body.id

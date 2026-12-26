@@ -13,7 +13,7 @@ function bible(site: string) {
   const pair = (es: string, en: string) => [es, en].map((x) => `<url><loc>${site}${x}</loc><xhtml:link rel="alternate" hreflang="es" href="${site}${es}"/><xhtml:link rel="alternate" hreflang="en" href="${site}${en}"/></url>`)
   const at = (b: number, c: number, l: Lang) => `/biblia/${slug(b, l)}/${c}`
   return urls([
-    `<url><loc>${site}/</loc></url>`, ...pair('/es', '/en'), `<url><loc>${site}/comunidad</loc></url>`, ...['/evangelios', '/apocalipsis', '/posturas', ...PLACES.map((p) => `/posturas/${p.id}`), '/linea-de-tiempo'].map((x) => `<url><loc>${site}${x}</loc></url>`), `<url><loc>${site}/acerca</loc></url>`,
+    `<url><loc>${site}/</loc></url>`, ...pair('/es', '/en'), `<url><loc>${site}/comunidad</loc></url>`, ...['/evangelios', '/apocalipsis', '/posturas', ...PLACES.map((p) => `/posturas/${p.id}`), '/linea-de-tiempo', '/mapas', '/planes'].map((x) => `<url><loc>${site}${x}</loc></url>`), `<url><loc>${site}/acerca</loc></url>`,
     ...BOOKS.flatMap((b) => Array.from({ length: b.ch }, (_, i) => pair(at(b.n, i + 1, 'es'), at(b.n, i + 1, 'en'))).flat()),
   ], ' xmlns:xhtml="http://www.w3.org/1999/xhtml"')
 }

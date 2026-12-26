@@ -143,3 +143,10 @@ export function uniqueRefs(refs: Ref[]): Ref[] {
     return seen.has(k) ? false : (seen.add(k), true)
   })
 }
+
+/** Citas de las tablas de estudio, con el nombre del libro en inglés: «Gen 12:1-5; 1 Sam 16:1». Avisa si alguna está mal escrita. */
+export const spansOf = (s: string): [number, number][] => s.split(';').filter((x) => x.trim()).map((x) => {
+  const r = x.trim().match(/^(?:([123]) )?([A-Za-z]+) (\d+):(\d+)(?:-(\d+))?$/), b = r && findBook(r[1], r[2]!)
+  if (!r || !b) throw new Error('Cita mal escrita: ' + x)
+  return [vid(b, +r[3]!, +r[4]!), vid(b, +r[3]!, +(r[5] ?? r[4]!))]
+})

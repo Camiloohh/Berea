@@ -5,6 +5,7 @@ import { prefs, verName, version } from '../lib/prefs'
 import { toast } from '../lib/toast'
 import { Dialog, Icon } from '../lib/ui'
 import type { Block, Doc } from './doc'
+import { saveFile } from './file'
 
 /** América usa papel carta; el resto del mundo, A4. */
 const letter = () => /-(US|CA|MX|CO|CL|VE|CR|GT|SV|NI|PA|DO|PR|PH|BO|EC|HN)\b/i.test(navigator.language)
@@ -12,11 +13,7 @@ const fileName = (s: string) => (s.replace(/[\\/:*?"<>|\x00-\x1f]/g, ' ').replac
 
 async function word(doc: Doc) {
   const { docxFiles, zip } = await import('./docx')
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([zip(docxFiles(doc, prefs.lang, letter()))], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }))
-  a.download = fileName(doc.title)
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(a.href), 60_000)
+  saveFile(new Blob([zip(docxFiles(doc, prefs.lang, letter()))], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), fileName(doc.title))
 }
 const TAG: Record<Block['k'], string> = { h: 'h2', p: 'p', q: 'blockquote', li: 'li', src: 'p' }
 function print(doc: Doc) {

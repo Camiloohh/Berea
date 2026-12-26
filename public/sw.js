@@ -8,9 +8,10 @@ const save = async (name, req, res) => { if (res.ok) (await caches.open(name)).p
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url)
   if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/')) return
-  if (u.pathname.startsWith('/bible/') || u.pathname.startsWith('/assets/')) {
+  if (e.request.headers.has('X-Pack')) return // una descarga completa: la guarda la propia página (src/lib/offline.ts)
+  if (/^\/(bible|assets|geo)\//.test(u.pathname)) {
     const name = u.pathname.startsWith('/bible/') ? BIBLE : APP
-    e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => save(name, e.request, r))))
+    e.respondWith(caches.match(e.request, { ignoreVary: true }).then((hit) => hit || fetch(e.request).then((r) => save(name, e.request, r))))
   } else if (e.request.mode === 'navigate') {
     // La página siempre se pide a la red; sin conexión se usa la última guardada
     e.respondWith(fetch(e.request).then((r) => save(APP, '/', r)).catch(() => caches.match('/')))

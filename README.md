@@ -12,12 +12,16 @@ El nombre viene de Hechos 17:11: los de Berea «escudriñaban cada día las Escr
 
 ## Qué hace
 
-- **Leer.** Un libro 3D que se hojea con el ratón, el teclado o el dedo; en celulares, lectura continua. Voz en alto, temas claro y oscuro, y funciona sin conexión con lo que ya abriste.
+- **Leer.** Un libro 3D que se hojea con el ratón, el teclado o el dedo; en celulares, lectura continua. Voz en alto, temas claro y oscuro.
+- **Sin internet.** Lo que ya abriste sigue ahí, y puedes descargar Biblias enteras con su material de estudio.
 - **31 Biblias en 20 idiomas**, más el hebreo, el arameo y el griego originales y su romanización.
 - **Estudiar.** Comparar versiones, leer palabra por palabra con su origen, seguir referencias cruzadas y buscar en todo el texto, también en el original escribiendo con letras latinas (`agape`).
 - **Lenguas originales.** La gramática de cada palabra explicada con sencillez, las diferencias entre ocho ediciones griegas, los diccionarios de Abbott-Smith (griego) y Brown-Driver-Briggs (hebreo) y una concordancia completa que se filtra por libro y por forma.
 - **Taller de estudio.** Cuadernos por tema con versículos, palabras, conexiones y textos propios en el orden que quieras; se exportan a Word y PDF con sus citas. Los cuatro evangelios en paralelo, relato por relato. Y dos comentarios clásicos junto a cada versículo, en inglés.
 - **Profecía y fin de los tiempos.** El Antiguo Testamento que resuena en Apocalipsis, lado a lado. Las posturas premilenial, amilenial, postmilenial y preterista sobre un mismo pasaje, con sus argumentos y fuentes y sin tomar partido. Y una línea de tiempo de reyes, profetas, imperios y profecías que marca las fechas discutidas.
+- **Mapas.** Casi 800 lugares de la Biblia sobre el relieve real, con sus versículos y lo segura que es su ubicación, y recorridos parada a parada: Abraham, el Éxodo, David, Jesús, Pablo y otros.
+- **Planes de lectura.** Ocho listos y uno a tu medida, con avance y recordatorio en tu calendario.
+- **Grupos privados.** Para iglesias, células y clases: se entra con invitación, se conversa y se sigue un plan juntos.
 - **Marcar.** Rotulador de colores, notas, marcapáginas y conexiones entre pasajes. Sin cuenta se guardan en el dispositivo; con cuenta, viajan contigo.
 - **Compartir.** Reflexiones, preguntas, testimonios y enseñanzas unidas al versículo del que hablan, con respuestas, denuncias y moderación.
 - **En el celular**, como web o como aplicación de Android.
@@ -75,16 +79,18 @@ Las pruebas crean usuarios y aportes en la base **local**. Para vaciarla: borra 
 - `src/lib/view.tsx`: carga cada página al abrirla. No usa `<Suspense>`, porque ocultaría la página entera mientras llega un dato.
 - `src/community`: aportes, comentarios, compositor del inicio (`Quick.tsx`) y editor completo.
 - `src/pages/Home.tsx`: inicio con el versículo del día, las publicaciones y la tabla de libros.
-- `src/study`: cuadernos, evangelios en paralelo, comentarios, Apocalipsis, posturas y línea de tiempo.
-- `shared/gospels.ts`, `shared/revelation.ts`, `shared/places.ts`, `shared/views.ts`, `shared/timeline.ts`: sus tablas, que se editan a mano. `npm test` comprueba que cada cita exista.
-- `worker`: API, acceso con Google y sesiones.
+- `src/study`: cuadernos, evangelios en paralelo, comentarios, Apocalipsis, posturas, línea de tiempo, planes de lectura y mapas (`chart.ts` es el lienzo).
+- `src/lib/offline.ts`, `src/bible/Offline.tsx`: descargas para usar sin internet. Qué archivos lleva cada una lo decide `scripts/packs.mjs`.
+- `shared/gospels.ts`, `shared/revelation.ts`, `shared/places.ts`, `shared/views.ts`, `shared/timeline.ts`, `shared/plans.ts`, `shared/journeys.ts`: sus tablas, que se editan a mano. `npm test` comprueba que cada cita exista.
+- `worker`: API, acceso con Google y sesiones. `worker/groups.ts`: grupos privados; a quien no es miembro se le responde que no existen.
+- `public/geo`: mapas ya preparados. `scripts/places.tsv` tiene los nombres en español.
 - `shared`: libros, citas y tipos que usan ambos lados.
 - `worker/pages.ts`, `scripts/prerender.mjs`: lo que leen los buscadores.
 - `shared/versions.ts`: catálogo de versiones, con su idioma y su licencia.
 - `src/lib/logo.tsx`: el logo, que toma el color del sitio donde se pone. El original está en `docs/logo`.
 - `android`: la aplicación.
 - `scripts`: convierten los textos originales en `public/bible`. `data/etym.txt` y `data/gloss-es.txt` se editan a mano.
-- `migrations`: tablas de la base de datos.
+- `migrations`: tablas de la base de datos. Si una versión nueva trae una migración, `npm run db:remote` va antes que `npm run deploy`.
 
 Lo que marca un invitado queda en su dispositivo. Al entrar se une a su cuenta; si hay dos cambios sobre lo mismo, gana el más reciente.
 
@@ -106,6 +112,12 @@ El origen de cada palabra tiene tres capas, y la web distingue siempre cuál es 
 - `data/raw/bdb/`: `BrownDriverBriggs.xml` y `LexicalIndex.xml`, de [HebrewLexicon](https://github.com/openscriptures/HebrewLexicon).
 - `data/raw/jfb/complete.json` y `data/raw/mhenry/complete.json`: comentarios `jamieson-fausset-brown` y `matthew-henry` de [bible.helloao.org](https://bible.helloao.org) (`/api/c/<comentario>/complete.json`).
 - `data/raw/xref/x/cross_references.txt`: de OpenBible.info.
+
+Los mapas sí están en el repositorio (`public/geo`, unos 400 KB). Solo hay que rehacerlos, con `node scripts/geo.mjs`, si cambian los nombres o las fuentes, que van en `data/raw/geo/`:
+
+- `ancient.jsonl`: de [Bible-Geocoding-Data](https://github.com/openbibleinfo/Bible-Geocoding-Data).
+- `ne_10m_land`, `ne_10m_minor_islands`, `ne_10m_lakes` y `ne_10m_rivers_lake_centerlines` (`.geojson`): de [Natural Earth](https://www.naturalearthdata.com).
+- `relief/<z>-<x>-<y>.png`: teselas `terrarium` de [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), nivel 6 (x 33-41, y 23-27) y nivel 8 (x 152-154, y 102-106).
 
 Para añadir una versión: una línea en `shared/versions.ts`, otra en `SRC` y `npm run data`. Antes, lee su página de licencia: que esté en eBible no significa que se pueda redistribuir. El plan gratuito de Cloudflare admite 20.000 archivos por publicación; ahora son unos 13.600.
 
@@ -146,6 +158,7 @@ Después crea `android/firma.properties` con `archivo=berea.jks`, `alias=berea` 
 - Diccionario hebreo: Brown, Driver y Briggs (1906), dominio público, en la edición de [Open Scriptures](https://github.com/openscriptures/HebrewLexicon), CC BY 4.0. Es una edición en curso: trae los sentidos y pocas citas. `scripts/bdb.mjs` cambia el formato y pasa las citas a nuestra numeración.
 - Derivaciones: diccionarios de Strong, edición digital de Open Scriptures, CC BY-SA.
 - Referencias cruzadas: [OpenBible.info](https://www.openbible.info/labs/cross-references/), CC BY.
+- Mapas: lugares y versículos de [OpenBible.info](https://www.openbible.info/geo/), CC BY 4.0, con nombres en español de Berea; costas y ríos de Natural Earth, dominio público; relieve de Terrain Tiles, con datos de SRTM y GMTED2010 (USGS), ETOPO1 (NOAA) y EU-DEM (Copernicus, Unión Europea). La atribución completa está en `/acerca`.
 - Reyes de Judá e Israel: cronología de E. R. Thiele (1951). Las alusiones de Apocalipsis y los resúmenes de las posturas son de Berea; las obras citadas están en `shared/views.ts`.
 
 RVR1960, NVI, LBLA y otras versiones modernas tienen derechos de autor: requieren permiso escrito de sus editoriales. La danesa de 1931 se descartó porque su Antiguo Testamento sigue protegido.

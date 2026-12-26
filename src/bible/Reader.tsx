@@ -17,6 +17,8 @@ import { DrawBar } from './Actions'
 import { Pages } from './Pages'
 import { drawing, pen, pieces, posIn, setPen, toParts, usePen, type Pos } from './pen'
 import { Study } from './Study'
+import { readingLabel } from '../../shared/plans'
+import { dueAt, toggle } from '../lib/plans'
 
 const [size, setSize] = createSignal([innerWidth, innerHeight] as const)
 let rz = 0
@@ -276,6 +278,7 @@ function ScrollView() {
       <article ref={el} class="txt" data-b={at().b} lang={textLang(prefs.ver, at().b)} dir={textDir(prefs.ver, at().b)} />
       <Show when={html()}>
         <nav class="scr-n">
+          <PlanMark b={at().b} c={at().c || 1} />
           <button class="btn" disabled={at().b === 1 && (at().c || 1) === 1} onClick={() => step(-1)}><Icon n="left" size={18} />{t('prev_ch')}</button>
           <button class="btn" disabled={at().b === 66 && at().c === 22} onClick={() => step(1)}>{t('next_ch')}<Icon n="right" size={18} /></button>
         </nav>
@@ -319,6 +322,15 @@ export function toggleRibbon() {
   toast(t('ribbon_set', { x: idLabel(id) }))
 }
 
+/** Al terminar el capítulo que toca en un plan, marcarlo sin salir de la Biblia. */
+function PlanMark(p: { b: number; c: number; z?: number }) {
+  const due = createMemo(() => dueAt(p.b, p.c, p.z ?? p.c))
+  return <Show when={due()}>{(x) => {
+    const name = () => readingLabel(x().r, prefs.lang)
+    return <button class="btn main pl-m" onClick={() => { const { plan, k } = x(), i = plan.next, text = t('pl_marked', { x: name() }); toggle(plan.id, i, k); toast(text, { label: t('undo'), run: () => toggle(plan.id, i, k) }) }}><Icon n="check" size={20} />{t('pl_mark', { x: name() })}</button>
+  }}</Show>
+}
+
 export default function Reader() {
   backCloses(sel, () => { getSelection()?.removeAllRanges(); setSel(null) })
   backCloses(panel, () => setPanel(null))
@@ -336,6 +348,7 @@ export default function Reader() {
           <button class="icon" aria-label={t('close')} onClick={() => setBackTo(null)}><Icon n="x" size={18} /></button>
         </div>
       )}</Show>
+      <Show when={bookMode() && spot() && !backTo() && !sel() && spot()!.done}><div class="plan-m"><PlanMark b={spot()!.b} c={spot()!.c1} z={spot()!.c2} /></div></Show>
       <Show when={panel()}><Study /></Show>
     </div>
   )

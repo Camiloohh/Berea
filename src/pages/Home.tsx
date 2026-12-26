@@ -15,6 +15,7 @@ import { RefLink } from '../lib/rich'
 import { go, refPath } from '../lib/router'
 import { api, ready, setAskLogin, user } from '../lib/session'
 import { Avatar, Icon, Segmented } from '../lib/ui'
+import Today from '../study/Day'
 
 const ABBR = {
   es: 'Gn Ex Lv Nm Dt Jos Jue Rt 1S 2S 1R 2R 1Cr 2Cr Esd Neh Est Job Sal Pr Ec Cnt Is Jr Lm Ez Dn Os Jl Am Abd Jon Mi Nah Hab Sof Hag Zac Mal Mt Mr Lc Jn Hch Ro 1Co 2Co Gá Ef Fil Col 1Ts 2Ts 1Ti 2Ti Tit Flm Heb Stg 1P 2P 1Jn 2Jn 3Jn Jud Ap'.split(' '),
@@ -101,7 +102,7 @@ export default function Home() {
       <Show when={side()}><MyBible /></Show>
       <main class="soc-m">
         <Daily onReady={reveal} onWrite={(at) => quick?.start('idea', at)} />
-        <Show when={side()}><Quick ref={(x) => (quick = x)} onDone={() => { setSort('new'); setRev(Date.now()) }} /></Show>
+        <Show when={side()}><Today /><Quick ref={(x) => (quick = x)} onDone={() => { setSort('new'); setRev(Date.now()) }} /></Show>
         <Show when={side() > 1}><section class="soc-f" aria-label={t('recent')}>
           <Segmented label={t('recent')} value={sort()} onChange={setSort} options={[['new', t('sort_new')], ['top', t('sort_top')], ['ask', t('sort_ask')]]} />
           <Endless query={query()} empty={

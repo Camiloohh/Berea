@@ -7,6 +7,7 @@ import { saving } from './lib/notebooks'
 import { prefs, verName, verShort, version } from './lib/prefs'
 import { head } from './lib/head'
 import { go, home, path, url } from './lib/router'
+import { refreshApp } from './lib/offline'
 import { api, askLogin, attempt, loadMe, modes, setAskLogin, setUser, unread, user } from './lib/session'
 import { current, setCurrent, toast } from './lib/toast'
 import { Avatar, Dialog, Icon } from './lib/ui'
@@ -27,6 +28,9 @@ const Gospels = view(() => import('./study/Gospels').then((m) => m.default))
 const Revelation = view(() => import('./study/Revelation').then((m) => m.default))
 const Views = view(() => import('./study/Views').then((m) => m.default))
 const Timeline = view(() => import('./study/Timeline').then((m) => m.default))
+const Groups = view(() => import('./community/Groups').then((m) => m.default))
+const Plans = view(() => import('./study/Plans').then((m) => m.default))
+const Maps = view(() => import('./study/Maps').then((m) => m.default))
 const NotebookPage = view(() => import('./study/Notebook').then((m) => m.default))
 const SaveTo = view(() => import('./study/SaveTo').then((m) => m.default), true)
 const People = () => import('./pages/People')
@@ -40,12 +44,13 @@ const Dialogs = () => import('./bible/Dialogs')
 const Picker = view(() => Dialogs().then((m) => m.Picker), true)
 const Search = view(() => Dialogs().then((m) => m.Search), true)
 const ReadSettings = view(() => Dialogs().then((m) => m.ReadSettings), true)
+const Offline = view(() => import('./bible/Offline').then((m) => m.default), true)
 const Versions = view(() => import('./bible/Versions').then((m) => m.Versions), true)
 
 /** Páginas de estudio: cuelgan de la Biblia y ponen su propio título. */
-const tool = () => /^\/(evangelios|apocalipsis|posturas|linea-de-tiempo)(\/|$)/.test(path())
+const tool = () => /^\/(evangelios|apocalipsis|posturas|linea-de-tiempo|planes|mapas)(\/|$)/.test(path())
 const NAV: [string, Key, string][] = [['/', 'home', 'home'], ['/biblia', 'bible', 'book'], ['/comunidad', 'community', 'people'], ['/mi-estudio', 'study', 'pen']]
-const at = (p: string) => (p === '/' ? home() : path().startsWith(p) || (p === '/comunidad' && path().startsWith('/aporte')) || (p === '/biblia' && tool()))
+const at = (p: string) => (p === '/' ? home() : path().startsWith(p) || (p === '/comunidad' && /^\/(aporte|grupo|unirse)/.test(path())) || (p === '/biblia' && tool()))
 const Nav = (p: { bottom?: boolean }) => (
   <nav class={p.bottom ? 'nav bottom' : 'nav'} aria-label="Berea">
     {NAV.map(([href, k, icon]) => <a href={href} aria-current={at(href) ? 'page' : undefined}><Icon n={icon} size={p.bottom ? 25 : 20} /><span>{t(k)}</span></a>)}
@@ -61,6 +66,7 @@ function Account() {
         <button class="me" popovertarget="account" aria-label={t('account')}><Avatar id={u().id} name={u().name} /><Show when={unread()}><i class="badge">{unread()}</i></Show></button>
         <div id="account" class="menu" popover ref={pop} onClick={(e) => (e.target as Element).closest('a, button') && pop.hidePopover()}>
           <a href="/avisos"><Icon n="bell" />{t('notices')}<Show when={unread()}><b>{unread()}</b></Show></a>
+          <a href="/grupos"><Icon n="group" />{t('gr')}</a>
           <a href={`/persona/${u().id}`}><Icon n="user" />{t('profile')}</a>
           <button onClick={() => setDialog('read')}><Icon n="sun" />{t('settings')}</button>
           <Show when={u().role === 'mod'}><a href="/moderacion"><Icon n="flag" />{t('mod')}</a></Show>
@@ -149,6 +155,9 @@ function App() {
         <Match when={/^\/apocalipsis(\/\d+)?$/.test(path())}><Revelation /></Match>
         <Match when={/^\/posturas(\/[\w-]+)?$/.test(path())}><Views /></Match>
         <Match when={path() === '/linea-de-tiempo'}><Timeline /></Match>
+        <Match when={path() === '/mapas'}><Maps /></Match>
+        <Match when={/^\/planes(\/[\w-]+)?$/.test(path())}><Plans /></Match>
+        <Match when={/^\/(grupos|grupo\/\d+|unirse\/\w+)$/.test(path())}><Groups /></Match>
         <Match when={path() === '/acerca'}><About /></Match>
       </Switch>
       <Nav bottom />
@@ -158,6 +167,7 @@ function App() {
       <Show when={dialog() === 'read'}><ReadSettings onClose={close} reading={reading()} /></Show>
       <Show when={dialog() === 'ver'}><Versions onClose={close} /></Show>
       <Show when={dialog() === 'cmp'}><Versions onClose={close} compare /></Show>
+      <Show when={dialog() === 'off'}><Offline onClose={close} /></Show>
       <Show when={saving()}><SaveTo /></Show>
       <Show when={askLogin()}><Login /></Show>
       <div class="toast" role="status" classList={{ on: !!current() }}><Show when={current()}>{(x) => <><span>{x().text}</span><Show when={x().action}>{(a) => <button onClick={() => { a().run(); setCurrent(null) }}>{a().label}</button>}</Show></>}</Show></div>
@@ -167,4 +177,4 @@ function App() {
 document.getElementById('pre')?.remove() // el texto estático que ya leyeron los buscadores
 render(() => <App />, document.getElementById('app')!)
 
-if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => void navigator.serviceWorker.register('/sw.js'))
+if (import.meta.env.PROD && 'serviceWorker' in navigator) addEventListener('load', () => { void navigator.serviceWorker.register('/sw.js'); setTimeout(refreshApp, 8000) })

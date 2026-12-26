@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import type { App, Ctx, Env } from './env'
+import { groups, settle } from './groups'
 import { pages } from './pages'
 import { Fail, int, json, need, str } from './env'
 import { auth, currentUser, loginModes } from './auth'
@@ -10,7 +11,7 @@ import { LIMITS, POST_TYPES, TITLED, type Comment, type Link, type Mark, type Po
 const app = new Hono<App>().basePath('/api')
 const HOUR = 3600_000
 const HIDE_AT = 3 // denuncias de personas distintas que ocultan un aporte hasta que lo revise un moderador
-const KINDS = { post: 'posts', comment: 'comments', link: 'links' } as const
+const KINDS = { post: 'posts', comment: 'comments', link: 'links', talk: 'talks' } as const
 type Kind = keyof typeof KINDS
 
 app.onError((e, c) => {
@@ -34,6 +35,7 @@ app.use(async (c, next) => {
   await next()
 })
 app.route('/auth', auth)
+app.route('/groups', groups)
 
 /** Máximo de `n` filas propias por `ms` en una tabla. */
 async function throttle(c: Ctx, table: 'posts' | 'comments' | 'links' | 'reports', uid: number, n: number, ms: number) {
@@ -70,8 +72,10 @@ app.patch('/me', async (c) => {
 app.delete('/me', async (c) => {
   const u = need(c)
   const { results } = await c.env.DB.prepare('SELECT DISTINCT post_id id FROM comments WHERE user_id = ?').bind(u.id).all<{ id: number }>()
+  const { results: mine } = await c.env.DB.prepare('SELECT group_id id FROM members WHERE user_id = ?').bind(u.id).all<{ id: number }>()
   await c.env.DB.batch([
     c.env.DB.prepare('DELETE FROM users WHERE id = ?').bind(u.id),
+    ...settle(c, mine.map((r) => r.id)),
     c.env.DB.prepare(`UPDATE posts SET replies = (SELECT COUNT(*) FROM comments x WHERE x.post_id = posts.id AND x.hidden = 0)
       WHERE id IN (SELECT value FROM json_each(?))`).bind(JSON.stringify(results.map((r) => r.id))),
   ])
@@ -315,7 +319,7 @@ app.delete('/comments/:id', async (c) => {
 // ---------- Amén, guardar, denunciar ----------
 app.post('/amen', async (c) => {
   const u = need(c), b = await json(c), kind = b.kind as Kind, id = int(b.target)
-  if (!Object.hasOwn(KINDS, kind)) throw new Fail(400, 'invalid')
+  if (!Object.hasOwn(KINDS, kind) || kind === 'talk') throw new Fail(400, 'invalid')
   const table = KINDS[kind]
   const r = b.on
     ? await c.env.DB.prepare(`INSERT OR IGNORE INTO amens (user_id, kind, target) SELECT ?, ?, id FROM ${table} WHERE id = ?`).bind(u.id, kind, id).run()
@@ -334,6 +338,8 @@ app.post('/report', async (c) => {
   const u = need(c), b = await json(c), kind = b.kind as Kind, id = int(b.target)
   if (!Object.hasOwn(KINDS, kind)) throw new Fail(400, 'invalid')
   await throttle(c, 'reports', u.id, 20, 24 * HOUR)
+  // Lo de un grupo privado solo lo puede denunciar quien está en él
+  if (kind === 'talk' && !(await c.env.DB.prepare('SELECT 1 FROM talks t JOIN members m ON m.group_id = t.group_id AND m.user_id = ? WHERE t.id = ?').bind(u.id, id).first())) throw new Fail(404, 'not_found')
   const table = KINDS[kind]
   const r = await c.env.DB.prepare(`INSERT OR IGNORE INTO reports (user_id, kind, target, reason, created) SELECT ?, ?, id, ?, ? FROM ${table} WHERE id = ?`)
     .bind(u.id, kind, str(b.reason, 300), Date.now(), id).run()
@@ -392,7 +398,7 @@ app.get('/mod', async (c) => {
      WHERE p.type = 'word' AND p.checked = 0 AND p.hidden = 0 ORDER BY p.id LIMIT 50`,
   ).all()
   const { results } = await c.env.DB.prepare(
-    `${part('post', "t.title || char(10) || substr(t.body, 1, 600)", 't.id')} UNION ALL ${part('comment', 't.body', 't.post_id')} UNION ALL ${part('link', 't.note', 'NULL')} ORDER BY hidden DESC, reports DESC LIMIT 100`,
+    `${part('post', "t.title || char(10) || substr(t.body, 1, 600)", 't.id')} UNION ALL ${part('comment', 't.body', 't.post_id')} UNION ALL ${part('link', 't.note', 'NULL')} UNION ALL ${part('talk', 't.body', 'NULL')} ORDER BY hidden DESC, reports DESC LIMIT 100`,
   ).all()
   return c.json({ items: results, words: words.results })
 })
@@ -407,7 +413,9 @@ app.post('/mod', async (c) => {
   else if ((b.action === 'check' || b.action === 'uncheck') && kind === 'post') await db.prepare("UPDATE posts SET checked = ? WHERE id = ? AND type = 'word'").bind(b.action === 'check' ? 1 : -1, id).run()
   else if (b.action === 'remove') await db.prepare(`DELETE FROM ${table} WHERE id = ?`).bind(id).run()
   else if (b.action === 'ban') {
+    const { results: mine } = await db.prepare('SELECT group_id id FROM members WHERE user_id = ?').bind(row.user_id).all<{ id: number }>()
     await db.batch([
+      db.prepare('DELETE FROM members WHERE user_id = ?').bind(row.user_id), ...settle(c, mine.map((r) => r.id)),
       db.prepare('UPDATE users SET banned = 1 WHERE id = ?').bind(row.user_id),
       db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(row.user_id),
       ...Object.values(KINDS).map((t) => db.prepare(`UPDATE ${t} SET hidden = 1, reports = 0 WHERE user_id = ?`).bind(row.user_id)),

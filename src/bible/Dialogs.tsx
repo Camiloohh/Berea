@@ -17,7 +17,7 @@ const GROUP_NAME: Record<Group, [string, string]> = {
   gospels: ['Evangelios', 'Gospels'], acts: ['Historia', 'History'], paul: ['Cartas de Pablo', 'Letters of Paul'], general: ['Cartas generales', 'General letters'], rev: ['Profecía', 'Prophecy'],
 }
 /** Junto a cada grupo de libros, la página de estudio que le corresponde. */
-const TOOLS: Partial<Record<Group, [string, Key, string][]>> = { history: [['/linea-de-tiempo', 'tl', 'time']], gospels: [['/evangelios', 'gsp', 'compare']], rev: [['/apocalipsis', 'rev', 'link'], ['/posturas', 'vw', 'views']] }
+const TOOLS: Partial<Record<Group, [string, Key, string][]>> = { law: [['/mapas', 'mp', 'map']], history: [['/linea-de-tiempo', 'tl', 'time'], ['/mapas', 'mp', 'map']], gospels: [['/evangelios', 'gsp', 'compare']], acts: [['/mapas', 'mp', 'map']], rev: [['/apocalipsis', 'rev', 'link'], ['/posturas', 'vw', 'views']] }
 
 /** Dos toques: libro y capítulo. */
 export function Picker(p: { onClose: () => void }) {
@@ -143,6 +143,7 @@ export function ReadSettings(p: { onClose: () => void; reading: boolean }) {
       <Row k="theme"><Segmented label={t('theme')} value={prefs.theme} onChange={(v) => setPrefs('theme', v)} options={[['auto', t('auto')], ['light', t('light')], ['dark', t('dark')]]} /></Row>
       <Row k="language"><Segmented label={t('language')} value={prefs.lang} onChange={(v) => setPrefs('lang', v)} options={[['es', 'Español'], ['en', 'English']]} /></Row>
       <Row k="version"><button class="btn pickv" onClick={() => { p.onClose(); setDialog('ver') }}><bdi>{verName(version(prefs.ver), prefs.lang)}</bdi><Icon n="right" size={18} /></button></Row>
+      <Row k="off"><button class="btn pickv" onClick={() => { p.onClose(); setDialog('off') }}>{t('off_get')}<Icon n="get" size={18} /></button></Row>
       <div class="wideonly"><Row k="view"><Segmented label={t('view')} value={prefs.mode} onChange={(v) => setPrefs('mode', v)} options={[['auto', t('auto')], ['book', t('view_book')], ['scroll', t('view_scroll')]]} /></Row></div>
       <div class="set col"><span>{t('layout')}</span><Segmented label={t('layout')} value={prefs.lines} onChange={(v) => setPrefs('lines', v)} options={[['auto', t('auto')], ['verse', t('layout_verse')], ['para', t('layout_para')]]} /></div>
       <Show when={p.reading}><div class="wideonly">

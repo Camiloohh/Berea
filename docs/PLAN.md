@@ -32,10 +32,10 @@ Lo que falta para que Berea sirva también a teólogos, escatólogos, pastores y
 
 ## Fase 4. Aplicación completa
 
-- [ ] **Descargar Biblias enteras** para leer y estudiar sin internet.
-- [ ] **Planes de lectura** con avance y recordatorios.
-- [ ] **Grupos de estudio privados** para iglesias, seminarios y células.
-- [ ] **Mapas** de los lugares bíblicos.
+- [x] **Descargar Biblias enteras** para leer y estudiar sin internet, también las palabras originales, las referencias y los comentarios.
+- [x] **Planes de lectura** con avance y recordatorios, que llegan por el calendario de cada quien.
+- [x] **Grupos de estudio privados** para iglesias, seminarios y células: conversación y un plan en común.
+- [x] **Mapas** de los lugares bíblicos, con sus versículos y los recorridos más conocidos.
 
 ## Fase 5. Árbol de la Vida
 
