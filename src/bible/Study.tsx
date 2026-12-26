@@ -12,7 +12,7 @@ import { Cited, RefLink } from '../lib/rich'
 import { Failed, Grow, Icon, Loading, pullDown } from '../lib/ui'
 import { AmenButton, PostCard } from '../community/Post'
 import { crossRefs, gram, interlinear, verses } from './data'
-import { differs, Here, Variants, type Touched } from './Forms'
+import { differs, Variants, type Touched } from './Forms'
 import { panel, sel, selLabel, selRef, setDialog, setLinking, setPanel, setSel, setTalkRev, spot, talkRev, type Sel, type Tab } from './state'
 import { VerseText } from './Tip'
 import { compared } from './Versions'
@@ -151,8 +151,7 @@ function Words(p: { s: Sel }) {
     }>{(x) => (
       <>
         <button class="btn soft sm" onClick={() => setTrail(trail().slice(0, -1))}><Icon n="left" size={18} />{t(trail().length > 1 ? 'back' : 'all_words')}</button>
-        <Show when={x.at}>{(a) => <Here at={a()} />}</Show>
-        <Show when={x.k}><WordCard k={x.k} at={span({ ...selRef(p.s), v2: p.s.v1 })} onPick={(k) => setTrail([...trail(), { k }])} /></Show>
+        <WordCard k={x.k} touched={x.at} at={span({ ...selRef(p.s), v2: p.s.v1 })} onPick={(k) => setTrail([...trail(), { k }])} />
       </>
     )}</Show>
   )

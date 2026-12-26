@@ -46,8 +46,7 @@ type Pair = [es: string, en: string]
 export interface Strong {
   l: string; t: string; g: Pair // palabra, cómo suena, sentido breve
   n: number // cuántas veces aparece
-  es: [string, number][]; en: [string, number][]; nt?: [string, number][] // cómo se tradujo
-  d: [string | null, string]; k: string // origen y definición de Strong
+  d: [string | null, string]; k: string // origen, y definición breve en inglés
   f?: [string, string, string, string][] // palabras emparentadas
 }
 export const strong = async (s: string) => (await file<Record<string, Strong>>(`strong/${s[0]}${Math.floor(+s.slice(1) / 100)}.json`))[s]

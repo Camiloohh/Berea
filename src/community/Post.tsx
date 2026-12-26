@@ -60,7 +60,7 @@ function Head(p: { post: Post; bare?: boolean }) {
 }
 /** Solo las palabras llevan etiqueta: nadie debería confundir una propuesta con un dato comprobado. */
 const Checked = (p: { post: Post }) => <Show when={p.post.type === 'word'}><span class="chk" classList={{ ok: p.post.checked === 1 }}><Show when={p.post.checked === 1}><Icon n="check" size={14} /></Show>{t(p.post.checked === 1 ? 'word_ok' : 'word_wait')}</span></Show>
-const Title = (p: { post: Post }) => <>{p.post.word ? <><b class="term">{p.post.word}</b><Show when={p.post.strong}> <small class="dim">{p.post.strong}</small></Show> </> : null}{p.post.title}</>
+const Title = (p: { post: Post }) => <>{p.post.word ? <><b class="term">{p.post.word}</b><Show when={p.post.strong}> <small class="dim">{t(p.post.strong![0] === 'H' ? 'hebrew' : 'greek')}</small></Show> </> : null}{p.post.title}</>
 
 export function PostCard(p: { post: Post; compact?: boolean }) {
   const link = () => `/aporte/${p.post.id}`

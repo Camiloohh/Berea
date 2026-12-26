@@ -96,33 +96,35 @@ export function Variants(p: { row: Word[]; gram: Gram | undefined; id: number })
 }
 
 // ---- la palabra en su versículo ----
-export function Here(p: { at: Touched }) {
-  const nt = () => unvid(p.at.id).b > 39
+/** Qué forma tiene aquí la palabra y qué aporta cada rasgo. */
+export function FormHere(p: { at: Touched }) {
   const [g] = createResource(loadGrammar)
-  const parsed = createMemo(() => (g() && p.at.code ? g()!.parse(p.at.code, nt(), prefs.lang) : null))
+  const parsed = createMemo(() => (g() ? g()!.parse(p.at.code, unvid(p.at.id).b > 39, prefs.lang) : null))
   const helped = (): Part[] => { const x = parsed(), seen = new Set<string>(); return x ? [...x.before, ...x.main, ...x.after].filter((y) => y.h && !seen.has(y.t) && seen.add(y.t)) : [] }
   const say = (x: Part[]) => x.map((y) => y.t).join(' · ')
-  const all = () => !differs(p.at.diff)
   return (
-    <section class="origin here">
-      <h4>{t('here_title', { x: label(fromSpan(p.at.id, p.at.id), prefs.lang) })}</h4>
-      <p class="as"><b lang={nt() ? 'el' : 'he'} dir="auto">{p.at.w.o}</b> <i lang="x-roman">{p.at.w.r}</i><Show when={p.at.w.g[lang()]}> <span>{quote(p.at.w.g[lang()])}</span></Show></p>
-      <Show when={parsed()}>{(x) => <>
-        <p class="parse"><b>{cap(say(x().main))}</b></p>
-        <Show when={x().before.length}><p>{t('gr_before')} {say(x().before)}.</p></Show>
-        <Show when={x().after.length}><p>{t('gr_after')} {say(x().after)}.</p></Show>
-        <Show when={helped().length}><Fold title={t('gr_help')}><dl><For each={helped()}>{(y) => <><dt>{cap(y.t)}</dt><dd>{y.h}</dd></>}</For></dl></Fold></Show>
-      </>}</Show>
+    <Show when={parsed()} fallback={<Loading />}>{(x) => <>
+      <p class="parse">{cap(say(x().main))}</p>
+      <Show when={x().before.length}><p>{t('gr_before')} {say(x().before)}.</p></Show>
+      <Show when={x().after.length}><p>{t('gr_after')} {say(x().after)}.</p></Show>
+      <Show when={helped().length}><dl class="helps"><For each={helped()}>{(y) => <><dt>{cap(y.t)}</dt><dd>{y.h}</dd></>}</For></dl></Show>
+    </>}</Show>
+  )
+}
+/** ¿Hay algo que contar de esta palabra en los manuscritos? */
+export const varies = (at: Touched) => differs(at.diff) || doubted(at.id)
+export function Manuscripts(p: { at: Touched }) {
+  const d = () => (differs(p.at.diff) && !p.at.diff!.ketiv ? p.at.diff! : null)
+  return (
+    <div class="ms">
       <Show when={p.at.diff?.ketiv}>{(k) => <p>{t('ketiv')} <b lang="he" dir="rtl">{k()}</b></p>}</Show>
-      <Show when={nt()}>
-        <Show when={!all()} fallback={<p class="dim">{t('ms_all')}</p>}>
-          <div class="reads"><h5>{t('ms_word')}</h5><div class="alt"><small>{t('ms_has')}</small> <Eds of={split(p.at.diff!.eds)} /></div><Alternatives alt={p.at.diff!.alt} gone={missing(p.at.diff!)} showParse /></div>
-        </Show>
-        <Show when={p.at.diff && moved(p.at.diff.eds).length}><p class="dim">{t('ms_moved')} {moved(p.at.diff!.eds).map(edName).join(', ')}.</p></Show>
-        <Show when={doubted(p.at.id)}><p>{t('ms_doubted')}</p></Show>
-        <Show when={!all()}><Legend /></Show>
-      </Show>
-    </section>
+      <Show when={doubted(p.at.id)}><p>{t('ms_doubted')}</p></Show>
+      <Show when={d()}>{(x) => <>
+        <div class="alt"><small>{t('ms_has')}</small> <Eds of={split(x().eds)} /></div><Alternatives alt={x().alt} gone={missing(x())} showParse />
+        <Show when={moved(x().eds).length}><p class="dim">{t('ms_moved')} {moved(x().eds).map(edName).join(', ')}.</p></Show>
+        <Legend />
+      </>}</Show>
+    </div>
   )
 }
 
@@ -142,11 +144,13 @@ function Marked(p: { text: string }) {
   const level = () => (/^\([a-z]\)/.test(p.text) ? 1 : p.text.match(/^\t*/)![0].length)
   return <Show when={p.text} fallback={<hr />}><p style={{ 'padding-left': `${level() * 14}px` }}>{parts()}</p></Show>
 }
-export function Dictionary(p: { k: string }) {
+/** La ficha completa; si la palabra no la tiene, su definición breve. */
+export function Dictionary(p: { k: string; brief: string }) {
   const [text, { refetch }] = createResource(() => p.k, dictionary)
   return (
     <Show when={!text.error} fallback={<Failed retry={() => void refetch()} />}><Show when={!text.loading} fallback={<Loading />}>
-      <Show when={text()} fallback={<p class="dim">{t('dict_none')}</p>}>{(x) => <><p class="dim">{t(p.k[0] === 'H' ? 'dict_note_he' : 'dict_note')}</p><div class="dict" lang="en"><For each={x().split('\n')}>{(line) => <Marked text={line} />}</For></div></>}</Show>
+      <Show when={text() ?? p.brief} fallback={<p class="dim">{t('dict_none')}</p>}>{(x) => <div class="dict" lang="en"><For each={x().split('\n')}>{(line) => <Marked text={line} />}</For></div>}</Show>
+      <Show when={p.k[0] === 'G' && /LXX|\bal\./.test(text() ?? '')}><p class="dim">{t('dict_note')}</p></Show>
     </Show></Show>
   )
 }

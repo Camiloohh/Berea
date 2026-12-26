@@ -201,14 +201,13 @@ const buckets = new Map()
 let nd = 0
 for (const [s, e] of lex) {
   const refs = seen.get(s); if (!refs && !e.k) continue
-  const k = s[0] + Math.floor(+s.slice(1) / 100), g = gloss(s), r = renders.get(s)
+  const k = s[0] + Math.floor(+s.slice(1) / 100), g = gloss(s)
   // La familia: hermanas y descendientes con más apariciones
   const fam = [...new Set([...(kin.get(s) ?? []), ...e.roots.filter((x) => x[0] === s[0]).flatMap((x) => [x, ...((kin.get(x)?.length ?? 0) < 40 ? kin.get(x) ?? [] : [])])])].filter((x) => x !== s && seen.has(x) && !((kin.get(x)?.length ?? 0) > 60)).sort((a, z) => seen.get(z).n - seen.get(a).n).slice(0, 8)
   if (e.dx) nd++
   if (!buckets.has(k)) buckets.set(k, {})
   buckets.get(k)[s] = {
-    l: e.l, t: e.t, g: [g.es, g.en], n: refs?.n ?? 0, es: r?.es ?? [], en: r?.en ?? [],
-    ...(nt.has(s) ? { nt: [...nt.get(s)].sort((a, z) => z[1] - a[1]).slice(0, 10) } : {}),
+    l: e.l, t: e.t, g: [g.es, g.en], n: refs?.n ?? 0,
     d: [fill(whole(e.dx), 'es'), fill(whole(e.d) ?? '', 'en')], k: e.k, ...(fam.length ? { f: fam.map((x) => [x, lex.get(x).t, gloss(x).es, gloss(x).en]) } : {}),
   }
 }
