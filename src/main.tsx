@@ -24,6 +24,9 @@ const Compose = view(() => import('./community/Compose').then((m) => m.default))
 const PostPage = view(() => import('./community/Post').then((m) => m.default))
 const Mine = view(() => import('./pages/Mine').then((m) => m.default))
 const Gospels = view(() => import('./study/Gospels').then((m) => m.default))
+const Revelation = view(() => import('./study/Revelation').then((m) => m.default))
+const Views = view(() => import('./study/Views').then((m) => m.default))
+const Timeline = view(() => import('./study/Timeline').then((m) => m.default))
 const NotebookPage = view(() => import('./study/Notebook').then((m) => m.default))
 const SaveTo = view(() => import('./study/SaveTo').then((m) => m.default), true)
 const People = () => import('./pages/People')
@@ -39,8 +42,10 @@ const Search = view(() => Dialogs().then((m) => m.Search), true)
 const ReadSettings = view(() => Dialogs().then((m) => m.ReadSettings), true)
 const Versions = view(() => import('./bible/Versions').then((m) => m.Versions), true)
 
+/** Páginas de estudio: cuelgan de la Biblia y ponen su propio título. */
+const tool = () => /^\/(evangelios|apocalipsis|posturas|linea-de-tiempo)(\/|$)/.test(path())
 const NAV: [string, Key, string][] = [['/', 'home', 'home'], ['/biblia', 'bible', 'book'], ['/comunidad', 'community', 'people'], ['/mi-estudio', 'study', 'pen']]
-const at = (p: string) => (p === '/' ? home() : path().startsWith(p) || (p === '/comunidad' && path().startsWith('/aporte')) || (p === '/biblia' && path().startsWith('/evangelios')))
+const at = (p: string) => (p === '/' ? home() : path().startsWith(p) || (p === '/comunidad' && path().startsWith('/aporte')) || (p === '/biblia' && tool()))
 const Nav = (p: { bottom?: boolean }) => (
   <nav class={p.bottom ? 'nav bottom' : 'nav'} aria-label="Berea">
     {NAV.map(([href, k, icon]) => <a href={href} aria-current={at(href) ? 'page' : undefined}><Icon n={icon} size={p.bottom ? 25 : 20} /><span>{t(k)}</span></a>)}
@@ -111,7 +116,7 @@ function App() {
   })
   // La Biblia y los aportes ponen su propio título cuando conocen su contenido
   createEffect(on([path, () => prefs.lang], ([p]) => {
-    if (p.startsWith('/biblia') || p.startsWith('/aporte/') || p.startsWith('/evangelios')) return
+    if (p.startsWith('/biblia') || p.startsWith('/aporte/') || tool()) return
     if (home()) head(t('seo_home'), p)
     else if (p === '/comunidad') head(`${t('community')} | Berea`, p)
     else if (p === '/acerca') head(`${t('about')} | Berea`, p)
@@ -141,6 +146,9 @@ function App() {
         <Match when={path() === '/avisos'}><Notices /></Match>
         <Match when={path() === '/moderacion'}><Mod /></Match>
         <Match when={/^\/evangelios(\/\d+)?$/.test(path())}><Gospels /></Match>
+        <Match when={/^\/apocalipsis(\/\d+)?$/.test(path())}><Revelation /></Match>
+        <Match when={/^\/posturas(\/[\w-]+)?$/.test(path())}><Views /></Match>
+        <Match when={path() === '/linea-de-tiempo'}><Timeline /></Match>
         <Match when={path() === '/acerca'}><About /></Match>
       </Switch>
       <Nav bottom />

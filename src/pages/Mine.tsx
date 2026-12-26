@@ -4,7 +4,7 @@ import { verses } from '../bible/data'
 import { idLabel } from '../bible/state'
 import { VerseText } from '../bible/Tip'
 import { Endless } from '../community/Feed'
-import { t } from '../lib/i18n'
+import { t, type Key } from '../lib/i18n'
 import { list, updatedAt, type Highlight, type MyLink, type Note } from '../lib/marks'
 import { prefs } from '../lib/prefs'
 import { setSaving, type Piece as NbPiece } from '../lib/notebooks'
@@ -26,6 +26,7 @@ function Piece(p: { h: Highlight }) {
   return <mark class={`c${p.h.c}`}>{text.error ? '…' : text()}</mark>
 }
 const TABS = ['nb', 'hl', 'notes', 'links', 'posts', 'saved'] as const
+const TOOLS: [string, Key, string][] = [['/evangelios', 'gsp', 'compare'], ['/apocalipsis', 'rev', 'link'], ['/posturas', 'vw', 'views'], ['/linea-de-tiempo', 'tl', 'time']]
 export default function Mine() {
   const tab = () => TABS.find((x) => x === url().searchParams.get('t')) ?? 'nb'
   const [out, setOut] = createSignal(false)
@@ -38,7 +39,7 @@ export default function Mine() {
       <header class="top"><div><h1>{t('study')}</h1><p class="dim">{user() ? t('sync_on') : <>{t('sync_off')} <button class="link" onClick={() => setAskLogin(true)}>{t('login')}</button></>}</p></div></header>
       <Segmented label={t('study')} value={tab()} onChange={(v) => { go(v === 'nb' ? '/mi-estudio' : `/mi-estudio?t=${v}`, true); setN(40) }} options={[['nb', t('nb_all')], ['hl', t('mine_hl')], ['notes', t('mine_notes')], ['links', t('mine_links')], ['posts', t('mine_posts')], ['saved', t('mine_saved')]]} />
       <Switch>
-        <Match when={tab() === 'nb'}><Shelf /></Match>
+        <Match when={tab() === 'nb'}><Shelf /><section class="more-s"><h2>{t('tools')}</h2><div><For each={TOOLS}>{([href, k, icon]) => <a class="card" href={href}><Icon n={icon} />{t(k)}</a>}</For></div></section></Match>
         <Match when={tab() === 'hl'}>
           <ul class="plain rows"><For each={byNew<Highlight>('hl').slice(0, n())} fallback={<Empty text={t('mine_empty_hl')} />}>{([, h]) => <li class="card"><RefLink r={fromSpan(h.v, h.v)}>{idLabel(h.v)}</RefLink><p><Piece h={h} /></p><Keep x={{ k: 'v', a: h.v, z: h.v }} /></li>}</For></ul>
           <More total={list('hl').length} />

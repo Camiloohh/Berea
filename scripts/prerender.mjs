@@ -4,7 +4,10 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { BOOKS } from '../shared/books.ts'
 import { EVENTS } from '../shared/gospels.ts'
-import { label, slug } from '../shared/refs.ts'
+import { ALLUSIONS, CHAPTERS } from '../shared/revelation.ts'
+import { FACTS, PERIODS } from '../shared/timeline.ts'
+import { PASSAGES, SCHOOLS } from '../shared/views.ts'
+import { fromSpan, label, slug } from '../shared/refs.ts'
 import { version } from '../shared/versions.ts'
 import { plain } from './usfm.mjs'
 
@@ -66,6 +69,12 @@ export function prerender() {
   }
   write('/comunidad', { title: 'Comunidad: reflexiones, preguntas y testimonios | Berea', desc: 'Enseñanzas, preguntas, testimonios y reflexiones sobre la Biblia, unidas al pasaje del que hablan. Lee, responde y comparte la tuya.', body: '<h1>Comunidad</h1><p>Enseñanzas, preguntas, testimonios y reflexiones sobre la Biblia.</p>' })
   write('/evangelios', { title: 'Evangelios en paralelo: Mateo, Marcos, Lucas y Juan | Berea', desc: 'Lee el mismo relato en Mateo, Marcos, Lucas y Juan, uno al lado del otro y en la versión que prefieras.', body: `<h1>Evangelios en paralelo</h1><p>El mismo relato en Mateo, Marcos, Lucas y Juan.</p><ul>${EVENTS.map((e) => `<li><a href="/evangelios/${e.id}">${esc(e.es)}</a></li>`).join('')}</ul>` })
+  const li = (xs) => `<ul>${xs.map((x) => `<li>${x}</li>`).join('')}</ul>`, cite = (a, z) => label(fromSpan(a, z), 'es')
+  write('/apocalipsis', { title: 'El Antiguo Testamento en Apocalipsis | Berea', desc: 'Cada alusión de Apocalipsis a Daniel, Ezequiel, Isaías, Zacarías y los demás, junto al pasaje de donde viene.', body: `<h1>El Antiguo Testamento en Apocalipsis</h1>${CHAPTERS.map(([es], i) => `<h2>${i + 1}. ${esc(es)}</h2>${li(ALLUSIONS.filter((x) => x.c === i + 1).map((x) => `${cite(x.a, x.z)}: ${esc(x.es)} (${x.ot.map((o) => cite(o.a, o.z)).join('; ')})`))}`).join('')}` })
+  write('/posturas', { title: 'Amilenial, postmilenial, premilenial y preterista: posturas comparadas | Berea', desc: 'Cómo entiende cada postura los pasajes más discutidos sobre el fin de los tiempos, con sus razones y sus fuentes, sin tomar partido.', body: `<h1>Posturas sobre el fin de los tiempos</h1>${SCHOOLS.map((s) => `<h2>${s.name.es}</h2><p>${esc(s.says.es)}</p>`).join('')}${li(PASSAGES.map((p) => `<a href="/posturas/${p.id}">${esc(p.q.es)}</a> (${cite(p.a, p.z)})`))}` })
+  mkdirSync(join(DIST, 'posturas'), { recursive: true })
+  for (const p of PASSAGES) write(`/posturas/${p.id}`, { title: `${p.q.es} ${cite(p.a, p.z)} | Berea`, desc: clip(`${cite(p.a, p.z)} según las posturas amilenial, postmilenial, premilenial y preterista. ${p.same.es}`, 158), body: `<h1>${esc(p.q.es)}</h1><p>${cite(p.a, p.z)}</p><p>${esc(p.same.es)}</p>${SCHOOLS.map((s) => `<h2>${s.name.es}</h2><p>${esc(p.v[s.id].say.es)}</p>${li(p.v[s.id].why.map((w) => esc(w.es)))}<p>${esc(p.v[s.id].ask.es)}</p>`).join('')}` })
+  write('/linea-de-tiempo', { title: 'Línea de tiempo de la Biblia: reyes, profetas, imperios y profecías | Berea', desc: 'De Abraham a la primera iglesia: reyes de Judá e Israel, profetas, imperios y profecías, con las fechas discutidas marcadas.', body: `<h1>Línea de tiempo de la Biblia</h1>${PERIODS.map((p) => `<h2>${p.es}</h2>`).join('')}${li(FACTS.map((f) => `${esc(f.es)} (${f.from.y < 0 ? `${-f.from.y} a. C.` : `${f.from.y} d. C.`})`))}` })
   write('/acerca', { title: 'Acerca de Berea', desc: 'Qué es Berea, cómo cuida tu privacidad y de dónde salen sus textos bíblicos, con sus licencias.', body: '<h1>Acerca de Berea</h1><p>Un lugar para leer y estudiar la Biblia juntos.</p>' })
   console.log(`${n} capítulos listos para buscadores`)
 }

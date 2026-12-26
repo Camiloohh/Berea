@@ -17,6 +17,7 @@ El nombre viene de Hechos 17:11: los de Berea «escudriñaban cada día las Escr
 - **Estudiar.** Comparar versiones, leer palabra por palabra con su origen, seguir referencias cruzadas y buscar en todo el texto, también en el original escribiendo con letras latinas (`agape`).
 - **Lenguas originales.** La gramática de cada palabra explicada con sencillez, las diferencias entre ocho ediciones griegas, los diccionarios de Abbott-Smith (griego) y Brown-Driver-Briggs (hebreo) y una concordancia completa que se filtra por libro y por forma.
 - **Taller de estudio.** Cuadernos por tema con versículos, palabras, conexiones y textos propios en el orden que quieras; se exportan a Word y PDF con sus citas. Los cuatro evangelios en paralelo, relato por relato. Y dos comentarios clásicos junto a cada versículo, en inglés.
+- **Profecía y fin de los tiempos.** El Antiguo Testamento que resuena en Apocalipsis, lado a lado. Las posturas premilenial, amilenial, postmilenial y preterista sobre un mismo pasaje, con sus argumentos y fuentes y sin tomar partido. Y una línea de tiempo de reyes, profetas, imperios y profecías que marca las fechas discutidas.
 - **Marcar.** Rotulador de colores, notas, marcapáginas y conexiones entre pasajes. Sin cuenta se guardan en el dispositivo; con cuenta, viajan contigo.
 - **Compartir.** Reflexiones, preguntas, testimonios y enseñanzas unidas al versículo del que hablan, con respuestas, denuncias y moderación.
 - **En el celular**, como web o como aplicación de Android.
@@ -74,6 +75,8 @@ Las pruebas crean usuarios y aportes en la base **local**. Para vaciarla: borra 
 - `src/lib/view.tsx`: carga cada página al abrirla. No usa `<Suspense>`, porque ocultaría la página entera mientras llega un dato.
 - `src/community`: aportes, comentarios, compositor del inicio (`Quick.tsx`) y editor completo.
 - `src/pages/Home.tsx`: inicio con el versículo del día, las publicaciones y la tabla de libros.
+- `src/study`: cuadernos, evangelios en paralelo, comentarios, Apocalipsis, posturas y línea de tiempo.
+- `shared/gospels.ts`, `shared/revelation.ts`, `shared/places.ts`, `shared/views.ts`, `shared/timeline.ts`: sus tablas, que se editan a mano. `npm test` comprueba que cada cita exista.
 - `worker`: API, acceso con Google y sesiones.
 - `shared`: libros, citas y tipos que usan ambos lados.
 - `worker/pages.ts`, `scripts/prerender.mjs`: lo que leen los buscadores.
@@ -143,6 +146,7 @@ Después crea `android/firma.properties` con `archivo=berea.jks`, `alias=berea` 
 - Diccionario hebreo: Brown, Driver y Briggs (1906), dominio público, en la edición de [Open Scriptures](https://github.com/openscriptures/HebrewLexicon), CC BY 4.0. Es una edición en curso: trae los sentidos y pocas citas. `scripts/bdb.mjs` cambia el formato y pasa las citas a nuestra numeración.
 - Derivaciones: diccionarios de Strong, edición digital de Open Scriptures, CC BY-SA.
 - Referencias cruzadas: [OpenBible.info](https://www.openbible.info/labs/cross-references/), CC BY.
+- Reyes de Judá e Israel: cronología de E. R. Thiele (1951). Las alusiones de Apocalipsis y los resúmenes de las posturas son de Berea; las obras citadas están en `shared/views.ts`.
 
 RVR1960, NVI, LBLA y otras versiones modernas tienen derechos de autor: requieren permiso escrito de sus editoriales. La danesa de 1931 se descartó porque su Antiguo Testamento sigue protegido.
 

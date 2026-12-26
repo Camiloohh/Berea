@@ -26,9 +26,9 @@ Lo que falta para que Berea sirva también a teólogos, escatólogos, pastores y
 
 ## Fase 3. Profecía y escatología
 
-- [ ] **Antiguo Testamento en Apocalipsis**: cada alusión a Daniel, Ezequiel, Isaías o Zacarías, lado a lado.
-- [ ] **Comparador de posturas** (premilenial, amilenial, postmilenial y preterista) sobre un mismo pasaje, con argumentos y fuentes. Berea no toma partido.
-- [ ] **Línea de tiempo** de reyes, profetas, imperios y profecías, con las fechas discutidas marcadas.
+- [x] **Antiguo Testamento en Apocalipsis**: cada alusión a Daniel, Ezequiel, Isaías o Zacarías, lado a lado.
+- [x] **Comparador de posturas** (premilenial, amilenial, postmilenial y preterista) sobre un mismo pasaje, con argumentos y fuentes. Berea no toma partido.
+- [x] **Línea de tiempo** de reyes, profetas, imperios y profecías, con las fechas discutidas marcadas.
 
 ## Fase 4. Aplicación completa
 
@@ -36,6 +36,16 @@ Lo que falta para que Berea sirva también a teólogos, escatólogos, pastores y
 - [ ] **Planes de lectura** con avance y recordatorios.
 - [ ] **Grupos de estudio privados** para iglesias, seminarios y células.
 - [ ] **Mapas** de los lugares bíblicos.
+
+## Fase 5. Árbol de la Vida
+
+Un apartado nuevo y especial, casi todo visual: el árbol genealógico de la Biblia, desde Adán y Eva hasta Jesús.
+
+- [ ] **El linaje completo**, ramificado por familias y con los demás personajes, para ver cómo se desarrolló la descendencia de cada uno.
+- [ ] **Jesús, iluminado**: el árbol lleva hasta él, y al llegar se enciende.
+- [ ] **Interactivo**: recorrerlo, acercarse, abrir y cerrar familias, y tocar a una persona para ver quién es y en qué pasajes aparece.
+- [ ] **Animaciones fluidas** y un diseño muy cuidado. Aquí hay margen: puede pesar algo más que el resto de Berea, siempre que solo se cargue al abrirlo.
+- [ ] **Lo discutido, a la vista**: Mateo 1 y Lucas 3 dan líneas distintas entre David y Jesús, y se muestran las dos.
 
 ## Por ahora no
 

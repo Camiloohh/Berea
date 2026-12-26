@@ -12,7 +12,7 @@ const med = (a) => [...a].sort((x, y) => x - y)[a.length >> 1] ?? 0
 for (const [name, { cpu, down, rtt, ...o }] of Object.entries(DEVICES)) {
   if (only && !name.includes(only)) continue
   const row = {}
-  for (const [k, path, sel] of [['inicio', '/', '.day .vt'], ['Juan 3', '/biblia/juan/3', '.half .v, .scr .v'], ['Salmo 119', '/biblia/salmos/119', '.half .v, .scr .v'], ['comunidad', '/comunidad', '.top h1']]) {
+  for (const [k, path, sel] of [['inicio', '/', '.day .vt'], ['Juan 3', '/biblia/juan/3', '.half .v, .scr .v'], ['Salmo 119', '/biblia/salmos/119', '.half .v, .scr .v'], ['comunidad', '/comunidad', '.top h1'], ['línea de tiempo', '/linea-de-tiempo', '.tl-b'], ['Apocalipsis 1', '/apocalipsis/1', '.rev .vt']]) {
     const c = await b.newContext({ ...o, locale: 'es', serviceWorkers: 'block' }), p = await c.newPage(), cdp = await c.newCDPSession(p)
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu })
     await cdp.send('Network.enable')

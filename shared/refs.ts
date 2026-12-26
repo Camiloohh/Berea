@@ -40,7 +40,7 @@ for (const b of BOOKS) {
   for (const k of [b.es, b.en, b.code, b.osis, ...b.alias]) names.set(squash(k), b.n)
 }
 const roman: Record<string, string> = { i: '1', ii: '2', iii: '3' }
-function findBook(ord: string | undefined, name: string): number | undefined {
+export function findBook(ord: string | undefined, name: string): number | undefined {
   const o = ord ? roman[ord.toLowerCase()] ?? ord[0]! : ''
   return names.get(o + squash(name))
 }

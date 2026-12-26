@@ -21,6 +21,7 @@ import { WordCard } from './Word'
 import { view } from '../lib/view'
 
 const Commentaries = view(() => import('../study/Commentary').then((m) => m.Commentaries), true)
+const Here = view(() => import('../study/Here').then((m) => m.Here), true)
 const Parallel = view(() => import('../study/Gospels').then((m) => m.Parallel), true)
 const TABS: [Tab, Key, string][] = [['community', 'tab_community', 'people'], ['refs', 'tab_refs', 'link'], ['compare', 'tab_compare', 'compare'], ['words', 'tab_words', 'abc'], ['note', 'tab_note', 'pen']]
 
@@ -99,6 +100,7 @@ function Refs(p: { s: Sel }) {
         <LinkRow at={[id(), end()]} to={other(l)} note={l.note}><div class="row"><small class="dim">{l.author}</small><AmenButton kind="link" id={l.id} n={l.amens} on={!!l.amened} /></div></LinkRow>
       )}</For></ul></Show>
       <Show when={p.s.b >= 40 && p.s.b <= 43}><Parallel id={id()} /></Show>
+      <Here id={id()} />
       <Commentaries id={id()} />
       <h3 class="sub">{t('refs_related')}</h3>
       <Show when={!x.error} fallback={<Failed retry={() => void refetch()} />}>

@@ -16,6 +16,8 @@ const GROUP_NAME: Record<Group, [string, string]> = {
   law: ['Pentateuco', 'Law'], history: ['Históricos', 'History'], poetry: ['Poéticos', 'Poetry'], major: ['Profetas mayores', 'Major prophets'], minor: ['Profetas menores', 'Minor prophets'],
   gospels: ['Evangelios', 'Gospels'], acts: ['Historia', 'History'], paul: ['Cartas de Pablo', 'Letters of Paul'], general: ['Cartas generales', 'General letters'], rev: ['Profecía', 'Prophecy'],
 }
+/** Junto a cada grupo de libros, la página de estudio que le corresponde. */
+const TOOLS: Partial<Record<Group, [string, Key, string][]>> = { history: [['/linea-de-tiempo', 'tl', 'time']], gospels: [['/evangelios', 'gsp', 'compare']], rev: [['/apocalipsis', 'rev', 'link'], ['/posturas', 'vw', 'views']] }
 
 /** Dos toques: libro y capítulo. */
 export function Picker(p: { onClose: () => void }) {
@@ -35,7 +37,7 @@ export function Picker(p: { onClose: () => void }) {
                   <div class="pick-b"><For each={BOOKS.filter((x) => x.group === g)}>{(x) => (
                     <button classList={{ on: here() === x.n }} onClick={() => (x.ch === 1 ? open({ b: x.n, c: 1, v1: 0, v2: 0 }) : setB(x.n))}>{x[prefs.lang]}</button>
                   )}</For></div>
-                  <Show when={g === 'gospels'}><a class="pick-a" href="/evangelios" onClick={p.onClose}><Icon n="compare" size={19} />{t('gsp')}</a></Show>
+                  <For each={TOOLS[g]}>{([href, k, icon]) => <a class="pick-a" href={href} onClick={p.onClose}><Icon n={icon} size={19} />{t(k)}</a>}</For>
                 </div>
               )}</For>
             </section>
