@@ -52,3 +52,5 @@ export const textLang = (id: Ver, b: number) => { const l = version(id).lang; re
 export const textDir = (id: Ver, b: number): 'rtl' | 'ltr' => (/^(he|ar|fa)$/.test(textLang(id, b)) ? 'rtl' : 'ltr')
 /** Capítulos por archivo en los textos sueltos (citas) y en la lectura palabra por palabra. */
 export const PACK = 8, IL_PACK = 3
+/** Una palabra con tantas apariciones tiene su propio archivo de concordancia. */
+export const OWN_FILE = 1500

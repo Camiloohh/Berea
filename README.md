@@ -15,6 +15,7 @@ El nombre viene de Hechos 17:11: los de Berea «escudriñaban cada día las Escr
 - **Leer.** Un libro 3D que se hojea con el ratón, el teclado o el dedo; en celulares, lectura continua. Voz en alto, temas claro y oscuro, y funciona sin conexión con lo que ya abriste.
 - **31 Biblias en 20 idiomas**, más el hebreo, el arameo y el griego originales y su romanización.
 - **Estudiar.** Comparar versiones, leer palabra por palabra con su origen, seguir referencias cruzadas y buscar en todo el texto, también en el original escribiendo con letras latinas (`agape`).
+- **Lenguas originales.** La gramática de cada palabra explicada con sencillez, las diferencias entre ocho ediciones griegas, los diccionarios de Abbott-Smith (griego) y Brown-Driver-Briggs (hebreo) y una concordancia completa que se filtra por libro y por forma.
 - **Marcar.** Rotulador de colores, notas, marcapáginas y conexiones entre pasajes. Sin cuenta se guardan en el dispositivo; con cuenta, viajan contigo.
 - **Compartir.** Reflexiones, preguntas, testimonios y enseñanzas unidas al versículo del que hablan, con respuestas, denuncias y moderación.
 - **En el celular**, como web o como aplicación de Android.
@@ -98,9 +99,10 @@ El origen de cada palabra tiene tres capas, y la web distingue siempre cuál es 
 - `data/raw/<carpeta>/x/`: archivos USFM de cada versión, desde eBible.org. Las carpetas están en `SRC`, en `scripts/build-data.mjs`.
 - `data/raw/step/`: `tahot-*`, `tagnt-*`, `tbesh` y `tbesg`, de [STEPBible-Data](https://github.com/STEPBible/STEPBible-Data).
 - `data/raw/strongs/`: `greek.js` y `hebrew.js`, de [Open Scriptures](https://github.com/openscriptures/strongs).
+- `data/raw/bdb/`: `BrownDriverBriggs.xml` y `LexicalIndex.xml`, de [HebrewLexicon](https://github.com/openscriptures/HebrewLexicon).
 - `data/raw/xref/x/cross_references.txt`: de OpenBible.info.
 
-Para añadir una versión: una línea en `shared/versions.ts`, otra en `SRC` y `npm run data`. Antes, lee su página de licencia: que esté en eBible no significa que se pueda redistribuir. El plan gratuito de Cloudflare admite 20.000 archivos por publicación; ahora son unos 11.100.
+Para añadir una versión: una línea en `shared/versions.ts`, otra en `SRC` y `npm run data`. Antes, lee su página de licencia: que esté en eBible no significa que se pueda redistribuir. El plan gratuito de Cloudflare admite 20.000 archivos por publicación; ahora son unos 12.000.
 
 Todas las versiones usan la numeración más común, para que el mismo versículo coincida al compararlas.
 
@@ -134,6 +136,9 @@ Después crea `android/firma.properties` con `archivo=berea.jks`, `alias=berea` 
 
 - La lista completa, con titulares y licencias, está en `shared/versions.ts` y se muestra en `/acerca`. Son textos de dominio público, CC BY o CC BY-SA, vía [eBible.org](https://ebible.org). Solo se adaptaron el formato y la numeración.
 - Hebreo, griego, romanización y significados breves: [STEP Bible](https://www.stepbible.org), Tyndale House, CC BY 4.0. Parte de los significados en español está revisada en `data/gloss-es.txt`.
+- Gramática de cada palabra y diferencias entre ediciones griegas: también de STEP Bible (TAHOT y TAGNT), CC BY 4.0. Las explicaciones de `shared/grammar.ts` son de Berea.
+- Diccionario griego: G. Abbott-Smith, *A Manual Greek Lexicon of the New Testament* (1922), dominio público, en la edición de STEP Bible (TBESG), CC BY 4.0; `scripts/abbott.mjs` cambia el formato y enlaza las citas. Las definiciones hebreas de TBESH **no** se publican: exigen permiso de Online Bible.
+- Diccionario hebreo: Brown, Driver y Briggs (1906), dominio público, en la edición de [Open Scriptures](https://github.com/openscriptures/HebrewLexicon), CC BY 4.0. Es una edición en curso: trae los sentidos y pocas citas. `scripts/bdb.mjs` cambia el formato y pasa las citas a nuestra numeración.
 - Derivaciones: diccionarios de Strong, edición digital de Open Scriptures, CC BY-SA.
 - Referencias cruzadas: [OpenBible.info](https://www.openbible.info/labs/cross-references/), CC BY.
 

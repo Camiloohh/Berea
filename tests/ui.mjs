@@ -88,6 +88,23 @@ const parts = [
     await p.click('.study >> text=Añadir versión'); await p.fill('.dlg input[type=search]', 'ruso'); await p.click('.vers button'); await p.click('.dlg >> text=Listo'); await p.waitForSelector('.cmp [lang="ru"]:has-text("возлюбил")'); await p.reload(); await p.waitForSelector('.half .v'); await p.click('.bar >> text=Estudiar'); await p.click('.tabs >> text=Comparar'); await p.locator('[aria-label^="Quitar"]').click(); await p.waitForFunction(() => document.querySelectorAll('.cmp').length === 7)
     await p.click('.cmp >> text=Nueva Biblia Viva'); await p.waitForFunction(() => document.querySelector('.pill.thin').textContent === 'NBV'); return p
   }],
+  ['gramática, diccionario y concordancia con filtros', async () => {
+    const p = await page({}, none); await p.at('/biblia/juan/3/16'); await p.click('.bar >> text=Estudiar'); await p.click('.tabs >> text=Palabras'); await p.click('.il >> text=ēgapēsen')
+    await p.waitForSelector('.here .parse >> text=Verbo · aoristo · voz activa · indicativo · 3.ª persona singular'); await p.click('.here >> text=Qué aporta cada forma'); await p.waitForSelector('.here dd >> text=Ve la acción como un todo'); await p.waitForSelector('.here >> text=igual en las ocho ediciones')
+    await p.click('.folds >> text=Diccionario completo'); await p.waitForSelector('.dict .ref >> text=John 8:42')
+    await p.click('.folds >> text=Concordancia'); await p.waitForSelector('.folds .xr .vt >> text=Amarás á tu prójimo'); const total = parseInt(await p.textContent('.folds [role="status"]')); assert.ok(total > 100)
+    await p.selectOption('.filters select >> nth=0', '43'); await p.waitForFunction((n) => parseInt(document.querySelector('.folds [role="status"]').textContent) < n, total); assert.ok((await p.locator('.folds .xr > .ref').allTextContents()).every((x) => x.startsWith('Juan ')))
+    await p.selectOption('.filters select >> nth=1', 'Presente · voz activa · subjuntivo'); await p.waitForSelector('.folds .xr >> text=Juan 3:16', { state: 'detached' }); assert.equal(await p.locator('.folds .xr').count(), await p.locator('.folds .xr:has(.fm small:text-is("Presente · voz activa · subjuntivo"))').count()); assert.ok(await p.locator('.folds .xr >> text=Juan 13:34').count())
+    await p.click('.study >> text=Todas las palabras'); await p.waitForSelector('.il'); return p
+  }],
+  ['diferencias entre manuscritos y lo escrito en hebreo', async () => {
+    const p = await page({ viewport: { width: 360, height: 760 }, hasTouch: true }, none), words = async (path) => { await p.at(path); await p.click('.bar >> text=Estudiar'); await p.click('.tabs >> text=Palabras'); await p.waitForSelector('.il button') }
+    await words('/biblia/juan/1/18'); await p.click('.ms > summary'); await p.waitForSelector('.ms .alt >> text=υἱός'); await p.click('.il .diff'); await p.waitForSelector('.here .reads >> text=THGNT'); assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+    await words('/biblia/romanos/8/1'); await p.click('.ms > summary'); await p.waitForSelector('.ms >> text=μὴ κατὰ σάρκα περιπατοῦσιν ἀλλὰ κατὰ πνεῦμα')
+    await words('/biblia/juan/8/5'); await p.click('.ms > summary'); await p.waitForSelector('.ms >> text=corchetes dobles')
+    await words('/biblia/genesis/9/21'); await p.click('.il .diff'); await p.waitForSelector('.here >> text=ketiv'); await p.waitForSelector('.here >> text=אָהֳלֹה')
+    await p.click('.folds >> text=Diccionario completo'); await p.waitForSelector('.dict >> text=tent'); await p.waitForSelector('.folds >> text=Brown-Driver-Briggs'); return p
+  }],
   ['palabra por palabra, origen, raíces y explicarla; un moderador la verifica', async () => {
     const p = await page({}, none); await p.at('/biblia/salmos/23/6'); await p.click('.bar >> text=Estudiar'); await p.click('.tabs >> text=Palabras'); await p.waitForSelector('.il[dir="rtl"] button'); const t = await p.locator('.il button').evaluateAll((x) => x.slice(0, 2).map((b) => b.getBoundingClientRect().left)); assert.ok(t[0] > t[1], 'el hebreo empieza a la derecha')
     await p.click('.il >> text=vachesed'); await p.waitForSelector('.word h3 >> text=חֶסֶד'); await p.waitForSelector('.origin .ref >> text=Salmos 136:1'); await p.click('.origin .link'); await p.waitForSelector('.word >> text=H2616'); await p.click('.study >> text=Volver'); await p.waitForSelector('.word >> text=H2617')

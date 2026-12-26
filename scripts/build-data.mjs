@@ -5,11 +5,14 @@ import { writeFile } from 'node:fs/promises'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { BOOKS } from '../shared/books.ts'
-import { IL_PACK, PACK, VERSIONS } from '../shared/versions.ts'
+import { IL_PACK, OWN_FILE, PACK, VERSIONS } from '../shared/versions.ts'
 import { parseBook, plain, PUA } from './usfm.mjs'
 import { remap } from './remap.mjs'
 import { asBook, readOriginal } from './original.mjs'
 import { readLexicon } from './lexicon.mjs'
+import { readAbbott } from './abbott.mjs'
+import { readBdb } from './bdb.mjs'
+import { mainCode } from '../shared/grammar.ts'
 import { readGlosses } from './glosses.mjs'
 import { verb, whole } from './derivation.mjs'
 
@@ -154,20 +157,31 @@ const calm = (w) => (w.length > 1 && w === w.toUpperCase() ? usual.get(w.toLower
 const lex = readLexicon(RAW, used), mine = readGlosses(readFileSync(join(ROOT, 'data/gloss-es.txt'), 'utf8'))
 for (const [id, k] of [['orig', 'o'], ['roman', 'r']]) emit(id, original.map((book, i) => fit(asBook(book, k, i + 1), i + 1, id)))
 const seen = new Map(), nt = new Map() // apariciones de cada palabra; traducciones al español en el NT
+const BARE = /^[\s.,;··?!’'"()\[\]¶—]+|[\s.,;··?!"()\[\]¶—׃־]+$/g
+/** Apunta dónde aparece una palabra y en qué forma. `other`: solo en otras ediciones griegas. */
+const note = (w, at, b, other) => {
+  if (!seen.has(w.s)) seen.set(w.s, { n: 0, forms: new Map(), at: [] })
+  const e = seen.get(w.s), m = mainCode(w.m, b > 39), o = w.o.replace(BARE, ''), k = o + m + (other ? '+' : '')
+  if (!e.forms.has(k)) e.forms.set(k, [o, m, ...(other ? [1] : [])])
+  if (!other) e.n++
+  e.at.push([at, [...e.forms.keys()].indexOf(k)])
+}
 original.forEach((book, bi) => {
   const b = bi + 1, chapters = book.map((c, ci) => Array.from({ length: Math.max(0, c.length - 1) }, (_, i) => {
     const ws = c[i + 1] ?? [], used = new Map()
+    if (i === 0) for (const w of c[0] ?? []) if (w.s) note(w, b * 1e6 + (ci + 1) * 1000, b) // título del salmo
     return ws.flatMap((w) => {
       let es = w.es ?? ''
       if (w.s) {
-        if (!seen.has(w.s)) seen.set(w.s, []); const r = seen.get(w.s), at = b * 1e6 + (ci + 1) * 1000 + i + 1; r.n = (r.n ?? 0) + 1; if (r.at(-1) !== at) r.push(at)
+        note(w, b * 1e6 + (ci + 1) * 1000 + i + 1, b)
         if (b < 40) { const l = inVerse.get(`${b}.${ci + 1}.${i + 1}.${w.s}`), n = used.get(w.s) ?? 0; used.set(w.s, n + 1); es = w.s === 'H853' ? '' : l?.[n] ?? mine.get(w.s)?.split(/[,;]/)[0] ?? renders.get(w.s)?.es[0]?.[0] ?? '' }
         else if (!es) es = mine.get(w.s)?.split(/[,;]/)[0] ?? ''
         else { const x = core(es.replace(/[¿?¡!.,;:«»()\[\]]/g, ''), 'es').toLowerCase(); if (x) { if (!nt.has(w.s)) nt.set(w.s, new Map()); const m = nt.get(w.s); m.set(x, (m.get(x) ?? 0) + 1) } }
       }
-      return [w.o, w.r, w.s ? w.s.slice(1) : 0, calm(es), w.en]
+      return [w.o, w.r, w.s ? w.s.slice(1) : 0, w.es = calm(es), w.en]
     })
   }))
+  book.forEach((c, ci) => c.forEach((ws, v) => ws?.extra?.forEach(([, w]) => { if (w.s) note(w, b * 1e6 + (ci + 1) * 1000 + v, b, true) })))
   for (let k = 0; k * IL_PACK < chapters.length; k++) write(`il/${b}-${k}.json`, chapters.slice(k * IL_PACK, (k + 1) * IL_PACK))
 })
 
@@ -193,12 +207,54 @@ for (const [s, e] of lex) {
   if (e.dx) nd++
   if (!buckets.has(k)) buckets.set(k, {})
   buckets.get(k)[s] = {
-    l: e.l, t: e.t, g: [g.es, g.en], n: refs?.n ?? 0, r: (refs ?? []).slice(0, 200), es: r?.es ?? [], en: r?.en ?? [],
+    l: e.l, t: e.t, g: [g.es, g.en], n: refs?.n ?? 0, es: r?.es ?? [], en: r?.en ?? [],
     ...(nt.has(s) ? { nt: [...nt.get(s)].sort((a, z) => z[1] - a[1]).slice(0, 10) } : {}),
     d: [fill(whole(e.dx), 'es'), fill(whole(e.d) ?? '', 'en')], k: e.k, ...(fam.length ? { f: fam.map((x) => [x, lex.get(x).t, gloss(x).es, gloss(x).en]) } : {}),
   }
 }
 for (const [k, v] of buckets) write(`strong/${k}.json`, v)
+
+// ---- concordancia: dónde aparece cada palabra y en qué forma ----
+// f: formas [escrita, gramática, 1 si solo está en otras ediciones]. r: salto hasta el versículo siguiente y, en negativo, sus formas.
+const bags = new Map()
+for (const [s, e] of seen) {
+  const r = []; let last = 0
+  for (const [at, f] of e.at.sort((a, z) => a[0] - z[0])) { if (at !== last || !r.length) { r.push(at - last); last = at } r.push(-f - 1) }
+  const x = { f: [...e.forms.values()], r }, k = s[0] + Math.floor(+s.slice(1) / 100)
+  if (e.n >= OWN_FILE) { write(`conc/${s}.json`, { [s]: x }); continue }
+  if (!bags.has(k)) bags.set(k, {}); bags.get(k)[s] = x
+}
+for (const [k, v] of bags) write(`conc/${k}.json`, v)
+
+// ---- gramática de cada palabra y diferencias entre ediciones, en los mismos paquetes que la lectura palabra por palabra ----
+// m: códigos; c: capítulo → versículo → número de código; v: versículo → [palabra, ediciones que la traen, otras lecturas];
+// x: versículo → [tras cuántas palabras, ediciones, palabra, romanización, español, inglés, Strong, gramática]
+const ALL = 'NA28+NA27+Tyn+SBL+WH+Treg+TR+Byz'
+original.forEach((book, bi) => {
+  for (let k = 0; k * IL_PACK < book.length; k++) {
+    const m = new Map(), v = {}, x = {}, id = (code) => { if (!m.has(code)) m.set(code, m.size); return m.get(code) }
+    const c = book.slice(k * IL_PACK, (k + 1) * IL_PACK).map((ch, j) => Array.from({ length: Math.max(0, ch.length - 1) }, (_, i) => {
+      const ws = ch[i + 1] ?? [], at = `${k * IL_PACK + j + 1}.${i + 1}`
+      const diff = ws.flatMap((w, n) => {
+        if (bi < 39) return w.ketiv && w.ketiv !== w.o.replace(BARE, '') ? [[n, w.ketiv]] : []
+        const alt = w.alt.map((a) => [a.o, a.r, gloss(a.s).es, a.en, a.m, a.eds, a.s])
+        return w.eds !== ALL || alt.length ? [[n, w.eds, ...(alt.length ? [alt] : [])]] : []
+      })
+      if (diff.length) v[at] = diff
+      if (ws.extra?.length) x[at] = ws.extra.map(([n, w]) => [n, w.eds, w.o, w.r, calm(w.es || gloss(w.s).es), w.en, w.s, w.m])
+      return ws.map((w) => id(w.m))
+    }))
+    write(`gram/${bi + 1}-${k}.json`, { m: [...m.keys()], c, ...(Object.keys(v).length ? { v } : {}), ...(Object.keys(x).length ? { x } : {}) })
+  }
+})
+
+// ---- diccionarios completos: griego (Abbott-Smith) y hebreo (Brown-Driver-Briggs) ----
+const abbott = readAbbott(RAW, BOOKS, REF), bdb = readBdb(RAW, BOOKS, REF)
+const pages = new Map()
+// Marca de izquierda a derecha tras cada frase hebrea: sin ella, el número o la coma que sigue salta al otro lado
+const ltr = (s) => s.replace(/[\u0590-\u05FF]+(?:[ ־][\u0590-\u05FF]+)*/g, '$&\u200E')
+for (const [s, text] of [...abbott.words, ...bdb.words]) { if (!seen.has(s)) continue; const k = s[0] + Math.floor(+s.slice(1) / 100); if (!pages.has(k)) pages.set(k, {}); pages.get(k)[s] = ltr(text) }
+for (const [k, v] of pages) write(`dict/${k}.json`, v)
 
 // ---- orígenes escritos a mano (tests/data.test.ts comprueba sus citas) ----
 const etym = { es: {}, en: {} }
@@ -232,5 +288,6 @@ for (const [a, list] of xr) {
 byBook.forEach((o, i) => write(`xref/${i + 1}.json`, o))
 await Promise.all(jobs)
 console.log(stats.map(([id, n, l]) => `${id} ${n}${l > 1500 ? ` (¡versículo de ${l} letras!)` : ''}`).join(' · '))
+console.log(`Diccionarios: ${[...pages.values()].reduce((n, x) => n + Object.keys(x).length, 0)} palabras, ${abbott.links + bdb.links} citas enlazadas, ${abbott.plain + bdb.plain} sin enlazar`)
 console.log(`${jobs.length} archivos · ${lex.size} palabras (${nd} con origen en español) · ${nx} referencias`)
 if (problems.length) console.log('Avisos:', problems.join(' · '))

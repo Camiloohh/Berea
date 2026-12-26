@@ -1,4 +1,4 @@
-import { IL_PACK, PACK } from '../../shared/versions'
+import { IL_PACK, OWN_FILE, PACK } from '../../shared/versions'
 import type { Ver } from '../lib/prefs'
 import type { Lang } from '../../shared/refs'
 import { span, unvid, type Ref } from '../../shared/refs'
@@ -45,7 +45,7 @@ export async function crossRefs(id: number): Promise<[number, number][]> {
 type Pair = [es: string, en: string]
 export interface Strong {
   l: string; t: string; g: Pair // palabra, cómo suena, sentido breve
-  n: number; r: number[] // en cuántos versículos aparece, y cuáles
+  n: number // cuántas veces aparece
   es: [string, number][]; en: [string, number][]; nt?: [string, number][] // cómo se tradujo
   d: [string | null, string]; k: string // origen y definición de Strong
   f?: [string, string, string, string][] // palabras emparentadas
@@ -61,6 +61,33 @@ export async function interlinear(b: number, c: number, v: number): Promise<Word
   for (let i = 0; i < x.length; i += 5) out.push({ o: x[i] as string, r: x[i + 1] as string, s: x[i + 2] ? `${b < 40 ? 'H' : 'G'}${x[i + 2]}` : '', g: [x[i + 3] as string, x[i + 4] as string] })
   return out
 }
+/** Otra lectura de una palabra: cómo se escribe, qué significa, su gramática y qué ediciones la traen («TR+Byz»). */
+export interface Reading { o: string; r: string; g: Pair; code: string; eds: string }
+/** Una palabra que no está igual en todas las ediciones; en hebreo, lo escrito (ketiv) cuando se lee otra cosa. */
+export interface Diff { i: number; eds: string; alt: Reading[]; ketiv?: string }
+/** Una palabra que solo traen otras ediciones, tras `at` palabras del texto. */
+export interface Added { at: number; eds: string; o: string; r: string; g: Pair }
+export interface Gram { codes: string[]; diffs: Diff[]; added: Added[] }
+interface GramFile { m: string[]; c: number[][][]; v?: Record<string, [number, string, string[][]?][]>; x?: Record<string, [number, ...string[]][]> }
+/** Gramática y variantes de un versículo, palabra a palabra, en el mismo orden que `interlinear`. */
+export async function gram(b: number, c: number, v: number): Promise<Gram> {
+  const x = await file<GramFile>(`gram/${b}-${Math.floor((c - 1) / IL_PACK)}.json`), at = `${c}.${v}`
+  return {
+    codes: (x.c[(c - 1) % IL_PACK]?.[v - 1] ?? []).map((i) => x.m[i]!),
+    diffs: (x.v?.[at] ?? []).map(([i, eds, alt]) => (b < 40 ? { i, eds: '', alt: [], ketiv: eds } : { i, eds, alt: (alt ?? []).map(([o, r, es, en, code, e]) => ({ o: o!, r: r!, g: [es!, en!], code: code!, eds: e! })) })),
+    added: (x.x?.[at] ?? []).map(([n, eds, o, r, es, en]) => ({ at: n, eds: eds!, o: o!, r: r!, g: [es!, en!] })),
+  }
+}
+export interface Conc { forms: { o: string; code: string; other: boolean }[]; rows: { id: number; f: number[] }[] }
+/** Dónde aparece una palabra en toda la Biblia y en qué forma. `n`: cuántas veces, para saber en qué archivo está. */
+export async function concordance(s: string, n: number): Promise<Conc | null> {
+  const x = (await file<Record<string, { f: [string, string, 1?][]; r: number[] }>>(`conc/${n >= OWN_FILE ? s : s[0]! + Math.floor(+s.slice(1) / 100)}.json`))[s]; if (!x) return null
+  const rows: Conc['rows'] = []; let id = 0
+  for (const k of x.r) if (k < 0) rows[rows.length - 1]!.f.push(-k - 1); else rows.push({ id: (id += k), f: [] })
+  return { forms: x.f.map(([o, code, other]) => ({ o, code, other: !!other })), rows }
+}
+/** Diccionario completo en inglés: Abbott-Smith (griego) o Brown-Driver-Briggs (hebreo y arameo). */
+export const dictionary = async (s: string) => (await file<Record<string, string>>(`dict/${s[0]}${Math.floor(+s.slice(1) / 100)}.json`))[s]
 export const refSpanKey = (r: Ref) => span(r).join('-')
 
 /** Un versículo por día, el mismo para todos. */

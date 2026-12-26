@@ -11,7 +11,8 @@ import { toast } from '../lib/toast'
 import { Cited, RefLink } from '../lib/rich'
 import { Failed, Grow, Icon, Loading, pullDown } from '../lib/ui'
 import { AmenButton, PostCard } from '../community/Post'
-import { crossRefs, interlinear, verses } from './data'
+import { crossRefs, gram, interlinear, verses } from './data'
+import { differs, Here, Variants, type Touched } from './Forms'
 import { panel, sel, selLabel, selRef, setDialog, setLinking, setPanel, setSel, setTalkRev, spot, talkRev, type Sel, type Tab } from './state'
 import { VerseText } from './Tip'
 import { compared } from './Versions'
@@ -125,30 +126,33 @@ function Compare(p: { s: Sel }) {
 const MAX_WORDS = 5 // versículos palabra por palabra a la vez
 function Words(p: { s: Sel }) {
   // Al tocar una raíz se abre su ficha; «Volver» deshace el camino
-  const [trail, setTrail] = createSignal<string[]>([])
+  const [trail, setTrail] = createSignal<{ k: string; at?: Touched }[]>([])
   createEffect(on(() => selLabel(p.s), () => setTrail([]), { defer: true }))
   const ids = () => Array.from({ length: Math.min(MAX_WORDS, p.s.v2 - p.s.v1 + 1) }, (_, i) => p.s.v1 + i)
   const [rows, { refetch }] = createResource(() => [p.s.b, p.s.c, ids()] as const, ([b, c, vs]) => Promise.all(vs.map((v) => interlinear(b, c, v))))
+  const [forms] = createResource(() => [p.s.b, p.s.c, ids()] as const, ([b, c, vs]) => Promise.all(vs.map((v) => gram(b, c, v))).catch(() => []))
   const ot = () => p.s.b < 40
   return (
     <Show when={trail().at(-1)} keyed fallback={
       <Show when={!rows.error} fallback={<Failed retry={() => void refetch()} />}><Show when={rows.latest} fallback={<Loading />}>
         <Show when={rows.latest!.some((r) => r.length)} fallback={<p class="dim pad">{t('words_none')}</p>}>
           <p class="dim">{t(ot() ? 'words_he' : 'words_el')}</p>
-          <For each={rows.latest}>{(row, i) => (
+          <For each={rows.latest}>{(row, i) => { const id = vid(p.s.b, p.s.c, ids()[i()]!), g = () => forms()?.[i()], diff = (n: number) => g()?.diffs.find((d) => d.i === n); return <>
             <div class="il" dir={ot() ? 'rtl' : 'ltr'}>
               <Show when={ids().length > 1}><sup>{ids()[i()]}</sup></Show>
-              <For each={row}>{(w) => (
-                <button disabled={!w.s} onClick={() => setTrail([w.s])}><b lang={ot() ? 'he' : 'el'}>{w.o}</b><i lang="x-roman" dir="ltr">{w.r}</i><small dir="ltr">{w.g[prefs.lang === 'es' ? 0 : 1] || '·'}</small></button>
+              <For each={row}>{(w, n) => (
+                <button disabled={!w.s && !g()} classList={{ diff: differs(diff(n())) }} onClick={() => setTrail([{ k: w.s, at: { w, id, i: n(), code: g()?.codes[n()] ?? '', diff: diff(n()) } }])}><b lang={ot() ? 'he' : 'el'}>{w.o}</b><i lang="x-roman" dir="ltr">{w.r}</i><small dir="ltr">{w.g[prefs.lang === 'es' ? 0 : 1] || '·'}</small></button>
               )}</For>
             </div>
-          )}</For>
+            <Show when={!ot()}><Variants row={row} gram={g()} id={id} /></Show>
+          </> }}</For>
         </Show>
       </Show></Show>
-    }>{(k) => (
+    }>{(x) => (
       <>
         <button class="btn soft sm" onClick={() => setTrail(trail().slice(0, -1))}><Icon n="left" size={18} />{t(trail().length > 1 ? 'back' : 'all_words')}</button>
-        <WordCard k={k} at={span({ ...selRef(p.s), v2: p.s.v1 })} onPick={(x) => setTrail([...trail(), x])} />
+        <Show when={x.at}>{(a) => <Here at={a()} />}</Show>
+        <Show when={x.k}><WordCard k={x.k} at={span({ ...selRef(p.s), v2: p.s.v1 })} onPick={(k) => setTrail([...trail(), { k }])} /></Show>
       </>
     )}</Show>
   )

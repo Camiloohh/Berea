@@ -1,15 +1,15 @@
 // Ficha de una palabra del original: cómo suena, de dónde viene, cómo se tradujo y qué enseña la comunidad.
-import { createResource, createSignal, For, Show } from 'solid-js'
-import { fromSpan, label } from '../../shared/refs'
+import { createResource, For, Show } from 'solid-js'
 import type { Post } from '../../shared/types'
 import { PostCard } from '../community/Post'
 import { t, tn } from '../lib/i18n'
 import { prefs } from '../lib/prefs'
-import { Cited, RefLink } from '../lib/rich'
+import { Cited } from '../lib/rich'
 import { go } from '../lib/router'
 import { api } from '../lib/session'
 import { Failed, Icon, Loading } from '../lib/ui'
 import { etym, strong } from './data'
+import { Concordance, Dictionary, Fold } from './Forms'
 import { talkRev } from './state'
 
 /** El origen trae las raíces como {G25|agapaō|amar}: se tocan para seguir el rastro de la palabra. */
@@ -25,7 +25,6 @@ export function WordCard(p: { k: string; at?: [number, number]; onPick: (k: stri
   const [info, { refetch }] = createResource(() => p.k, strong)
   const [note] = createResource(() => [prefs.lang, p.k] as const, ([l, k]) => etym(l, k).catch(() => undefined))
   const [posts] = createResource(() => [p.k, talkRev()] as const, ([k]) => api<{ items: Post[] }>(`/posts?strong=${k}`).then((r) => r.items).catch(() => []))
-  const [n, setN] = createSignal(40)
   const L = () => (prefs.lang === 'es' ? 0 : 1)
   const ot = () => p.k[0] === 'H'
   const teach = (tr: string) => go(`/comunidad/nuevo?type=word&strong=${p.k}&word=${encodeURIComponent(tr)}${p.at ? `&a=${p.at[0]}&z=${p.at[1]}` : ''}`)
@@ -51,14 +50,14 @@ export function WordCard(p: { k: string; at?: [number, number]; onPick: (k: stri
             <h4 class="sub">{t('word_as')} <small class="dim">{own().length === 0 || prefs.lang === 'en' ? 'KJV' : 'RV1909'}</small></h4>
             <ul class="tr"><For each={as()}>{([w, k]) => <li style={{ '--w': k / as()[0]![1] }}><span>{w}</span><b>{k}</b></li>}</For></ul>
           </Show>
-          <details class="def"><summary>{t('word_def')}</summary><p lang="en">{i().k}</p></details>
+          <div class="folds">
+            <Fold title={<>{t('conc')} <span class="n">{i().n}</span></>}><Concordance k={p.k} n={i().n} /></Fold>
+            <Fold title={t('dict')}><Dictionary k={p.k} /></Fold>
+            <Fold title={t('word_def')}><p lang="en">{i().k}</p></Fold>
+          </div>
           <h4 class="sub">{t('word_community')}</h4>
           <For each={posts()} fallback={<Show when={!posts.loading}><p class="dim">{t('word_empty')}</p></Show>}>{(x) => <PostCard post={x} compact />}</For>
           <button class="btn wide" onClick={() => teach(i().t)}><Icon n="cap" size={19} />{t('word_teach')}</button>
-          <h4 class="sub">{t('word_where')}</h4>
-          <p class="where"><For each={i().r.slice(0, n())}>{(r) => <><RefLink r={fromSpan(r, r)}>{label(fromSpan(r, r), prefs.lang)}</RefLink> </>}</For></p>
-          <Show when={i().r.length > n()}><button class="btn soft sm" onClick={() => setN(n() + 80)}>{t('more')}</button></Show>
-          <Show when={n() >= i().r.length && i().r.length === 200}><p class="dim">{t('first_n', { n: i().r.length })}</p></Show>
         </>
       }}</Show>
     </Show></Show>
