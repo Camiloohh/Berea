@@ -157,7 +157,7 @@ Después crea `android/firma.properties` con `archivo=berea.jks`, `alias=berea` 
 - Hebreo, griego, romanización y significados breves: [STEP Bible](https://www.stepbible.org), Tyndale House, CC BY 4.0. Parte de los significados en español está revisada en `data/gloss-es.txt`.
 - Gramática de cada palabra y diferencias entre ediciones griegas: también de STEP Bible (TAHOT y TAGNT), CC BY 4.0. Las explicaciones de `shared/grammar.ts` son de Berea.
 - Diccionario griego: G. Abbott-Smith, *A Manual Greek Lexicon of the New Testament* (1922), dominio público, en la edición de STEP Bible (TBESG), CC BY 4.0; `scripts/abbott.mjs` cambia el formato y enlaza las citas. Las definiciones hebreas de TBESH **no** se publican: exigen permiso de Online Bible.
-- Personas del Árbol de la Vida: los versículos de cada una, de STEP Bible (TIPNR), CC BY 4.0; el parentesco y las fichas son de Berea.
+- Personas del Árbol de la Vida: los versículos de cada una, de STEP Bible (TAHOT y TAGNT), CC BY 4.0; el parentesco y las fichas son de Berea.
 - Diccionario hebreo: Brown, Driver y Briggs (1906), dominio público, en la edición de [Open Scriptures](https://github.com/openscriptures/HebrewLexicon), CC BY 4.0. Es una edición en curso: trae los sentidos y pocas citas. `scripts/bdb.mjs` cambia el formato y pasa las citas a nuestra numeración.
 - Derivaciones: diccionarios de Strong, edición digital de Open Scriptures, CC BY-SA.
 - Referencias cruzadas: [OpenBible.info](https://www.openbible.info/labs/cross-references/), CC BY.
