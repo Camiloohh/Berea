@@ -9,7 +9,7 @@ import { go, refPath } from '../lib/router'
 import { api } from '../lib/session'
 import type { Post } from '../../shared/types'
 import { PostCard } from '../community/Post'
-import { idLabel, jump, setBackTo, setDialog, spot } from './state'
+import { idLabel, jump, setDialog, spot } from './state'
 
 const GROUPS: [Group[], 'ot' | 'nt'][] = [[['law', 'history', 'poetry', 'major', 'minor'], 'ot'], [['gospels', 'acts', 'paul', 'general', 'rev'], 'nt']]
 const GROUP_NAME: Record<Group, [string, string]> = {
@@ -23,7 +23,7 @@ const TOOLS: Partial<Record<Group, [string, Key, string][]>> = { law: [['/arbol'
 export function Picker(p: { onClose: () => void }) {
   const [b, setB] = createSignal(0)
   const here = () => spot()?.b
-  const open = (r: Ref) => { setBackTo(null); p.onClose(); go(refPath(r)) }
+  const open = (r: Ref) => { p.onClose(); go(refPath(r), false, 'fresh') }
   return (
     <Dialog title={b() ? bookName(b(), prefs.lang) : t('choose_book')} onClose={p.onClose} wide>
       <Show when={b()} fallback={

@@ -22,6 +22,8 @@ const Chips = (p: { of: Person[] }) => <div class="chips"><For each={p.of}>{(x) 
 const origin = (p: Person) => (p.up ? t(p.loose ? 'tr_from' : p.female ? 'tr_dau' : 'tr_son', { x: called(p.up) }) : p.mates[0] && p.female ? t('tr_wife', { x: called(p.mates[0]) }) : '')
 /** El árbol crece solo la primera vez; al volver ya está crecido. */
 let seen = false
+/** Las familias cerradas y la lista elegida se conservan mientras se va y se vuelve. */
+const kept: { closed: ReadonlySet<Person>; way: Way } = { closed: new Set(), way: 'mt' }
 
 function TwoLists() { return <details class="tr-d"><summary>{t('tr_two')}<Icon n="down" size={20} /></summary><ul><For each={TWO}>{(x) => <li><Cited text={x[prefs.lang]} /></li>}</For></ul></details> }
 
@@ -61,13 +63,14 @@ function Card(p: { p: Person; k: Kin; closed: boolean; toggle: () => void }) {
 
 function Board(p: { k: Kin }) {
   const k = p.k, inTrunk = (x: Person) => k.matthew.includes(x) || k.luke.includes(x)
-  const [find, setFind] = createSignal(''), [full, setFull] = createSignal(false), [way, setWay] = createSignal<Way>('mt')
-  const [closed, setClosed] = createSignal<ReadonlySet<Person>>(new Set<Person>()), [live, setLive] = createSignal<Person | null>(null)
+  const [find, setFind] = createSignal(''), [full, setFull] = createSignal(false), [way, setWay] = createSignal<Way>(kept.way)
+  const [closed, setClosed] = createSignal<ReadonlySet<Person>>(kept.closed), [live, setLive] = createSignal<Person | null>(null)
   const sel = createMemo(() => k.by.get(url().searchParams.get('persona') ?? '') ?? null)
   const path = createMemo(() => { const s = sel(); return s && inTrunk(s) && !k.matthew.includes(s) ? k.luke : s && !k.luke.includes(s) && inTrunk(s) ? k.matthew : way() === 'lc' ? k.luke : k.matthew })
   // Al cerrar las familias queda el tronco con cada rama recogida en su primer nombre
   const big = k.list.filter((x) => x.up && !inTrunk(x) && x.kids.length)
   let cv!: HTMLCanvasElement, light!: HTMLDivElement, map!: Canvas, arrived = false
+  createEffect(() => { kept.closed = closed(); kept.way = way() })
   const fold = (next: Set<Person>, keep: Person | null) => { setClosed(next); map.set(next, keep) }
   const toggle = (x: Person) => { const n = new Set(closed()); if (!n.delete(x)) n.add(x); fold(n, x) }
   const pick = (x: Person | null) => { setFind(''); if (x) go(href(x), !!sel()); else if (sel()) go('/arbol', true) }
@@ -77,7 +80,7 @@ function Board(p: { k: Kin }) {
     map.travel(steps, setLive, (ok) => { const at = live(); setLive(null); arrived = true; if (at) go(href(ok ? k.jesus : at), true); arrived = false })
   }
   onMount(() => {
-    map = tree(cv, { kin: k, light, closed: new Set(), name: called, and: () => t('tr_and'), pick, open: toggle, still })
+    map = tree(cv, { kin: k, light, closed: new Set(closed()), name: called, and: () => t('tr_and'), pick, open: toggle, still })
     onCleanup(() => { map.halt(); map.destroy() })
     if (sel() || seen) map.lightUp(); else map.grow()
     seen = true

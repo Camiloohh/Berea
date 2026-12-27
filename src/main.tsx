@@ -6,7 +6,8 @@ import { forget, sync } from './lib/marks'
 import { saving } from './lib/notebooks'
 import { prefs, verName, verShort, version } from './lib/prefs'
 import { head } from './lib/head'
-import { go, home, path, url } from './lib/router'
+import { go, home, path, resume, section, url } from './lib/router'
+import { Back } from './lib/Back'
 import { refreshApp } from './lib/offline'
 import { api, askLogin, attempt, loadMe, modes, setAskLogin, setUser, unread, user } from './lib/session'
 import { current, setCurrent, toast } from './lib/toast'
@@ -50,11 +51,11 @@ const Versions = view(() => import('./bible/Versions').then((m) => m.Versions), 
 
 /** Páginas de estudio: cuelgan de la Biblia y ponen su propio título. */
 const tool = () => /^\/(evangelios|apocalipsis|posturas|linea-de-tiempo|planes|mapas|arbol)(\/|$)/.test(path())
-const NAV: [string, Key, string][] = [['/', 'home', 'home'], ['/biblia', 'bible', 'book'], ['/comunidad', 'community', 'people'], ['/mi-estudio', 'study', 'pen']]
-const at = (p: string) => (p === '/' ? home() : path().startsWith(p) || (p === '/comunidad' && /^\/(aporte|grupo|unirse)/.test(path())) || (p === '/biblia' && tool()))
+const NAV: [string, Key, string][] = [['/', 'home', 'home'], ['/biblia', 'bible', 'book'], ['/mapas', 'mp', 'map'], ['/arbol', 'tr_nav', 'tree'], ['/comunidad', 'community', 'people'], ['/mi-estudio', 'study', 'pen']]
+const at = (p: string) => (p === '/' ? home() : path().startsWith(p) || (p === '/comunidad' && /^\/(aporte|grupo|unirse)/.test(path())) || (p === '/biblia' && tool() && !/^(mapas|arbol)$/.test(section(path()))))
 const Nav = (p: { bottom?: boolean }) => (
   <nav class={p.bottom ? 'nav bottom' : 'nav'} aria-label="Berea">
-    {NAV.map(([href, k, icon]) => <a href={href} aria-current={at(href) ? 'page' : undefined}><Icon n={icon} size={p.bottom ? 25 : 20} /><span>{t(k)}</span></a>)}
+    {NAV.map(([href, k, icon]) => <a href={/mapas|arbol/.test(href) ? resume(href) : href} title={t(k === 'tr_nav' ? 'tr' : k)} aria-current={at(href) ? 'page' : undefined}><Icon n={icon} size={p.bottom ? 25 : 20} /><span>{t(p.bottom && k === 'study' ? 'study_s' : k)}</span></a>)}
   </nav>
 )
 
@@ -164,6 +165,7 @@ function App() {
       </Switch>
       <Nav bottom />
       <Tip />
+      <Back reading={reading()} />
       <Show when={dialog() === 'pick'}><Picker onClose={close} /></Show>
       <Show when={dialog() === 'search'}><Search onClose={close} /></Show>
       <Show when={dialog() === 'read'}><ReadSettings onClose={close} reading={reading()} /></Show>

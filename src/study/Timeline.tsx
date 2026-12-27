@@ -79,10 +79,12 @@ export default function Timeline() {
   createEffect(() => head(`${t('tl')} | Berea`, '/linea-de-tiempo'))
   const q = (k: string) => url().searchParams.get(k)
   const tab = () => (q('t') === 'profecias' ? 'pr' : 'tl')
-  const [fact, setFact] = createSignal<Fact | null>(null)
+  // La ficha abierta va en la dirección: así se puede compartir, y sigue abierta al volver de la Biblia
+  const fact = createMemo(() => FACTS.find((x) => factKey(x) === q('ver')) ?? null)
   const [find, setFind] = createSignal('')
   const [at, setAt] = createSignal(PERIODS.find((p) => p.id === q('epoca')) ?? PERIODS[2]!)
-  createEffect(() => { const f = q('ver') && FACTS.find((x) => factKey(x) === q('ver')); if (f) { setAt(periodOf(f)); setFact(f) } })
+  const setFact = (f: Fact | null) => go(f ? `/linea-de-tiempo?ver=${factKey(f)}` : `/linea-de-tiempo?epoca=${at().id}`, true)
+  createEffect(() => { const f = fact(); if (f) setAt(periodOf(f)) })
   const found = createMemo(() => { const s = norm(find()).trim(); return s.length < 2 ? [] : FACTS.filter((f) => norm(f[prefs.lang]).includes(s)) })
   const period = (p: Period) => { setAt(p); go(`/linea-de-tiempo?epoca=${p.id}`, true) }
   return (

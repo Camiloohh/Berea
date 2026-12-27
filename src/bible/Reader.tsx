@@ -5,13 +5,13 @@ import { prefs, SIZES, textDir, textLang, verName, verShort, version } from '../
 import { t } from '../lib/i18n'
 import { head } from '../lib/head'
 import { chapterMarks, get, marksRev, paint, put, type Ribbon } from '../lib/marks'
-import { backY, go, parsePath, path, quietReplace, refPath, url } from '../lib/router'
+import { back, go, parsePath, path, quietReplace, refPath, setWhere, url } from '../lib/router'
 import { backCloses, Failed, Icon, Loading } from '../lib/ui'
 import { toast } from '../lib/toast'
 import { Engine, type Spot } from './engine'
 import { blockHtml, chapterBlocks, plain, type Decor } from './blocks'
 import { loadBook } from './data'
-import { backTo, idLabel, linking, panel, sel, selLabel, setBackTo, setLinking, setLinkTo, setPanel, setSel, setSpeaking, setSpot, speaking, spot } from './state'
+import { here, idLabel, linking, panel, sel, selLabel, setLinking, setLinkTo, setPanel, setSel, setSpeaking, setSpot, speaking, spot, type Tab } from './state'
 import { talkKey, talkOf } from './talk'
 import { DrawBar } from './Actions'
 import { Pages } from './Pages'
@@ -102,6 +102,13 @@ function remember(s: Spot) {
   head(`${label(r, prefs.lang)} · ${verName(version(prefs.ver), prefs.lang)} | Berea`, refPath(r))
 }
 
+/** Al volver, lo que se estaba estudiando: el versículo elegido y la pestaña abierta. */
+function reopen() {
+  const x = back?.sel
+  if (!x) { setSel(null); setPanel(null); return }
+  const a = unvid(x[0]); setSel({ b: a.b, c: a.c, v1: a.v, v2: unvid(x[1]).v }); setPanel((back!.tab as Tab | undefined) ?? null)
+}
+
 // ---------- Libro 3D ----------
 function BookView() {
   let stage!: HTMLDivElement, el!: HTMLDivElement, eng: Engine
@@ -132,8 +139,8 @@ function BookView() {
     createEffect(on(url, () => {
       if (!path().startsWith('/biblia')) return
       const r = target()
-      void eng.open(vid(r.b, r.c || 1, r.v1 || 1))
-      setSel(parsePath(path())?.v1 ? { b: r.b, c: r.c, v1: r.v1, v2: r.v2 } : null)
+      void eng.open(back?.at ?? vid(r.b, r.c || 1, r.v1 || 1))
+      if (back) reopen(); else setSel(parsePath(path())?.v1 ? { b: r.b, c: r.c, v1: r.v1, v2: r.v2 } : null)
     }))
     createEffect(on([size, () => prefs.size, () => prefs.cols, () => prefs.lines], () => { if (measure()) void eng.open(eng.anchor, false); else eng.refresh() }, { defer: true }))
     createEffect(on(() => prefs.ver, (v) => { eng.ver = v; setSel(null); void eng.open(eng.anchor, false) }, { defer: true }))
@@ -228,7 +235,7 @@ function ScrollView() {
   let seen: URL | undefined
   const mark = (id: number) => { const { b, c } = unvid(id); remember({ id, b, c1: c, v1: 1, c2: c, v2: text()?.c[c - 1]?.length ?? 1, page: 0, pages: 0, done: true }) }
   /** Guarda por qué versículo va la lectura; se llama cuando la página lleva un momento quieta. */
-  const here = () => {
+  const settle = () => {
     const v = [...el.querySelectorAll<HTMLElement>('.v')].find((x) => x.getBoundingClientRect().bottom > 130), id = v && vid(at().b, +v.dataset.c!, +v.dataset.v!)
     if (id && id !== spot()?.id) mark(id)
   }
@@ -245,10 +252,10 @@ function ScrollView() {
     seen = u
     mark(vid(r.b, c, r.v1 || 1))
     setPanel(null)
-    const asked = !!parsePath(path())?.v1 && backY === null // sin versículo en la dirección se sigue donde se dejó, sin seleccionar nada
-    setSel(asked ? { b: r.b, c, v1: r.v1, v2: r.v2 } : null)
-    const y = backY
-    if (y !== null) requestAnimationFrame(() => { scrollTo(0, y); here() }) // cuando el texto ya está puesto
+    const asked = !!parsePath(path())?.v1 && !back // sin versículo en la dirección se sigue donde se dejó, sin seleccionar nada
+    if (back) reopen(); else setSel(asked ? { b: r.b, c, v1: r.v1, v2: r.v2 } : null)
+    const y = back?.y
+    if (y !== undefined) requestAnimationFrame(() => { scrollTo(0, y); settle() }) // cuando el texto ya está puesto
     else if (asked) show(r.v1, 'center')
     else if (r.v1 > 1) show(r.v1, 'start')
     else scrollTo(0, 0)
@@ -259,7 +266,7 @@ function ScrollView() {
     if (r && (r.bottom > low || r.top < top)) scrollBy({ top: Math.min(r.top - top, r.bottom > low ? r.bottom - low : 0) || r.top - top, behavior: 'smooth' })
   }) }))
   let still = 0
-  const read = () => { clearTimeout(still); still = window.setTimeout(here, 900) }
+  const read = () => { clearTimeout(still); still = window.setTimeout(settle, 900) }
   addEventListener('scroll', read, { passive: true })
   onCleanup(() => { clearTimeout(still); removeEventListener('scroll', read) })
   createEffect(on(speaking, (id) => { if (id) el.querySelector(`.v[data-v="${id % 1000}"]`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }) }))
@@ -332,6 +339,7 @@ function PlanMark(p: { b: number; c: number; z?: number }) {
 }
 
 export default function Reader() {
+  onCleanup(setWhere(() => { const x = sel(); return { name: idLabel(here()), v: here(), at: spot()?.id, sel: x ? [vid(x.b, x.c, x.v1), vid(x.b, x.c, x.v2)] : undefined, tab: panel() ?? undefined } }))
   backCloses(sel, () => { getSelection()?.removeAllRanges(); setSel(null) })
   backCloses(panel, () => setPanel(null))
   backCloses(linking, () => setLinking(null))
@@ -342,13 +350,7 @@ export default function Reader() {
       <h1 class="sr">{spot() ? label({ b: spot()!.b, c: unvid(spot()!.id).c, v1: 0, v2: 0 }, prefs.lang) : t('bible')}</h1>
       <DrawBar />
       <Show when={bookMode()} fallback={<ScrollView />}><BookView /></Show>
-      <Show when={backTo()}>{(id) => (
-        <div class="backto">
-          <button onClick={() => { const u = unvid(id()); setBackTo(null); go(refPath({ b: u.b, c: u.c, v1: u.v, v2: u.v })) }}><Icon n="left" size={18} />{t('back_to', { x: idLabel(id()) })}</button>
-          <button class="icon" aria-label={t('close')} onClick={() => setBackTo(null)}><Icon n="x" size={18} /></button>
-        </div>
-      )}</Show>
-      <Show when={bookMode() && spot() && !backTo() && !sel() && spot()!.done}><div class="plan-m"><PlanMark b={spot()!.b} c={spot()!.c1} z={spot()!.c2} /></div></Show>
+      <Show when={bookMode() && spot() && !sel() && spot()!.done}><div class="plan-m"><PlanMark b={spot()!.b} c={spot()!.c1} z={spot()!.c2} /></div></Show>
       <Show when={panel()}><Study /></Show>
     </div>
   )

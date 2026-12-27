@@ -57,9 +57,9 @@ function MyBible() {
   const open = () => {
     if (opening()) return
     const to = '/biblia' // sigue donde se dejó
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || prefs.motion === 'none') { go(to); return }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || prefs.motion === 'none') { go(to, false, 'fresh'); return }
     setOpening(true)
-    setTimeout(() => go(to), 640)
+    setTimeout(() => go(to, false, 'fresh'), 640)
   }
   const stats = () => ([['nb', 'pg_nb1', 'pg_nb'], ['hl', 'pg_hl1', 'pg_hl'], ['note', 'pg_note1', 'pg_note'], ['link', 'pg_link1', 'pg_link']] as [string, Key, Key][]).map(([k, one, many]) => [list(k).length, one, many] as const).filter(([n]) => n)
   return (

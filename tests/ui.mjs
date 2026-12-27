@@ -166,9 +166,9 @@ const parts = [
   }],
   ['ir y volver entre secciones sin recargar', async () => {
     const p = await page({}, none); await p.at('/biblia/juan/3')
-    for (const x of ['Inicio', 'Biblia', 'Comunidad', 'Biblia', 'Mi estudio', 'Biblia']) {
+    for (const x of ['Inicio', 'Biblia', 'Mapas', 'Biblia', 'Árbol', 'Comunidad', 'Biblia', 'Mi estudio', 'Biblia']) {
       await p.click(`.bar-top .nav >> text=${x}`)
-      await p.waitForSelector({ Inicio: '.day-r', Biblia: '.half .v', Comunidad: '.feed, .empty', 'Mi estudio': '.empty, .rows' }[x])
+      await p.waitForSelector({ Inicio: '.day-r', Biblia: '.half .v', Mapas: '.mp canvas', Árbol: '.tr canvas', Comunidad: '.feed, .empty', 'Mi estudio': '.empty, .rows' }[x])
       if (x === 'Biblia') { await p.waitForSelector('.cells-r i.now'); assert.equal(await p.locator('.scrub').count(), 1) }
     }
     // Girar la tableta: del libro a la lectura continua y de vuelta
@@ -213,7 +213,7 @@ const parts = [
     // Subir con el menú, mover con el teclado y arrastrar con el ratón
     await p.locator('.nb-l > li').last().locator('[aria-expanded]').tap(); await p.tap('.nb-o >> text=Subir'); assert.equal((await order())[3], 'Idea central')
     await p.locator('.grip').nth(3).focus(); await p.keyboard.press('ArrowUp'); assert.equal((await order())[2], 'Idea central'); assert.ok(await p.evaluate(() => document.activeElement.matches('.nb-l > li:nth-child(3) .grip')), 'el foco acompaña a la pieza')
-    await p.evaluate(() => scrollTo(0, 0)); const g = await p.locator('.grip').nth(0).boundingBox(), t = await p.locator('.nb-l > li').nth(1).boundingBox(); await p.mouse.move(g.x + 9, g.y + 9); await p.mouse.down(); await p.mouse.move(g.x + 9, g.y + 60, { steps: 3 }); await p.mouse.move(g.x + 9, Math.min(570, t.y + t.height), { steps: 4 }); await p.waitForTimeout(120); await p.mouse.up(); assert.notEqual((await order())[0], 'Salmo 23:6')
+    await p.evaluate(() => scrollTo(0, 52)); const g = await p.locator('.grip').nth(0).boundingBox(), t = await p.locator('.nb-l > li').nth(1).boundingBox(); await p.mouse.move(g.x + 9, g.y + 9); await p.mouse.down(); await p.mouse.move(g.x + 9, g.y + 60, { steps: 3 }); await p.mouse.move(g.x + 9, Math.min(570, t.y + t.height), { steps: 4 }); await p.waitForTimeout(120); await p.mouse.up(); assert.notEqual((await order())[0], 'Salmo 23:6')
     await p.waitForTimeout(500); const was = await order(); await p.reload(); await n(5); await p.waitForSelector('.nb-w h3'); assert.deepEqual(await order(), was)
     const [d] = await (async () => { await p.tap('.nb-h >> text=Exportar'); return Promise.all([p.waitForEvent('download'), p.tap('.exp >> text=Word')]) })(); assert.equal(d.suggestedFilename(), 'El amor fiel.docx')
     await p.tap('.nb-h >> text=Exportar'); await p.tap('.exp >> text=PDF'); await p.waitForFunction(() => window.printed); const out = await p.evaluate(() => window.printed); for (const x of ['(Salmo 23:6, RV1909)', '(Éxodo 34:6-7, RV1909)', 'Mi nota del salmo', 'chesed', 'Idea central']) assert.ok(out.includes(x), x); assert.ok(out.indexOf('Strong') > out.indexOf('Fuentes'), 'los créditos, al final')
@@ -280,7 +280,7 @@ const parts = [
     await p.goto(U + '/biblia/mateo/1'); await p.waitForSelector('.half .v, .scr .v'); await p.click('.ribbon'); await p.waitForURL('**/john/15/5'); return p
   }],
   ['buscar una frase, saltar y volver', async () => {
-    const p = await page({}, none); await p.at('/biblia/juan/3'); await p.keyboard.press('/'); await p.fill('.find input', '"jehova es mi pastor"'); await p.waitForSelector('.hits >> text=Salmo 23:1', { timeout: 8000 }); await p.click('.hits button >> nth=0'); await p.waitForURL('**/salmos/23/1'); await p.click('.backto button >> nth=0'); await p.waitForURL('**/juan/3/1')
+    const p = await page({}, none); await p.at('/biblia/juan/3'); await p.keyboard.press('/'); await p.fill('.find input', '"jehova es mi pastor"'); await p.waitForSelector('.hits >> text=Salmo 23:1', { timeout: 8000 }); await p.click('.hits button >> nth=0'); await p.waitForURL('**/salmos/23/1'); assert.match(await p.textContent('.backto'), /Volver a Juan 3/); await p.click('.backto button >> nth=0'); await p.waitForURL('**/juan/3')
     await p.keyboard.press('/'); await p.fill('.find input', '1co 13 4'); await p.keyboard.press('Enter'); await p.waitForURL('**/1-corintios/13/4'); return p
   }],
   ['elegir pasaje y leer en celular', async () => {
@@ -362,6 +362,33 @@ const parts = [
     // Los resultados salen a la vista, encima del dibujo, también en los mapas
     for (const [path, q] of [['/arbol', 'maria'], ['/mapas', 'belen']]) { await p.goto(U + path); await p.fill('.mp input', q); await p.waitForFunction(() => { const x = document.querySelector('.mp-f a'), r = x?.getBoundingClientRect(); return r && x.contains(document.elementFromPoint(r.x + 30, r.y + r.height / 2)) }) }
     return p
+  }],
+  ['volver: del mapa a la Biblia, de cita en cita y de regreso, todo como se dejó', async () => {
+    const p = await page({}, none), back = () => p.textContent('.backto span'), pane = () => p.evaluate(() => document.querySelector('.mp-p').scrollTop)
+    await p.at('/mapas?lugar=jerusalem'); await p.click('.mp-b summary >> text=Isaías'); const r = p.locator('.mp-b details[open] a.ref').nth(25); await r.scrollIntoViewIfNeeded(); const y = await pane(); assert.ok(y > 300)
+    await r.click(); await p.waitForSelector('.half .v'); assert.equal(await back(), 'Volver a Jerusalén'); await p.click('.bar >> text=Estudiar'); await p.click('.tabs >> text=Referencias'); await p.click('.study .xr a.ref >> nth=0'); await p.waitForFunction(() => /Isaías/.test(document.querySelector('.backto span')?.textContent)); const at = p.url()
+    await p.click('.backto button >> nth=0'); await p.waitForFunction(() => /Jerusalén/.test(document.querySelector('.backto span')?.textContent)); assert.notEqual(p.url(), at); await p.waitForSelector('.study .tabs [aria-selected=true] >> text=Referencias')
+    await p.reload(); await p.waitForSelector('.half .v'); assert.equal(await back(), 'Volver a Jerusalén', 'sigue al recargar'); await p.click('.backto button >> nth=0'); await p.waitForURL('**/mapas?lugar=jerusalem'); await p.waitForFunction((y) => Math.abs((document.querySelector('.mp-p')?.scrollTop ?? 0) - y) < 4, y); assert.equal(await p.locator('.mp-b details[open]').count(), 1); assert.equal(await p.locator('.backto').count(), 0)
+    // La ficha de la línea de tiempo sigue abierta, y la ✕ quita el botón sin moverse
+    await p.goto(U + '/linea-de-tiempo'); await p.click('.tl-b >> nth=6'); await p.click('.dlg a.ref >> nth=0'); await p.waitForSelector('.half .v'); assert.equal(await back(), 'Volver a la línea de tiempo'); await p.click('.backto button >> nth=0'); await p.waitForSelector('.dlg a.ref')
+    await p.goto(U + '/arbol'); await p.click('.tr-d summary'); await p.click('.tr-d a.ref >> nth=0'); await p.waitForSelector('.half .v'); assert.equal(await back(), 'Volver al Árbol de la Vida'); await p.click('.backto .icon'); await p.waitForSelector('.backto', { state: 'detached' }); assert.match(p.url(), /biblia/); return p
+  }],
+  ['volver en el celular: del estudio al árbol y a la misma altura; las pestañas se retoman', async () => {
+    const p = await page({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }, none), top = () => p.evaluate(() => scrollY)
+    for (const x of await p.at('/').then(() => p.locator('.nav.bottom a').all())) { const s = x.locator('span'), a = await x.boundingBox(), z = await s.boundingBox(); assert.ok(z.width <= a.width + 1, 'etiqueta más ancha que su pestaña') }
+    await p.at('/biblia/hechos/13/13'); await p.tap('.bar >> text=Estudiar'); await p.tap('.tabs >> text=Referencias'); await p.waitForSelector('.study .chips a >> text=Perge'); await p.waitForTimeout(500); const y = await top(); await p.tap('.study .chips a >> text=Perge'); await p.waitForURL('**lugar=perga'); assert.match(await p.textContent('.backto'), /Hechos 13:13/)
+    await p.tap('.nav.bottom >> text=Árbol'); await p.waitForSelector('.tr canvas'); assert.equal(await p.locator('.backto').count(), 0, 'las pestañas empiezan de nuevo'); await p.tap('.nav.bottom >> text=Mapas'); await p.waitForURL('**lugar=perga'); await p.tap('.nav.bottom >> text=Mapas'); await p.waitForURL('**/mapas')
+    await p.goBack(); await p.goBack(); await p.goBack(); await p.waitForURL('**lugar=perga'); await p.tap('.backto button >> nth=0'); await p.waitForSelector('.study .chips a >> text=Perge'); await p.waitForFunction((y) => Math.abs(scrollY - y) < 60, y)
+    // Al leer hacia abajo el botón se recoge, y sigue llevando de vuelta
+    await p.goto(U + '/arbol?persona=moses'); await p.tap('.tr-n'); await p.tap('.mp-b summary >> text=Deuteronomio'); const r = p.locator('.mp-b details[open] a.ref').nth(6); await r.scrollIntoViewIfNeeded(); await p.waitForTimeout(300); const h = await top(); await r.tap(); await p.tap('.tip .btn'); await p.waitForSelector('.scr .v'); await p.tap('.bar > .icon')
+    await p.evaluate(() => { dispatchEvent(new Event('touchmove')); scrollBy(0, 400) }); await p.waitForSelector('.backto.small'); await p.tap('.backto button >> nth=0'); await p.waitForURL('**persona=moses'); await p.waitForFunction((h) => Math.abs(scrollY - h) < 4 && document.querySelector('.mp-b details[open]'), h); return p
+  }],
+  ['volver: desde el inicio, la comunidad, las posturas y un cuaderno', async () => {
+    const p = await page({}, none); await p.at('/'); const to = async (text) => { await p.waitForSelector('.half .v'); assert.match(await p.textContent('.backto span'), text); await p.click('.backto button >> nth=0') }
+    await p.click('.day a.ref, .day-r a >> nth=0'); await to(/Volver a Inicio/); await p.waitForSelector('.day'); await p.login('Lector' + run); await p.goto(U + '/comunidad'); await p.waitForSelector('main a.ref, .empty')
+    if (await p.locator('main a.ref').count()) { await p.click('main a.ref >> nth=0'); await to(/Volver a Comunidad/); await p.waitForURL('**/comunidad') }
+    await p.goto(U + '/posturas'); await p.click('main a[href*="/posturas/"] >> nth=0'); await p.click('main a.ref >> nth=0'); await to(/Volver a «/); await p.waitForURL('**/posturas/*')
+    await p.goto(U + '/mi-estudio'); await p.fill('main input', 'La gracia'); await p.keyboard.press('Enter'); await p.waitForURL('**/cuaderno/*'); const nb = p.url(); await p.goto(U + '/biblia/efesios/2/8'); await p.click('.bar >> text=Estudiar'); await p.click('.study >> text=Cuaderno'); await p.click('dialog >> text=La gracia'); await p.goto(nb); await p.click('main a.ref >> nth=0'); await to(/Volver a «La gracia»/); await p.waitForURL(nb); return p
   }],
   ['dirección inexistente', async () => { const p = await page({}, none); await p.at('/nada'); await p.waitForSelector('text=Esta página no existe'); return p }],
 ]

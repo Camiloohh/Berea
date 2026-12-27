@@ -13,7 +13,6 @@ export const [panel, setPanel] = createSignal<Tab | null>(null)
 export const [linking, setLinking] = createSignal<Sel | null>(null)
 export const [linkTo, setLinkTo] = createSignal<Ref | null>(null)
 export const [spot, setSpot] = createSignal<Spot | null>(null)
-export const [backTo, setBackTo] = createSignal<number | null>(null)
 export const [speaking, setSpeaking] = createSignal<number | null>(null)
 export const [talkRev, setTalkRev] = createSignal(0) // sube cuando se publica algo, para refrescar las marcas
 export const [dialog, setDialog] = createSignal<'pick' | 'search' | 'read' | 'ver' | 'cmp' | 'off' | null>(null)
@@ -22,12 +21,9 @@ export const selRef = (s: Sel): Ref => ({ b: s.b, c: s.c, v1: s.v1, v2: s.v2 })
 export const selLabel = (s: Sel) => label(selRef(s), prefs.lang)
 export const idLabel = (id: number) => { const { b, c, v } = unvid(id); return label({ b, c, v1: v, v2: v }, prefs.lang) }
 
+/** El versículo que se tiene elegido o, si no, por el que va la lectura. */
+export const here = () => { const x = sel(); return x ? vid(x.b, x.c, x.v1) : (spot()?.id ?? 0) }
 /** Va a un pasaje recordando de dónde se venía, para ofrecer la vuelta. */
 export function jump(r: Ref) {
-  const s = spot()
-  if (s && location.pathname.startsWith('/biblia')) {
-    const from = sel() ? vid(sel()!.b, sel()!.c, sel()!.v1) : s.id
-    if (from !== vid(r.b, r.c, r.v1)) setBackTo(from)
-  }
-  go(refPath(r))
+  go(refPath(r), false, here() === vid(r.b, r.c, r.v1) ? undefined : 'jump')
 }
