@@ -1,0 +1,815 @@
+# El árbol de la vida: quién es hijo de quién, según las genealogías de la Biblia. Lo lee scripts/people.mjs.
+# La sangría es la descendencia. «+» es su pareja, y los hijos que siguen son de ella; «+ ?» si no se dice la madre.
+# «~» delante: se sabe de qué familia viene, pero no la lista de generaciones.
+# Nombre en inglés tal como está en los datos (con @libro.capítulo.versículo si hay varios iguales) | español | otros nombres en español / en inglés
+Adam@Gen.2.19 | Adán
+  + Eve | Eva
+  Cain | Caín
+    Enoch@Gen.4.17 | Enoc
+      Irad
+        Mehujael
+          Methushael
+            Lamech@Gen.4.18 | Lamec
+              + Adah@Gen.4.19 | Ada
+              Jabal
+              Jubal
+              + Zillah | Zila
+              Tubal-cain | Tubal Caín
+              Naamah@Gen.4.22 | Naama
+  Abel@Gen.4.2
+  Seth | Set
+    Enosh | Enós
+      Kenan | Cainán
+        Mahalalel@Gen.5.12 | Mahalaleel
+          Jared | Jared
+            Enoch@Gen.5.18 | Enoc
+              Methuselah | Matusalén
+                Lamech@Gen.5.25 | Lamec
+                  Noah@Gen.5.29 | Noé
+                    Japheth | Jafet
+                      Gomer@Gen.10.2 | Gomer
+                        Ashkenaz@Gen.10.3 | Askenaz
+                        Riphath | Rifat
+                        Togarmah | Togarmá
+                      Magog@Gen.10.2
+                      Madai
+                      Javan | Javán
+                        Elishah | Elisá
+                        Tarshish@Gen.10.4 | Tarsis
+                      Tubal@Gen.10.2
+                      Meshech@Gen.10.2 | Mésec
+                      Tiras
+                    Shem | Sem
+                      Elam@Gen.10.22 | Elam
+                      Asshur | Asur
+                      Arpachshad | Arfaxad
+                        Shelah@Gen.10.24 | Sala
+                          Eber@Gen.10.21 | Heber
+                            Peleg
+                              Reu
+                                Serug
+                                  Nahor@Gen.11.22 | Nacor
+                                    Terah@Gen.11.24 | Taré
+                                      Haran@Gen.11.26 | Harán
+                                        Lot
+                                          Moab
+                                          Ben-ammi | Ben-ammi
+                                        Milcah@Gen.11.29 | Milca
+                                        Iscah | Isca
+                                      Abraham | Abraham | Abram / Abram
+                                        + Hagar | Agar
+                                        Ishmael@Gen.16.11 | Ismael
+                                          Nebaioth | Nebaiot
+                                          Kedar | Cedar
+                                          Adbeel
+                                          Mibsam@Gen.25.13
+                                          Mishma@Gen.25.14 | Misma
+                                          Dumah@Gen.25.14 | Duma
+                                          Massa
+                                          Hadad@Gen.25.15
+                                          Tema@Gen.25.15
+                                          Jetur@Gen.25.15
+                                          Naphish | Nafis
+                                          Kedemah | Cedema
+                                          Mahalath@Gen.28.9 | Mahalat | Basemat / Basemath
+                                        + Sarah | Sara | Sarai / Sarai
+                                        Isaac
+                                          + Rebekah
+                                          Esau | Esaú | Edom / Edom
+                                            + Adah@Gen.26.34 | Ada | Basemat / Basemath
+                                            Eliphaz@Gen.36.4 | Elifaz
+                                              Teman@Gen.36.11 | Temán
+                                              Omar
+                                              Zepho | Zefo
+                                              Gatam
+                                              Kenaz@Gen.36.11 | Cenaz
+                                              + Timna@Gen.36.12 | Timna
+                                              Amalek@Gen.36.12 | Amalec
+                                            + Mahalath@Gen.28.9
+                                            Reuel@Gen.36.4 | Reuel
+                                              Nahath@Gen.36.13 | Nahat
+                                              Zerah@Gen.36.13 | Zera
+                                              Shammah@Gen.36.13 | Sama
+                                              Mizzah | Miza
+                                            + Oholibamah@Gen.36.2 | Aholibama
+                                            Jeush@Gen.36.5 | Jeús
+                                            Jalam
+                                            Korah@Gen.36.5 | Coré
+                                          Israel@Gen.25.26 | Jacob / Jacob | Israel / Israel
+                                            + Leah | Lea
+                                            Reuben | Rubén
+                                              Hanoch@Gen.46.9 | Hanoc
+                                              Pallu | Falú
+                                                Eliab@Num.16.1 | Eliab
+                                                  Nemuel@Num.26.9
+                                                  Dathan | Datán
+                                                  Abiram@Num.16.1
+                                              Hezron@Gen.46.9 | Hezrón
+                                              Carmi@Gen.46.9
+                                            Simeon@Gen.29.33 | Simeón
+                                              Jemuel | Jemuel | Nemuel / Nemuel
+                                              Jamin@Gen.46.10 | Jamín
+                                              Ohad
+                                              Jachin@Gen.46.10 | Jaquín
+                                              Zerah@Gen.46.10 | Zohar
+                                              Shaul@Gen.46.10 | Saúl
+                                                Shallum@1Ch.4.25 | Salum
+                                                  Mibsam@1Ch.4.25
+                                                    Mishma@1Ch.4.25 | Misma
+                                                      Hammuel | Hamuel
+                                                        Zaccur@1Ch.4.26 | Zacur
+                                                          Shimei@1Ch.4.26 | Simei
+                                              ~ Salu | Salu
+                                                Zimri@Num.25.14 | Zimri
+                                            Levi@Gen.29.34 | Leví
+                                              Gershon | Gersón
+                                                Libni@Exo.6.17
+                                                Shimei@Exo.6.17 | Simei
+                                                Jahath@1Ch.6.43 | Jahat | | 1Ch.6.20 1Ch.6.43
+                                                  Shimei@1Ch.6.42 | Simei
+                                                    Zimmah@1Ch.6.20 | Zima
+                                                      Joah@1Ch.6.21 | Joa | Etán / Ethan
+                                                        Iddo@1Ch.6.21 | Iddo | Adaía / Adaiah
+                                                          Zerah@1Ch.6.21 | Zera
+                                                            Jeatherai | Jeatrai | Etni / Ethni
+                                                              Malchijah@1Ch.6.40 | Malquías
+                                                                Baaseiah | Baasías
+                                                                  Michael@1Ch.6.40 | Micael
+                                                                    Shimea@1Ch.6.39 | Simea
+                                                                      Berechiah@1Ch.6.39 | Berequías
+                                                                        Asaph@1Ch.6.39 | Asaf
+                                              Kohath | Coat
+                                                Amram@Exo.6.18
+                                                  + Jochebed | Jocabed
+                                                  Miriam@Exo.15.20 | María
+                                                  Aaron | Aarón
+                                                    + Elisheba
+                                                    Nadab@Exo.6.23
+                                                    Abihu | Abiú
+                                                    Eleazar@Exo.6.23
+                                                      Phinehas@Exo.6.25 | Finees
+                                                        Abishua@1Ch.6.4 | Abisúa
+                                                          Bukki@1Ch.6.5 | Buqui
+                                                            Uzzi@1Ch.6.5 | Uzi
+                                                              Zerahiah@1Ch.6.6 | Zeraías
+                                                                Meraioth@1Ch.6.6 | Meraiot
+                                                                  Amariah@1Ch.6.7 | Amarías
+                                                                    Ahitub@2Sa.8.17 | Ahitob
+                                                                      Zadok@2Sa.8.17 | Sadoc
+                                                                        Ahimaaz@2Sa.15.27 | Ahimaas
+                                                                          Azariah@1Ki.4.2 | Azarías
+                                                                            Johanan@1Ch.6.9 | Johanán
+                                                                              Azariah@1Ch.6.10 | Azarías
+                                                                                Amariah@1Ch.6.11 | Amarías
+                                                                                  Ahitub@1Ch.6.11 | Ahitob
+                                                                                    Zadok@1Ch.6.12 | Sadoc
+                                                                                      Shallum@1Ch.6.12 | Salum
+                                                                                        Hilkiah@2Ki.22.4 | Hilcías
+                                                                                          Azariah@1Ch.6.13 | Azarías
+                                                                                            Seraiah@2Ki.25.18 | Seraías
+                                                                                              Jehozadak | Josadac
+                                                                                                Joshua@Ezr.2.2 | Josué / Jeshua | Jesúa / Joshua
+                                                                                                  Joiakim | Joiacim
+                                                                                                    Eliashib@Neh.12.10 | Eliasib
+                                                                                                      Joiada@Neh.12.10
+                                                                                                        Johanan@Neh.12.11 | Johanán | Jonatán / Jonathan
+                                                                                                          Jaddua@Neh.12.11 | Jadúa
+                                                                                              ~ Ezra@Ezr.7.1 | Esdras
+                                                    Ithamar | Itamar
+                                                    ~ Eli | Elí
+                                                      Hophni | Ofni
+                                                      Phinehas@1Sa.1.3 | Finees
+                                                        Ahitub@1Sa.14.3 | Ahitob
+                                                          Ahimelech@1Sa.14.3 | Ahimelec | Ahías / Ahijah
+                                                            Abiathar | Abiatar
+                                                        Ichabod | Icabod
+                                                    ~ Zechariah@Luk.1.5 | Zacarías
+                                                      + Elizabeth | Elisabet
+                                                      John@Mat.3.1 | Juan el Bautista
+                                                  Moses | Moisés
+                                                    + Zipporah | Séfora
+                                                    Gershom@Exo.2.22 | Gersón
+                                                      Shebuel@1Ch.23.16 | Sebuel
+                                                    Eliezer@Exo.18.4 | Eliezer
+                                                      Rehabiah | Rehabías
+                                                        Isshiah@1Ch.24.21 | Isías
+                                                Izhar | Izhar
+                                                  Korah@Exo.6.21 | Coré
+                                                    Assir@Exo.6.24 | Asir
+                                                    Elkanah@Exo.6.24 | Elcana
+                                                    Ebiasaph | Abiasaf
+                                                      Assir@1Ch.6.23 | Asir
+                                                        Tahath@1Ch.6.24 | Tahat
+                                                          Uriel@1Ch.6.24 | Uriel | Sofonías / Zephaniah
+                                                            Uzziah@1Ch.6.24 | Uzías | Azarías / Azariah
+                                                              Shaul@1Ch.6.24 | Saúl | Joel / Joel
+                                                                Elkanah@1Ch.6.25 | Elcana
+                                                                  Amasai@1Ch.6.25
+                                                                    Ahimoth@1Ch.6.25 | Ahimot | Mahat / Mahath
+                                                                      Elkanah@1Ch.6.26 | Elcana
+                                                                        Zuph@1Sa.1.1 | Zuf
+                                                                          Tohu | Tohu
+                                                                            Elihu@1Sa.1.1 | Eliú
+                                                                              Jeroham@1Sa.1.1
+                                                                                Elkanah@1Sa.1.1 | Elcana
+                                                                                  + Peninnah | Penina
+                                                                                  + Hannah | Ana
+                                                                                  Samuel@1Sa.1.20
+                                                                                    Joel@1Sa.8.2
+                                                                                      Heman@1Ch.6.33 | Hemán
+                                                                                    Abijah@1Sa.8.2 | Abías
+                                                  Nepheg@Exo.6.21 | Nefeg
+                                                  Zichri@Exo.6.21 | Zicri
+                                                Hebron@Exo.6.18 | Hebrón
+                                                  Jeriah | Jerías
+                                                  Amariah@1Ch.23.19 | Amarías
+                                                  Jahaziel@1Ch.23.19
+                                                  Jekameam | Jecamán
+                                                Uzziel@Exo.6.18 | Uziel
+                                                  Mishael@Exo.6.22 | Misael
+                                                  Elizaphan@Exo.6.22 | Elzafán
+                                                  Sithri | Sitri
+                                                  Micah@1Ch.23.20 | Micaía
+                                                    Shamir@1Ch.24.24 | Samir
+                                                  Isshiah@1Ch.23.20 | Isías
+                                                    Zechariah@1Ch.24.25 | Zacarías
+                                              Merari
+                                                Mahli@Exo.6.19
+                                                  Eleazar@1Ch.23.21
+                                                  Kish@1Ch.23.21 | Cis
+                                                    Jerahmeel@1Ch.24.29
+                                                  Libni@1Ch.6.29
+                                                    Shimei@1Ch.6.29 | Simei
+                                                      Uzzah@1Ch.6.29 | Uza
+                                                        Shimea@1Ch.6.30 | Simea
+                                                          Haggiah | Haguía
+                                                            Asaiah@1Ch.6.30 | Asaías
+                                                Mushi | Musi
+                                                  Eder@1Ch.23.23 | Eder
+                                                  Jerimoth@1Ch.23.23 | Jerimot
+                                                  Mahli@1Ch.6.47
+                                                    Shemer@1Ch.6.46 | Semer
+                                                      Bani@1Ch.6.46
+                                                        Amzi@1Ch.6.46 | Amsi
+                                                          Hilkiah@1Ch.6.45 | Hilcías
+                                                            Amaziah@1Ch.6.45 | Amasías
+                                                              Hashabiah@1Ch.6.45 | Hasabías
+                                                                Malluch@1Ch.6.44 | Maluc
+                                                                  Abdi@1Ch.6.44
+                                                                    Kishi | Quisi | Cusaías / Kushaiah
+                                                                      Jeduthun@1Ch.6.44 | Etán / Ethan | Jedutún / Jeduthun
+                                              Jochebed | Jocabed
+                                              ~ Barnabas@Act.4.36 | Bernabé
+                                            Judah@Gen.29.35 | Judá
+                                              + Bath-shua@Gen.38.2 | Bat-súa / Bath-shua | hija de Súa / daughter of Shua | Gen.38.2 Gen.38.12 1Ch.2.3
+                                              Er@Gen.38.3
+                                              Onan | Onán
+                                              Shelah@Gen.38.5 | Sela
+                                                Er@1Ch.4.21
+                                                Laadah
+                                                Jokim | Joacim
+                                                Joash@1Ch.4.22 | Joás
+                                                Saraph | Saraf
+                                              + Tamar@Gen.38.6
+                                              Zerah@Gen.38.30 | Zera
+                                                Zabdi@Jos.7.1 | Zabdi | Zimri / Zimri
+                                                  Carmi@Jos.7.1
+                                                    Achan | Acán
+                                                Ethan@1Ch.2.6 | Etán
+                                                  Azariah@1Ch.2.8 | Azarías
+                                                Heman@1Ch.2.6 | Hemán
+                                                Calcol
+                                                Dara
+                                              Perez | Fares
+                                                Hamul
+                                                Hezron@Gen.46.12 | Hezrón
+                                                  Jerahmeel@1Sa.27.10 | Jerameel
+                                                    Ram@1Ch.2.25
+                                                      Maaz
+                                                      Jamin@1Ch.2.27 | Jamín
+                                                      Eker
+                                                    Bunah | Buna
+                                                    Oren | Orén
+                                                    Ozem@1Ch.2.25
+                                                    Ahijah@1Ch.2.25 | Ahías
+                                                    + Atarah | Atara
+                                                    Onam@1Ch.2.26
+                                                      Shammai@1Ch.2.28 | Samai
+                                                        Nadab@1Ch.2.28
+                                                          Seled
+                                                          Appaim | Apaim
+                                                            Ishi@1Ch.2.31 | Isi
+                                                              Sheshan | Sesán
+                                                                Ahlai@1Ch.2.31
+                                                        Abishur | Abisur
+                                                          + Abihail@1Ch.2.29
+                                                          Ahban | Abán
+                                                          Molid
+                                                      Jada
+                                                        Jether@1Ch.2.32 | Jeter
+                                                        Jonathan@1Ch.2.32 | Jonatán
+                                                          Peleth@1Ch.2.33 | Pelet
+                                                          Zaza
+                                                  Caleb@1Ch.2.9 | Caleb | Quelubai / Chelubai
+                                                    + Azubah@1Ch.2.18 | Azuba
+                                                    Jesher | Jeser
+                                                    Shobab@1Ch.2.18 | Sobab
+                                                    Ardon | Ardón
+                                                    + Ephrathah@1Ch.2.19 | Efrata
+                                                    Hur@Exo.17.10
+                                                      Uri@Exo.31.2
+                                                        Bezalel@Exo.31.2
+                                                      Shobal@1Ch.2.50 | Sobal
+                                                      Salma@1Ch.2.51
+                                                      Hareph | Haref
+                                                    + Ephah@1Ch.2.46 | Efa
+                                                    Haran@1Ch.2.46 | Harán
+                                                    Moza@1Ch.2.46 | Mosa
+                                                    Gazez
+                                                    + Maacah@1Ch.2.48 | Maaca
+                                                    Sheber | Seber
+                                                    Tirhanah | Tirhana
+                                                    Shaaph@1Ch.2.49 | Saaf
+                                                    Sheva@1Ch.2.49 | Seva
+                                                  Segub@1Ch.2.21
+                                                    Jair@1Ch.2.22 | Jair | | 1Ch.2.22
+                                                  Ashhur | Asur
+                                                    + Naarah@1Ch.4.5 | Naara
+                                                    Ahuzzam | Ahuzam
+                                                    Hepher@1Ch.4.6 | Hefer
+                                                    Temeni
+                                                    + Helah | Hela
+                                                    Zereth | Zeret
+                                                    Zohar@1Ch.4.7 | Zohar | | 1Ch.4.7
+                                                    Ethnan | Etnán
+                                                  Ram@Rut.4.19 | Aram
+                                                    Amminadab@Exo.6.23 | Aminadab
+                                                      Elisheba | Elisabet
+                                                      Nahshon | Naasón
+                                                        Salmon | Salmón
+                                                          + Rahab@Jos.2.1
+                                                          Boaz@Rut.2.1 | Booz
+                                                            + Ruth | Rut
+                                                            Obed@Rut.4.17
+                                                              Jesse | Isaí
+                                                                Eliab@1Sa.16.6
+                                                                  Abihail@2Ch.11.18
+                                                                Abinadab@1Sa.16.8
+                                                                Shimeah@1Sa.16.9 | Sama / Shammah | Simea / Shimeah
+                                                                  Jonadab@2Sa.13.3
+                                                                  Jonathan@2Sa.21.21 | Jonatán | | 2Sa.21.21 1Ch.20.7
+                                                                Nethanel@1Ch.2.14 | Natanael
+                                                                Raddai | Radai
+                                                                Ozem@1Ch.2.15
+                                                                Zeruiah | Sarvia
+                                                                  Abishai | Abisai
+                                                                  Joab@1Sa.26.6
+                                                                  Asahel@2Sa.2.18 | Asael
+                                                                Abigail@2Sa.17.25
+                                                                  Amasa@2Sa.17.25
+                                                                David
+                                                                  + Michal
+                                                                  + Ahinoam@1Sa.25.43
+                                                                  Amnon@2Sa.3.2 | Amnón
+                                                                  + Abigail@1Sa.25.3
+                                                                  Chileab | Quileab | Daniel / Daniel
+                                                                  + Maacah@2Sa.3.3 | Maaca
+                                                                  Absalom | Absalón
+                                                                    Tamar@2Sa.14.27
+                                                                    ~ Maacah@1Ki.15.2 | Maaca
+                                                                  Tamar@2Sa.13.1
+                                                                  + Haggith | Haguit
+                                                                  Adonijah@2Sa.3.4 | Adonías
+                                                                  + Abital
+                                                                  Shephatiah@2Sa.3.4 | Sefatías
+                                                                  + Eglah | Egla
+                                                                  Ithream | Itream
+                                                                  + Bathsheba | Betsabé
+                                                                  Shammua@2Sa.5.14 | Samúa | Simea / Shimea
+                                                                  Shobab@2Sa.5.14 | Sobab
+                                                                  Solomon | Salomón
+                                                                    + Naamah@1Ki.14.21 | Naama
+                                                                    Taphath | Tafat
+                                                                    Basemath@1Ki.4.15 | Basemat
+                                                                    Rehoboam | Roboam
+                                                                      + Mahalath@2Ch.11.18
+                                                                      Jeush@2Ch.11.19 | Jeús
+                                                                      Shemariah@2Ch.11.19 | Semarías
+                                                                      Zaham
+                                                                      + Maacah@1Ki.15.2
+                                                                      Attai@2Ch.11.20 | Atai
+                                                                      Ziza@2Ch.11.20
+                                                                      Shelomith@2Ch.11.20 | Selomit
+                                                                      Abijah@1Ki.14.31 | Abías | Abiam / Abijam
+                                                                        Asa@1Ki.15.8
+                                                                          + Azubah@1Ki.22.42 | Azuba
+                                                                          Jehoshaphat@1Ki.15.24 | Josafat
+                                                                            Azariah@2Ch.21.2 | Azarías
+                                                                            Jehiel@2Ch.21.2
+                                                                            Zechariah@2Ch.21.2 | Zacarías
+                                                                            Michael@2Ch.21.2 | Micael
+                                                                            Shephatiah@2Ch.21.2 | Sefatías
+                                                                            Jehoram@1Ki.22.50 | Joram
+                                                                              + Athaliah@2Ki.8.26 | Atalía
+                                                                              Jehosheba | Josaba
+                                                                              Ahaziah@2Ki.8.24 | Ocozías | Joacaz / Jehoahaz
+                                                                                + Zibiah | Sibia
+                                                                                Joash@2Ki.11.2 | Joás
+                                                                                  + Jehoaddan | Joadán
+                                                                                  Amaziah@2Ki.12.21 | Amasías
+                                                                                    + Jecoliah | Jecolías
+                                                                                    Uzziah@2Ki.14.21 | Uzías | Azarías / Azariah
+                                                                                      + Jerusha | Jerusa
+                                                                                      Jotham@2Ki.15.5 | Jotam
+                                                                                        Ahaz@2Ki.15.38 | Acaz
+                                                                                          + Abi | Abi | Abías / Abijah
+                                                                                          Hezekiah@2Ki.16.20 | Ezequías
+                                                                                            + Hephzibah | Hefzibá
+                                                                                            Manasseh@2Ki.20.21 | Manasés
+                                                                                              + Meshullemeth | Mesulemet
+                                                                                              Amon@2Ki.21.18 | Amón
+                                                                                                + Jedidah | Jedida
+                                                                                                Josiah@1Ki.13.2 | Josías
+                                                                                                  Johanan@1Ch.3.15 | Johanán | | 1Ch.3.15
+                                                                                                  + Hamutal
+                                                                                                  Jehoahaz@2Ki.23.30 | Joacaz | Salum / Shallum
+                                                                                                  Zedekiah@2Ki.24.17 | Sedequías | Matanías / Mattaniah
+                                                                                                  + Zebidah | Zebuda
+                                                                                                  Jehoiakim | Joacim | Eliaquim / Eliakim
+                                                                                                    + Nehushta
+                                                                                                    Jehoiachin | Joaquín | Jeconías, Conías / Jeconiah, Coniah
+                                                                                                      Malchiram | Malquiram
+                                                                                                      Pedaiah@1Ch.3.18 | Pedaías
+                                                                                                        Shimei@1Ch.3.19 | Simei
+                                                                                                      Shenazzar | Senazar
+                                                                                                      Jekamiah@1Ch.3.18 | Jecamías
+                                                                                                      Hoshama | Hosama
+                                                                                                      Nedabiah | Nedabías
+                                                                                                      Shealtiel@1Ch.3.17 | Salatiel
+                                                                                                        Zerubbabel@1Ch.3.19 | Zorobabel
+                                                                                                          Meshullam@1Ch.3.19 | Mesulam
+                                                                                                          Hananiah@1Ch.3.19 | Hananías
+                                                                                                            Pelatiah@1Ch.3.21 | Pelatías
+                                                                                                            Jeshaiah@1Ch.3.21 | Jesaías
+                                                                                                          Shelomith@1Ch.3.19 | Selomit
+                                                                                                          Hashubah | Hasuba
+                                                                                                          Ohel
+                                                                                                          Berechiah@1Ch.3.20 | Berequías
+                                                                                                          Hasadiah | Hasadías
+                                                                                                          Jushab-hesed | Jusab-hesed
+                                                                                                          Abiud
+                                                                                                            Eliakim@Mat.1.13 | Eliaquim
+                                                                                                              Azor
+                                                                                                                Zadok@Mat.1.14 | Sadoc
+                                                                                                                  Achim | Aquim
+                                                                                                                    Eliud
+                                                                                                                      Eleazar@Mat.1.15
+                                                                                                                        Matthan | Matán
+                                                                                                                          Jacob@Mat.1.15
+                                                                                                                            Joseph@Mat.1.16 | José
+                                                                                                                              + Mary@Mat.1.16 | María
+                                                                                                                              ~ James@Mat.13.55 | Jacobo
+                                                                                                                              ~ Joses@Mat.13.55 | José
+                                                                                                                              ~ Simon@Mat.13.55 | Simón
+                                                                                                                              ~ Jude@Mat.13.55 | Judas / Judas
+                                                                                                                              Jesus@Mat.1.1 | Jesús | Emanuel, Cristo / Immanuel, Christ
+                                                                  Nathan@2Sa.5.14 | Natán
+                                                                    Mattatha | Matata
+                                                                      Menna | Mainán
+                                                                        Melea
+                                                                          Eliakim@Luk.3.30 | Eliaquim
+                                                                            Jonam | Jonán
+                                                                              Joseph@Luk.3.30 | José
+                                                                                Judah@Luk.3.30 | Judá
+                                                                                  Simeon@Luk.3.30 | Simeón
+                                                                                    Levi@Luk.3.29 | Leví
+                                                                                      Matthat@Luk.3.29 | Matat
+                                                                                        Jorim
+                                                                                          Eliezer@Luk.3.29
+                                                                                            Joshua@Luk.3.29 | Josué
+                                                                                              Er@Luk.3.28
+                                                                                                Elmadam | Elmodam
+                                                                                                  Cosam
+                                                                                                    Addi | Adi
+                                                                                                      Melchi@Luk.3.28 | Melqui
+                                                                                                        Neri
+                                                                                                          Shealtiel@Luk.3.27 | Salatiel
+                                                                                                            Zerubbabel@Luk.3.27 | Zorobabel
+                                                                                                              Rhesa | Resa
+                                                                                                                Joanan@Luk.3.27 | Joanán
+                                                                                                                  Joda | Judá
+                                                                                                                    Josech | José
+                                                                                                                      Semein | Semei
+                                                                                                                        Mattathias@Luk.3.26 | Matatías
+                                                                                                                          Maath | Maat
+                                                                                                                            Naggai | Nagai
+                                                                                                                              Esli
+                                                                                                                                Nahum@Luk.3.25 | Nahúm
+                                                                                                                                  Amos@Luk.3.25 | Amós
+                                                                                                                                    Mattathias@Luk.3.25 | Matatías
+                                                                                                                                      Joseph@Luk.3.24 | José
+                                                                                                                                        Jannai | Jana
+                                                                                                                                          Melchi@Luk.3.24 | Melqui
+                                                                                                                                            Levi@Luk.3.24 | Leví
+                                                                                                                                              Matthat@Luk.3.24 | Matat
+                                                                                                                                                Heli | Elí
+                                                                  + ?
+                                                                  Ibhar
+                                                                  Elishua | Elisúa
+                                                                  Nogah | Noga
+                                                                  Nepheg@2Sa.5.15 | Nefeg
+                                                                  Japhia@2Sa.5.15 | Jafía
+                                                                  Elishama@2Sa.5.16 | Elisama
+                                                                  Eliada@2Sa.5.16
+                                                                  Eliphelet@2Sa.5.16 | Elifelet
+                                                                  Jerimoth@2Ch.11.18 | Jerimot
+                                                                    + Abihail@2Ch.11.18
+                                                                    Mahalath@2Ch.11.18 | Mahalat
+                                              ~ Jephunneh@Num.13.6 | Jefone
+                                                Caleb@Num.13.6
+                                                  Iru
+                                                  Elah@1Ch.4.15 | Ela
+                                                    Kenaz@1Ch.4.15 | Cenaz
+                                                  Naam
+                                                  Achsah@Jos.15.16 | Acsa
+                                              ~ Kenaz@Num.32.12 | Cenaz
+                                                Othniel | Otoniel
+                                                  + Achsah@Jos.15.16
+                                                  Hathath | Hatat
+                                                  Meonothai | Meonotai
+                                                    Ophrah@1Ch.4.14 | Ofra
+                                                Seraiah@1Ch.4.13 | Seraías
+                                                  Joab@1Ch.4.14
+                                              ~ Elimelech | Elimelec
+                                                + Naomi | Noemí
+                                                Mahlon | Mahlón
+                                                  + Ruth
+                                                Chilion | Quelión
+                                                  + Orpah | Orfa
+                                              ~ Daniel@Ezk.14.14 | Daniel | Beltsasar / Belteshazzar
+                                            Issachar@Gen.30.18 | Isacar
+                                              Tola@Gen.46.13
+                                                Uzzi@1Ch.7.2 | Uzi
+                                                  Izrahiah | Israhías
+                                                    Michael@1Ch.7.3 | Micael
+                                                    Obadiah@1Ch.7.3 | Obadías
+                                                    Joel@1Ch.7.3
+                                                    Isshiah@1Ch.7.3 | Isías
+                                                Rephaiah@1Ch.7.2 | Refaías
+                                                Jeriel
+                                                Jahmai
+                                                Ibsam | Jibsam
+                                                Shemuel@1Ch.7.2 | Samuel
+                                              Puah@Gen.46.13 | Fúa
+                                              Jashub@Gen.46.13 | Jasub | Job / Iob
+                                              Shimron@Gen.46.13 | Simrón
+                                              ~ Ahijah@1Ki.15.27 | Ahías
+                                                Baasha | Baasa
+                                                  Elah@1Ki.16.6 | Ela
+                                            Zebulun@Gen.30.20 | Zabulón
+                                              Sered
+                                              Elon@Gen.46.14 | Elón
+                                              Jahleel
+                                            Dinah | Dina
+                                            + Zilpah | Zilpa
+                                            Gad@Gen.30.11
+                                              Ziphion | Zifión | Zefón / Zephon
+                                              Haggi | Hagui
+                                              Shuni | Suni
+                                              Ezbon@Gen.46.16 | Ezbón
+                                              Eri
+                                              Arod | Arodi
+                                              Areli
+                                            Asher@Gen.30.13 | Aser
+                                              Imnah@Gen.46.17 | Imna
+                                              Ishvah | Isúa
+                                              Ishvi@Gen.46.17 | Isúi
+                                              Serah | Sera
+                                              Beriah@Gen.46.17 | Bería
+                                                Malchiel | Malquiel
+                                                Heber@Gen.46.17
+                                                  Japhlet | Jaflet
+                                                    Pasach | Pasac
+                                                    Bimhal
+                                                    Ashvath | Asvat
+                                                  Shomer@1Ch.7.32 | Somer
+                                                    Ahi@1Ch.7.34 | Ahí
+                                                    Rohgah | Rohga
+                                                    Jehubbah | Jehúba
+                                                    Aram@1Ch.7.34 | Aram
+                                                  Hotham@1Ch.7.32 | Hotam | Helem / Helem
+                                                    Zophah | Zofa
+                                                    Imna
+                                                    Shelesh | Seles
+                                                    Amal
+                                                  Shua@1Ch.7.32 | Súa
+                                              ~ Phanuel | Fanuel
+                                                Anna | Ana
+                                            + Bilhah@Gen.29.29 | Bilha
+                                            Dan@Gen.30.6
+                                              Hushim@Gen.46.23 | Husim
+                                              ~ Ahisamach | Ahisamac
+                                                Oholiab | Aholiab
+                                              ~ Manoah | Manoa
+                                                Samson | Sansón
+                                            Naphtali@Gen.30.8 | Neftalí
+                                              Jahzeel
+                                              Guni@Gen.46.24
+                                              Jezer
+                                              Shillem | Silem
+                                            + Rachel | Raquel
+                                            Joseph@Gen.30.24 | José
+                                              + Asenath | Asenat
+                                              Manasseh@Gen.41.51 | Manasés
+                                                Machir@Gen.50.23 | Maquir
+                                                  Peresh | Peres
+                                                  Sheresh | Seres
+                                                  Gilead@Num.26.29 | Galaad
+                                                    Abiezer@Num.26.30 | Abiezer | Jezer / Iezer
+                                                      ~ Joash@Jdg.6.11 | Joás
+                                                        Gideon | Gedeón | Jerobaal / Jerubbaal
+                                                          Jether@Jdg.8.20 | Jeter
+                                                          Abimelech@Jdg.8.31 | Abimelec
+                                                          Jotham@Jdg.9.5 | Jotam
+                                                    Helek | Helec
+                                                    Asriel@Num.26.31
+                                                    Shechem@Num.26.31 | Siquem
+                                                    Shemida | Semida
+                                                      Ahian
+                                                      Shechem@1Ch.7.19 | Siquem
+                                                      Likhi | Likhi
+                                                      Aniam
+                                                    Hepher@Num.26.32 | Hefer
+                                                      Zelophehad | Zelofehad
+                                                        Mahlah@Num.26.33 | Maala
+                                                        Noah@Num.26.33 | Noa
+                                                        Hoglah | Hogla
+                                                        Milcah@Num.26.33 | Milca
+                                                        Tirzah@Num.26.33 | Tirsa
+                                              Ephraim@Gen.41.52 | Efraín
+                                                Shuthelah@Num.26.35 | Sutela
+                                                  Eran | Erán
+                                                Becher@Num.26.35 | Bequer
+                                                Tahan@Num.26.35 | Tahán
+                                                Ezer@1Ch.7.21
+                                                Elead
+                                                Sheerah | Seera
+                                                Beriah@1Ch.7.23 | Bería
+                                                  Rephah | Refa
+                                                    Resheph | Resef
+                                                      Telah | Tela
+                                                        Tahan@1Ch.7.25 | Tahán
+                                                          Ladan@1Ch.7.26 | Ladán
+                                                            Ammihud@Num.1.10 | Amiud
+                                                              Elishama@Num.1.10 | Elisama
+                                                                Nun
+                                                                  Joshua@Exo.17.9 | Josué | Oseas / Hoshea
+                                                ~ Nebat
+                                                  Jeroboam@1Ki.11.26 | Jeroboam
+                                                    Nadab@1Ki.14.20
+                                                    Abijah@1Ki.14.1 | Abías
+                                            Benjamin@Gen.35.18 | Benjamín
+                                              Bela@Gen.46.21
+                                                Ezbon@1Ch.7.7 | Ezbón
+                                                Uzzi@1Ch.7.7 | Uzi
+                                                Uzziel@1Ch.7.7 | Uziel
+                                                Jerimoth@1Ch.7.7 | Jerimot
+                                                Iri
+                                              Becher@Gen.46.21 | Bequer
+                                                Zemirah | Zemira
+                                                Joash@1Ch.7.8 | Joás
+                                                Eliezer@1Ch.7.8
+                                                Elioenai@1Ch.7.8 | Elioenai
+                                                Omri@1Ch.7.8
+                                                Jeremoth@1Ch.7.8 | Jeremot
+                                                Abijah@1Ch.7.8 | Abías
+                                                Anathoth@1Ch.7.8 | Anatot
+                                                Alemeth@1Ch.7.8 | Alamet
+                                              Ashbel | Asbel
+                                              Gera@Gen.46.21
+                                              Naaman@Gen.46.21 | Naamán
+                                              Ahiram@Gen.46.21 | Ehi | Ahiram / Ahiram
+                                              Rosh | Ros
+                                              Muppim | Mupim | Sufam / Shephupham
+                                              Huppim@Gen.46.21 | Hupim | Hufam / Hupham
+                                              Ard@Gen.46.21
+                                              ~ Gera@Jdg.3.15 | Gera | | Jdg.3.15
+                                                Ehud@Jdg.3.15 | Aod
+                                              ~ Aphiah | Afía
+                                                Becorath | Becorat
+                                                  Zeror
+                                                    Abiel@1Sa.9.1
+                                                      Ner@1Sa.14.50
+                                                        Abner
+                                                      Kish@1Sa.9.1 | Cis
+                                                        Saul@1Sa.9.2 | Saúl
+                                                          + Ahinoam@1Sa.14.50
+                                                          Jonathan@1Sa.13.2 | Jonatán
+                                                            Mephibosheth@2Sa.4.4 | Mefi-boset | Merib-baal / Merib-baal
+                                                              Micah@2Sa.9.12 | Mica
+                                                                Pithon | Pitón
+                                                                Melech | Melec
+                                                                Tarea
+                                                                Ahaz@1Ch.8.35 | Acaz
+                                                                  Jehoaddah | Joada
+                                                                    Alemeth@1Ch.8.36 | Alemet
+                                                                    Azmaveth@1Ch.8.36 | Azmavet
+                                                                    Zimri@1Ch.8.36 | Zimri
+                                                                      Moza@1Ch.8.36 | Mosa
+                                                                        Binea | Bina
+                                                                          Raphah@1Ch.8.37 | Rafa
+                                                                            Eleasah@1Ch.8.37 | Elasa
+                                                                              Azel
+                                                                                Azrikam@1Ch.8.38 | Azricam
+                                                                                Bocheru | Bocru
+                                                                                Ishmael@1Ch.8.38 | Ismael
+                                                                                Sheariah | Searías
+                                                                                Obadiah@1Ch.8.38 | Obadías
+                                                                                Hanan@1Ch.8.38 | Hanán
+                                                          Malchi-shua | Malquisúa
+                                                          Abinadab@1Sa.14.49
+                                                          Merab
+                                                          Michal | Mical
+                                                          Ish-bosheth | Is-boset | Es-baal / Esh-baal
+                                                          + Rizpah | Rizpa
+                                                          Armoni
+                                                          Mephibosheth@2Sa.21.8 | Mefi-boset
+                                              ~ Kish@Est.2.5 | Cis
+                                                Shimei@Est.2.5 | Simei
+                                                  Jair@Est.2.5
+                                                    Mordecai@Est.2.5 | Mardoqueo
+                                              ~ Abihail@Est.2.15
+                                                Esther | Ester | Hadasa / Hadassah
+                                              ~ Paul@Act.7.58 | Pablo | Saulo / Saul
+                                        + Keturah | Cetura
+                                        Zimran | Zimram
+                                        Jokshan | Jocsán
+                                          Sheba@Gen.25.3 | Seba
+                                          Dedan@Gen.25.3 | Dedán
+                                        Medan | Medán
+                                        Midian@Gen.25.2 | Madián
+                                          Ephah@Gen.25.4 | Efa
+                                          Epher@Gen.25.4 | Efer
+                                          Hanoch@Gen.25.4 | Hanoc
+                                          Abida
+                                          Eldaah | Elda
+                                          ~ Jethro | Jetro | Reuel / Reuel
+                                            Zipporah | Séfora
+                                            Hobab
+                                        Ishbak | Isbac
+                                        Shuah | Súa
+                                      Nahor@Gen.11.26 | Nacor
+                                        + Milcah@Gen.11.29
+                                        Uz@Gen.22.21
+                                        Buz@Gen.22.21
+                                        Kemuel@Gen.22.21 | Kemuel
+                                          Aram@Gen.22.21
+                                        Chesed | Quésed
+                                        Hazo
+                                        Pildash | Pildas
+                                        Jidlaph | Jidlaf
+                                        Bethuel@Gen.22.22 | Betuel
+                                          Laban@Gen.24.29 | Labán
+                                            Leah | Lea
+                                            Rachel | Raquel
+                                          Rebekah | Rebeca
+                                        + Reumah | Reúma
+                                        Tebah | Teba
+                                        Gaham
+                                        Tahash | Tahas
+                                        Maacah@Gen.22.24 | Maaca
+                            Joktan | Joctán
+                              Almodad
+                              Sheleph | Selef
+                              Hazarmaveth | Hazar-mavet
+                              Jerah | Jera
+                              Hadoram@Gen.10.27 | Adoram
+                              Uzal@Gen.10.27
+                              Diklah | Dicla
+                              Obal
+                              Abimael
+                              Sheba@Gen.10.28 | Seba
+                              Ophir@Gen.10.29 | Ofir
+                              Havilah@Gen.10.29 | Havila
+                              Jobab@Gen.10.29
+                      Lud
+                      Aram@Gen.10.22 | Aram
+                        Uz@Gen.10.23
+                        Hul
+                        Gether | Geter
+                        Mash | Mas
+                    Ham@Gen.5.32 | Cam
+                      Cush@Gen.10.6 | Cus
+                        Seba@Gen.10.7 | Seba
+                        Havilah@Gen.10.7 | Havila
+                        Sabtah | Sabta
+                        Raamah@Gen.10.7 | Raama
+                          Sheba@Gen.10.7 | Seba
+                          Dedan@Gen.10.7 | Dedán
+                        Sabteca
+                        Nimrod
+                      Egypt@Gen.10.6 | Mizraim / Mizraim | Egipto / Egypt
+                      Put | Fut
+                      Canaan@Gen.9.18 | Canaán
+                        Sidon@Gen.10.15 | Sidón
+                        Heth | Het

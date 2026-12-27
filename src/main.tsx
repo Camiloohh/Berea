@@ -31,6 +31,7 @@ const Timeline = view(() => import('./study/Timeline').then((m) => m.default))
 const Groups = view(() => import('./community/Groups').then((m) => m.default))
 const Plans = view(() => import('./study/Plans').then((m) => m.default))
 const Maps = view(() => import('./study/Maps').then((m) => m.default))
+const Tree = view(() => import('./study/Tree').then((m) => m.default))
 const NotebookPage = view(() => import('./study/Notebook').then((m) => m.default))
 const SaveTo = view(() => import('./study/SaveTo').then((m) => m.default), true)
 const People = () => import('./pages/People')
@@ -48,7 +49,7 @@ const Offline = view(() => import('./bible/Offline').then((m) => m.default), tru
 const Versions = view(() => import('./bible/Versions').then((m) => m.Versions), true)
 
 /** Páginas de estudio: cuelgan de la Biblia y ponen su propio título. */
-const tool = () => /^\/(evangelios|apocalipsis|posturas|linea-de-tiempo|planes|mapas)(\/|$)/.test(path())
+const tool = () => /^\/(evangelios|apocalipsis|posturas|linea-de-tiempo|planes|mapas|arbol)(\/|$)/.test(path())
 const NAV: [string, Key, string][] = [['/', 'home', 'home'], ['/biblia', 'bible', 'book'], ['/comunidad', 'community', 'people'], ['/mi-estudio', 'study', 'pen']]
 const at = (p: string) => (p === '/' ? home() : path().startsWith(p) || (p === '/comunidad' && /^\/(aporte|grupo|unirse)/.test(path())) || (p === '/biblia' && tool()))
 const Nav = (p: { bottom?: boolean }) => (
@@ -156,6 +157,7 @@ function App() {
         <Match when={/^\/posturas(\/[\w-]+)?$/.test(path())}><Views /></Match>
         <Match when={path() === '/linea-de-tiempo'}><Timeline /></Match>
         <Match when={path() === '/mapas'}><Maps /></Match>
+        <Match when={path() === '/arbol'}><Tree /></Match>
         <Match when={/^\/planes(\/[\w-]+)?$/.test(path())}><Plans /></Match>
         <Match when={/^\/(grupos|grupo\/\d+|unirse\/\w+)$/.test(path())}><Groups /></Match>
         <Match when={path() === '/acerca'}><About /></Match>

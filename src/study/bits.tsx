@@ -1,6 +1,6 @@
 // Piezas que comparten las páginas de estudio.
-import { createEffect, createSignal, onCleanup, onMount, Show, type JSX } from 'solid-js'
-import { fromSpan, label } from '../../shared/refs'
+import { createEffect, createMemo, createSignal, For, onCleanup, onMount, Show, type JSX } from 'solid-js'
+import { bookName, fromSpan, label, unvid } from '../../shared/refs'
 import { setDialog } from '../bible/state'
 import { VerseText } from '../bible/Tip'
 import { t } from '../lib/i18n'
@@ -13,6 +13,19 @@ export const refLabel = (a: number, z: number) => label(fromSpan(a, z), prefs.la
 export const Version = () => <button class="btn sm" aria-label={`${t('version')}: ${verShort(version(prefs.ver), prefs.lang)}`} onClick={() => setDialog('ver')}><Icon n="book" size={20} />{verShort(version(prefs.ver), prefs.lang)}</button>
 export const SaveBtn = (p: { pieces: () => Piece[] }) => <button class="btn sm" aria-label={t('nb_save')} onClick={() => setSaving(p.pieces())}><Icon n="notebook" size={20} />{t('nb_one')}</button>
 export const Cite = (p: { a: number; z: number }) => <RefLink r={fromSpan(p.a, p.z)}>{refLabel(p.a, p.z)}</RefLink>
+/** Versículos seguidos, juntos en una sola cita. */
+function runs(vs: number[]): [number, number][] { const out: [number, number][] = []; for (const v of vs) { const l = out.at(-1); if (l && v === l[1] + 1) l[1] = v; else out.push([v, v]) } return out }
+/** Dónde se nombra algo: si son muchos versículos, por libros. */
+export function VerseList(p: { vs: number[] }) {
+  const books = createMemo(() => { const m = new Map<number, number[]>(); for (const v of p.vs) { const b = unvid(v).b; m.set(b, [...(m.get(b) ?? []), v]) } return [...m] })
+  return (
+    <Show when={p.vs.length > 24} fallback={<p class="mp-v"><For each={runs(p.vs)}>{([a, z]) => <Cite a={a} z={z} />}</For></p>}>
+      <div class="mp-b"><For each={books()}>{([b, vs]) => { const [open, setOpen] = createSignal(false); return (
+        <details onToggle={(e) => setOpen(e.currentTarget.open)}><summary>{bookName(b, prefs.lang)}<small>{vs.length}</small></summary><Show when={open()}><p class="mp-v"><For each={runs(vs)}>{([a, z]) => <Cite a={a} z={z} />}</For></p></Show></details>
+      ) }}</For></div>
+    </Show>
+  )
+}
 const count = (a: number, z: number, max: number) => Math.min(max, z - a < 200 ? z - a + 1 : 4)
 /** Alto aproximado de unas citas por columnas, igual que `.wait`; en el celular van una debajo de otra. */
 export function room(cols: [number, number][][], max: number) {

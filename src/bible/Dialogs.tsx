@@ -17,7 +17,7 @@ const GROUP_NAME: Record<Group, [string, string]> = {
   gospels: ['Evangelios', 'Gospels'], acts: ['Historia', 'History'], paul: ['Cartas de Pablo', 'Letters of Paul'], general: ['Cartas generales', 'General letters'], rev: ['Profecía', 'Prophecy'],
 }
 /** Junto a cada grupo de libros, la página de estudio que le corresponde. */
-const TOOLS: Partial<Record<Group, [string, Key, string][]>> = { law: [['/mapas', 'mp', 'map']], history: [['/linea-de-tiempo', 'tl', 'time'], ['/mapas', 'mp', 'map']], gospels: [['/evangelios', 'gsp', 'compare']], acts: [['/mapas', 'mp', 'map']], rev: [['/apocalipsis', 'rev', 'link'], ['/posturas', 'vw', 'views']] }
+const TOOLS: Partial<Record<Group, [string, Key, string][]>> = { law: [['/arbol', 'tr', 'tree'], ['/mapas', 'mp', 'map']], history: [['/linea-de-tiempo', 'tl', 'time'], ['/mapas', 'mp', 'map']], gospels: [['/evangelios', 'gsp', 'compare'], ['/arbol', 'tr', 'tree']], acts: [['/mapas', 'mp', 'map']], rev: [['/apocalipsis', 'rev', 'link'], ['/posturas', 'vw', 'views']] }
 
 /** Dos toques: libro y capítulo. */
 export function Picker(p: { onClose: () => void }) {

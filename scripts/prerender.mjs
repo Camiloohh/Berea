@@ -5,6 +5,8 @@ import { join } from 'node:path'
 import { BOOKS } from '../shared/books.ts'
 import { EVENTS } from '../shared/gospels.ts'
 import { JOURNEYS } from '../shared/journeys.ts'
+import { build } from '../shared/kin.ts'
+import { ABOUT, TWO } from '../shared/people.ts'
 import { PLANS, planName } from '../shared/plans.ts'
 import { ALLUSIONS, CHAPTERS } from '../shared/revelation.ts'
 import { FACTS, PERIODS } from '../shared/timeline.ts'
@@ -79,6 +81,8 @@ export function prerender() {
   write('/linea-de-tiempo', { title: 'Línea de tiempo de la Biblia: reyes, profetas, imperios y profecías | Berea', desc: 'De Abraham a la primera iglesia: reyes de Judá e Israel, profetas, imperios y profecías, con las fechas discutidas marcadas.', body: `<h1>Línea de tiempo de la Biblia</h1>${PERIODS.map((p) => `<h2>${p.es}</h2>`).join('')}${li(FACTS.map((f) => `${esc(f.es)} (${f.from.y < 0 ? `${-f.from.y} a. C.` : `${f.from.y} d. C.`})`))}` })
   const places = JSON.parse(readFileSync(join(ROOT, 'public/geo/places.json'), 'utf8')), placeName = new Map(places.map((p) => [p[0], p[1]]))
   write('/mapas', { title: 'Mapas de la Biblia: lugares y recorridos | Berea', desc: `${places.length} lugares de la Biblia en un mapa con relieve, con sus versículos, y los viajes de Abraham, el Éxodo, Jesús y Pablo paso a paso.`, body: `<h1>Mapas de la Biblia</h1>${JOURNEYS.map((j) => `<h2>${esc(j.es)}</h2>${li(j.stops.map((s) => `${esc(placeName.get(s.place))}: ${esc(s.es)} (${s.refs.map(([a, z]) => cite(a, z)).join('; ')})`))}`).join('')}` })
+  const kin = build(JSON.parse(readFileSync(join(ROOT, 'src/study/tree/people.json'), 'utf8'))), who = (p) => `<b>${esc(p.es)}</b>${ABOUT[p.id] ? `: ${esc(ABOUT[p.id].es)}` : ''}`
+  write('/arbol', { title: 'Árbol genealógico de la Biblia: de Adán a Jesús | Berea', desc: `${kin.list.length} personas de la Biblia en un árbol interactivo, desde Adán hasta Jesús: quién fue cada una, su familia y en qué versículos aparece.`, body: `<h1>Árbol de la Vida: el árbol genealógico de la Biblia</h1><h2>De Adán a Jesús según Mateo</h2>${li(kin.matthew.map(who))}<h2>De David a Jesús según Lucas</h2>${li(kin.luke.slice(kin.luke.indexOf(kin.david)).map(who))}<h2>Otras personas</h2>${li(kin.list.filter((p) => ABOUT[p.id] && !kin.matthew.includes(p) && !kin.luke.includes(p)).map(who))}<h2>Mateo y Lucas dan dos listas</h2>${li(TWO.map((x) => esc(x.es)))}` })
   write('/planes', { title: 'Planes de lectura de la Biblia | Berea', desc: 'Lee la Biblia en un año, los Evangelios en un mes o un plan a tu medida, con tu avance y recordatorios, solo o en grupo.', body: `<h1>Planes de lectura</h1>${li(PLANS.map((p) => esc(planName(p.id, undefined, 'es'))))}` })
   write('/acerca', { title: 'Acerca de Berea', desc: 'Qué es Berea, cómo cuida tu privacidad y de dónde salen sus textos bíblicos, con sus licencias.', body: '<h1>Acerca de Berea</h1><p>Un lugar para leer y estudiar la Biblia juntos.</p>' })
   // Lo que necesita la web para abrirse sin internet (src/lib/offline.ts)

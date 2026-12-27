@@ -1,13 +1,13 @@
 // Mapas de la Biblia: buscar un lugar, ver dónde se nombra y seguir los recorridos más conocidos.
 import { createEffect, createMemo, createResource, createSignal, For, on, onCleanup, onMount, Show, type JSX } from 'solid-js'
 import { JOURNEYS, type Journey } from '../../shared/journeys'
-import { bookName, norm, unvid } from '../../shared/refs'
+import { norm } from '../../shared/refs'
 import { head } from '../lib/head'
 import { t, type Key } from '../lib/i18n'
 import { prefs } from '../lib/prefs'
 import { go, url } from '../lib/router'
 import { Icon, Loading } from '../lib/ui'
-import { Cite } from './bits'
+import { Cite, VerseList } from './bits'
 import { chart, type Chart } from './chart'
 import { merc, shape, spotName, spots, verseIndex, type Shape, type Spot } from './geo'
 
@@ -16,21 +16,9 @@ const placeHref = (s: Spot) => `/mapas?lugar=${s.id}`
 const alts = (s: Spot) => (s.alt?.[prefs.lang] ? s.alt[prefs.lang] : '')
 const still = () => prefs.motion === 'none' || (prefs.motion === 'auto' && matchMedia('(prefers-reduced-motion: reduce)').matches)
 const Back = (p: { children: JSX.Element }) => <header class="mp-h"><a class="icon" href="/mapas" aria-label={t('mp_all')} title={t('mp_all')}><Icon n="left" /></a><h2>{p.children}</h2></header>
-/** Versículos seguidos, juntos en una sola cita. */
-function runs(vs: number[]): [number, number][] { const out: [number, number][] = []; for (const v of vs) { const l = out.at(-1); if (l && v === l[1] + 1) l[1] = v; else out.push([v, v]) } return out }
-
 function Verses(p: { s: Spot }) {
   const [all] = createResource(verseIndex)
-  const books = createMemo(() => { const m = new Map<number, number[]>(); for (const v of all()?.get(p.s.id) ?? []) { const b = unvid(v).b; m.set(b, [...(m.get(b) ?? []), v]) } return [...m] })
-  return (
-    <Show when={all()} fallback={<Show when={all.loading} fallback={<p class="dim">{t('offline')}</p>}><Loading /></Show>}>
-      <Show when={p.s.n > 24} fallback={<p class="mp-v"><For each={runs(all()!.get(p.s.id) ?? [])}>{([a, z]) => <Cite a={a} z={z} />}</For></p>}>
-        <div class="mp-b"><For each={books()}>{([b, vs]) => { const [open, setOpen] = createSignal(false); return (
-          <details onToggle={(e) => setOpen(e.currentTarget.open)}><summary>{bookName(b, prefs.lang)}<small>{vs.length}</small></summary><Show when={open()}><p class="mp-v"><For each={runs(vs)}>{([a, z]) => <Cite a={a} z={z} />}</For></p></Show></details>
-        ) }}</For></div>
-      </Show>
-    </Show>
-  )
+  return <Show when={all()} fallback={<Show when={all.loading} fallback={<p class="dim">{t('offline')}</p>}><Loading /></Show>}><VerseList vs={all()!.get(p.s.id) ?? []} /></Show>
 }
 function Place(p: { s: Spot; all: Spot[] }) {
   // Otros lugares en el mismo sitio: en el mapa se tapan entre sí
@@ -107,7 +95,7 @@ function Board(p: { shape: Shape; all: Spot[] }) {
             <Show when={spot()} keyed fallback={<Show when={trip()} keyed>{(j) => <Trip j={j} at={at()} name={(id) => spotName(by.get(id)!)} go={step} />}</Show>}>{(s) => <Place s={s} all={p.all} />}</Show>
           </Show>
         }>
-          <nav class="mp-l" aria-label={t('search')}><For each={found()} fallback={<p class="dim">{t('no_results')}</p>}>{(s) => <a href={placeHref(s)} onClick={() => setFind('')}><span>{spotName(s)}<Show when={alts(s)}><small> {alts(s)}</small></Show></span><small>{s.n}</small></a>}</For></nav>
+          <nav class="mp-l mp-f" aria-label={t('search')}><For each={found()} fallback={<p class="dim">{t('no_results')}</p>}>{(s) => <a href={placeHref(s)} onClick={() => setFind('')}><span>{spotName(s)}<Show when={alts(s)}><small> {alts(s)}</small></Show></span><small>{s.n}</small></a>}</For></nav>
         </Show>
       </div>
       <div class="mp-m">

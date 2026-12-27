@@ -20,6 +20,7 @@ El nombre viene de Hechos 17:11: los de Berea «escudriñaban cada día las Escr
 - **Taller de estudio.** Cuadernos por tema con versículos, palabras, conexiones y textos propios en el orden que quieras; se exportan a Word y PDF con sus citas. Los cuatro evangelios en paralelo, relato por relato. Y dos comentarios clásicos junto a cada versículo, en inglés.
 - **Profecía y fin de los tiempos.** El Antiguo Testamento que resuena en Apocalipsis, lado a lado. Las posturas premilenial, amilenial, postmilenial y preterista sobre un mismo pasaje, con sus argumentos y fuentes y sin tomar partido. Y una línea de tiempo de reyes, profetas, imperios y profecías que marca las fechas discutidas.
 - **Mapas.** Casi 800 lugares de la Biblia sobre el relieve real, con sus versículos y lo segura que es su ubicación, y recorridos parada a parada: Abraham, el Éxodo, David, Jesús, Pablo y otros.
+- **Árbol de la Vida.** Casi 800 personas de Adán a Jesús, con las listas de Mateo 1 y Lucas 3 a la vista. Se recorre, se abren y cierran familias, y cada persona tiene su ficha y sus versículos.
 - **Planes de lectura.** Ocho listos y uno a tu medida, con avance y recordatorio en tu calendario.
 - **Grupos privados.** Para iglesias, células y clases: se entra con invitación, se conversa y se sigue un plan juntos.
 - **Marcar.** Rotulador de colores, notas, marcapáginas y conexiones entre pasajes. Sin cuenta se guardan en el dispositivo; con cuenta, viajan contigo.
@@ -79,11 +80,12 @@ Las pruebas crean usuarios y aportes en la base **local**. Para vaciarla: borra 
 - `src/lib/view.tsx`: carga cada página al abrirla. No usa `<Suspense>`, porque ocultaría la página entera mientras llega un dato.
 - `src/community`: aportes, comentarios, compositor del inicio (`Quick.tsx`) y editor completo.
 - `src/pages/Home.tsx`: inicio con el versículo del día, las publicaciones y la tabla de libros.
-- `src/study`: cuadernos, evangelios en paralelo, comentarios, Apocalipsis, posturas, línea de tiempo, planes de lectura y mapas (`chart.ts` es el lienzo).
+- `src/study`: cuadernos, evangelios en paralelo, comentarios, Apocalipsis, posturas, línea de tiempo, planes de lectura, mapas (`chart.ts` es el lienzo) y Árbol de la Vida (`crown.ts` calcula su forma y `canopy.ts` lo dibuja).
 - `src/lib/offline.ts`, `src/bible/Offline.tsx`: descargas para usar sin internet. Qué archivos lleva cada una lo decide `scripts/packs.mjs`.
 - `shared/gospels.ts`, `shared/revelation.ts`, `shared/places.ts`, `shared/views.ts`, `shared/timeline.ts`, `shared/plans.ts`, `shared/journeys.ts`: sus tablas, que se editan a mano. `npm test` comprueba que cada cita exista.
 - `worker`: API, acceso con Google y sesiones. `worker/groups.ts`: grupos privados; a quien no es miembro se le responde que no existen.
 - `public/geo`: mapas ya preparados. `scripts/places.tsv` tiene los nombres en español.
+- `scripts/people.txt`: quién es hijo de quién en el árbol, escrito a mano con sangrías. `node scripts/people.mjs --ver` lo convierte en `src/study/tree` y avisa si un padre y un hijo no se nombran juntos en el texto. `shared/people.ts` tiene las fichas.
 - `shared`: libros, citas y tipos que usan ambos lados.
 - `worker/pages.ts`, `scripts/prerender.mjs`: lo que leen los buscadores.
 - `shared/versions.ts`: catálogo de versiones, con su idioma y su licencia.
@@ -155,6 +157,7 @@ Después crea `android/firma.properties` con `archivo=berea.jks`, `alias=berea` 
 - Hebreo, griego, romanización y significados breves: [STEP Bible](https://www.stepbible.org), Tyndale House, CC BY 4.0. Parte de los significados en español está revisada en `data/gloss-es.txt`.
 - Gramática de cada palabra y diferencias entre ediciones griegas: también de STEP Bible (TAHOT y TAGNT), CC BY 4.0. Las explicaciones de `shared/grammar.ts` son de Berea.
 - Diccionario griego: G. Abbott-Smith, *A Manual Greek Lexicon of the New Testament* (1922), dominio público, en la edición de STEP Bible (TBESG), CC BY 4.0; `scripts/abbott.mjs` cambia el formato y enlaza las citas. Las definiciones hebreas de TBESH **no** se publican: exigen permiso de Online Bible.
+- Personas del Árbol de la Vida: los versículos de cada una, de STEP Bible (TIPNR), CC BY 4.0; el parentesco y las fichas son de Berea.
 - Diccionario hebreo: Brown, Driver y Briggs (1906), dominio público, en la edición de [Open Scriptures](https://github.com/openscriptures/HebrewLexicon), CC BY 4.0. Es una edición en curso: trae los sentidos y pocas citas. `scripts/bdb.mjs` cambia el formato y pasa las citas a nuestra numeración.
 - Derivaciones: diccionarios de Strong, edición digital de Open Scriptures, CC BY-SA.
 - Referencias cruzadas: [OpenBible.info](https://www.openbible.info/labs/cross-references/), CC BY.

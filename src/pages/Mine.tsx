@@ -26,7 +26,7 @@ function Piece(p: { h: Highlight }) {
   return <mark class={`c${p.h.c}`}>{text.error ? '…' : text()}</mark>
 }
 const TABS = ['nb', 'hl', 'notes', 'links', 'posts', 'saved'] as const
-const TOOLS: [string, Key, string][] = [['/planes', 'pl', 'plan'], ['/evangelios', 'gsp', 'compare'], ['/apocalipsis', 'rev', 'link'], ['/posturas', 'vw', 'views'], ['/linea-de-tiempo', 'tl', 'time'], ['/mapas', 'mp', 'map']]
+const TOOLS: [string, Key, string][] = [['/planes', 'pl', 'plan'], ['/evangelios', 'gsp', 'compare'], ['/apocalipsis', 'rev', 'link'], ['/posturas', 'vw', 'views'], ['/arbol', 'tr', 'tree'], ['/linea-de-tiempo', 'tl', 'time'], ['/mapas', 'mp', 'map']]
 export default function Mine() {
   const tab = () => TABS.find((x) => x === url().searchParams.get('t')) ?? 'nb'
   const [out, setOut] = createSignal(false)

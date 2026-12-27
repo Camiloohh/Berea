@@ -39,7 +39,7 @@ await test('publicar extrae las citas y aparece en cada pasaje', async () => {
 await test('buscadores: robots, mapas y título propio de cada aporte', async () => {
   const page = async (p) => { const r = await fetch(BASE + p); return [r.status, await r.text(), r.headers] }
   const [, robots] = await page('/robots.txt'); assert.match(robots, /Sitemap: http.+\/sitemap\.xml/); assert.doesNotMatch(robots, /Disallow: \/(api\/)?\n/)
-  const [, map] = await page('/sitemap-biblia.xml'); assert.equal(map.match(/<loc>[^<]+\/biblia\//g).length, 1189 * 2); assert.ok(['/mapas', '/planes'].every((x) => map.includes(`${x}</loc>`)))
+  const [, map] = await page('/sitemap-biblia.xml'); assert.equal(map.match(/<loc>[^<]+\/biblia\//g).length, 1189 * 2); assert.ok(['/mapas', '/arbol', '/planes'].every((x) => map.includes(`${x}</loc>`)))
   const [s, html, h] = await page(`/aporte/${id}`); assert.equal(s, 200); assert.ok(html.includes(`<title>Gracia ${run} | Berea</title>`)); assert.ok(!html.replace(/content="[^"]*"/g, '').includes('<script>alert')); assert.ok(h.get('content-security-policy'))
   assert.equal((await page('/aporte/999999999'))[0], 404)
   const [, john] = await page('/biblia/john/3'); assert.match(john, /<html lang="en"/); assert.match(john, /<title>John 3 · Berean/); assert.ok(john.includes('only Son') || john.includes('Son'))

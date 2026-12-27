@@ -285,7 +285,7 @@ const parts = [
   }],
   ['elegir pasaje y leer en celular', async () => {
     const p = await page({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }, none); await p.at('/biblia/juan/3'); await p.tap('.pill >> nth=0'); await p.tap('.pick >> text=Romanos'); await p.tap('.pick-c >> text="8"'); await p.waitForURL('**/romanos/8'); await p.waitForSelector('.half .v, .scr .v'); await p.tap('text=Capítulo siguiente'); await p.waitForURL('**/romanos/9')
-    for (const path of ['/', '/biblia/juan/3', '/comunidad', '/comunidad/nuevo', '/mi-estudio', '/evangelios', '/evangelios/98', '/planes', '/grupos', '/mapas', '/mapas?ruta=pablo-3', '/mapas?lugar=jerusalem', '/acerca']) { await p.goto(U + path); await p.waitForTimeout(350); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'desborda a lo ancho: ' + path) } return p
+    for (const path of ['/', '/biblia/juan/3', '/comunidad', '/comunidad/nuevo', '/mi-estudio', '/evangelios', '/evangelios/98', '/planes', '/grupos', '/mapas', '/mapas?ruta=pablo-3', '/mapas?lugar=jerusalem', '/arbol', '/arbol?persona=jesus', '/arbol?persona=jacob', '/acerca']) { await p.goto(U + path); await p.waitForTimeout(350); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'desborda a lo ancho: ' + path) } return p
   }],
   ['celular: la barra del versículo se quita y no vuelve sola', async () => {
     const p = await page({ viewport: { width: 360, height: 664 }, isMobile: true, hasTouch: true }, none), bars = () => p.locator('.bar').count()
@@ -317,7 +317,7 @@ const parts = [
     const p = await page({ serviceWorkers: 'allow' }, none); await p.at('/biblia/juan/1'); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForSelector('.half .v')
     await p.click('.pill.thin'); await p.click('.dlg >> text=Usar sin internet'); await p.click('[aria-label="Descargar: Reina-Valera 1909"]'); await p.waitForSelector('[aria-label="Borrar: Reina-Valera 1909"], [aria-label="Eliminar: Reina-Valera 1909"]', { timeout: 45000 })
     await p.context().setOffline(true)
-    for (const [path, sel] of [['/biblia/job/3', '.half .v[data-c="3"]'], ['/biblia/apocalipsis/22', '.half .v'], ['/planes', '.pl-g .card'], ['/mapas?ruta=exodo', '.mp canvas'], ['/linea-de-tiempo', '.tl-b']]) { await p.goto(U + path); await p.waitForSelector(sel, { timeout: 8000 }) }
+    for (const [path, sel] of [['/biblia/job/3', '.half .v[data-c="3"]'], ['/biblia/apocalipsis/22', '.half .v'], ['/planes', '.pl-g .card'], ['/mapas?ruta=exodo', '.mp canvas'], ['/arbol?persona=moses', '.tr-i >> text=Séfora'], ['/linea-de-tiempo', '.tl-b']]) { await p.goto(U + path); await p.waitForSelector(sel, { timeout: 8000 }) }
     await p.keyboard.press('/'); await p.goto(U + '/biblia/juan/3'); await p.waitForSelector('.half .v'); await p.keyboard.press('/'); await p.fill('.find input', 'de tal manera amó'); await p.waitForSelector('.hits >> text=Juan 3:16', { timeout: 8000 }); await p.context().setOffline(false); return p
   }],
   ['planes: empezar, leer desde el inicio, marcar en la Biblia, atrasarse y ponerse al día', async () => {
@@ -345,6 +345,23 @@ const parts = [
     await p.goto(U + '/mapas'); await p.click('.mp-l >> text=Primer viaje de Pablo'); await p.waitForURL('**ruta=pablo-1'); await p.click('[aria-label="Parada siguiente"]'); await p.waitForURL('**parada=2'); assert.equal((await p.textContent('.mp-o .on b')).trim(), 'Seleucia'); await p.click('.mp-o button >> text=Pafos'); await p.waitForURL('**parada=4')
     await p.focus('.mp canvas'); for (const k of ['+', 'ArrowLeft', '-']) await p.keyboard.press(k); await p.click('[aria-label="Agrandar el mapa"]'); await p.waitForTimeout(200); assert.ok((await p.locator('.mp canvas').boundingBox()).width > 1300)
     await p.at('/biblia/hechos/13/13'); await p.click('.bar >> text=Estudiar'); await p.click('.tabs >> text=Referencias'); await p.click('.study .chips a >> text=Perge'); await p.waitForURL('**/mapas?lugar=perga'); return p
+  }],
+  ['árbol: crecer, buscar, tocar a una persona, cerrar su familia y seguir el linaje', async () => {
+    const p = await page({ colorScheme: 'light' }); await p.at('/arbol'); await p.waitForSelector('.tr canvas'); await p.waitForSelector('.tr-s.on', { timeout: 9000 })
+    await p.fill('.tr input', 'betsabe'); await p.click('.mp-l a >> nth=0'); await p.waitForURL('**persona=bathsheba'); await p.click('.tr-i .tr-a a >> nth=0', { trial: true }); await p.click('.tr-i .chips >> text=Salomón'); await p.waitForURL('**persona=solomon'); await p.waitForSelector('.tr-i >> text=según Mateo'); await p.waitForTimeout(1300)
+    // Salomón queda en el centro del lienzo: con el dedo o el ratón se elige a quien está justo encima
+    const box = await p.locator('.tr canvas').boundingBox(), mid = [box.x + box.width / 2, box.y + box.height / 2]; await p.mouse.click(box.x + 60, box.y + 60); await p.waitForFunction(() => !new URL(location.href).searchParams.get('persona')?.includes('solomon')); await p.goto(U + '/arbol?persona=solomon'); await p.waitForTimeout(1300)
+    await p.click('[aria-label="Hacia Jesús"]'); await p.waitForURL('**persona=rehoboam'); await p.waitForTimeout(900); await p.focus('.tr canvas'); await p.keyboard.press('ArrowDown'); await p.waitForURL('**persona=solomon'); await p.waitForTimeout(900); await p.mouse.click(mid[0], mid[1] + 24); await p.waitForTimeout(500); assert.match(p.url(), /persona=solomon/)
+    await p.goto(U + '/arbol?persona=levi'); await p.click('text=Cerrar su familia'); await p.waitForSelector('text=Abrir su familia'); await p.fill('.tr input', 'sefora'); await p.click('.mp-l a >> nth=0'); await p.waitForSelector('.tr-i h2 >> text=Séfora'); await p.click('.tr-i .chips >> text=Moisés'); await p.waitForURL('**persona=moses')
+    await p.goto(U + '/arbol?persona=matthat-luk-3-24'); await p.waitForSelector('.tr-i >> text=según Lucas'); await p.click('[aria-label="Hacia Jesús"]'); await p.waitForURL('**persona=heli'); await p.click('[aria-label="Hacia Jesús"]'); await p.waitForURL('**persona=jesus'); await p.waitForSelector('.tr-p >> text=Génesis 3:15'); await p.click('.tr-d summary'); await p.waitForSelector('.tr-d >> text=Julio Africano')
+    await p.at('/biblia/rut/4/13'); await p.click('.bar >> text=Estudiar'); await p.click('.tabs >> text=Referencias'); await p.click('.study .chips a >> text=Booz'); await p.waitForURL('**/arbol?persona=boaz'); return p
+  }],
+  ['árbol: en el celular, el recorrido sube solo por el linaje y se puede detener', async () => {
+    const p = await page({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }); const seen = () => { const h = document.querySelector('.tr-i h2'), r = h.getBoundingClientRect(); return r.top < 200 && document.elementFromPoint(r.x + 5, r.y + r.height / 2) === h }
+    await p.at('/arbol'); await p.tap('.tr-go'); await p.waitForSelector('.tr-c >> text=Set', { timeout: 8000 }); await p.tap('[aria-label="Detener"]'); await p.waitForURL('**persona=*'); await p.tap('.tr-t'); await p.waitForFunction(seen); await p.goto(U + '/arbol?persona=moses'); await p.tap('.tr-n'); await p.waitForFunction(seen)
+    // Los resultados salen a la vista, encima del dibujo, también en los mapas
+    for (const [path, q] of [['/arbol', 'maria'], ['/mapas', 'belen']]) { await p.goto(U + path); await p.fill('.mp input', q); await p.waitForFunction(() => { const x = document.querySelector('.mp-f a'), r = x?.getBoundingClientRect(); return r && x.contains(document.elementFromPoint(r.x + 30, r.y + r.height / 2)) }) }
+    return p
   }],
   ['dirección inexistente', async () => { const p = await page({}, none); await p.at('/nada'); await p.waitForSelector('text=Esta página no existe'); return p }],
 ]
