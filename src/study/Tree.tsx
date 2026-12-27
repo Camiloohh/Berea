@@ -3,7 +3,7 @@ import { createEffect, createMemo, createResource, createSignal, For, on, onClea
 import { line, type Kin, type Person } from '../../shared/kin'
 import { ABOUT, HOUSES, KIN, PROMISES, TWO } from '../../shared/people'
 import { norm } from '../../shared/refs'
-import { head } from '../lib/head'
+import { head, headOf } from '../lib/head'
 import { t, type Key } from '../lib/i18n'
 import { prefs } from '../lib/prefs'
 import { Cited } from '../lib/rich'
@@ -97,7 +97,7 @@ function Board(p: { k: Kin }) {
     const score = (x: Person) => { const names = [x.es, x.en, ...x.aes.split(', '), ...x.aen.split(', ')].filter(Boolean).map(norm); return names.includes(s) ? 3 : names.some((n) => n.startsWith(s)) ? 2 : names.some((n) => n.includes(s)) ? 1 : 0 }
     return k.list.map((x) => [x, score(x)] as const).filter(([, n]) => n).sort((a, z) => z[1] - a[1] || z[0].n - a[0].n).slice(0, 40).map(([x]) => x)
   })
-  createEffect(() => head(`${sel() ? `${called(sel()!)} · ` : ''}${t('tr')} | Berea`, '/arbol'))
+  createEffect(() => sel() ? head(`${called(sel()!)} · ${t('tr')} | Berea`, '/arbol') : headOf('/arbol', t('tr')))
   const step = (d: 1 | -1) => { const s = sel(); return s && inTrunk(s) ? path()[path().indexOf(s) + d] : undefined }
   const Tool = (x: { k: Key; icon: string; on: () => void; off?: boolean }) => <button class="icon" aria-label={t(x.k)} title={t(x.k)} disabled={x.off} onClick={() => x.on()}><Icon n={x.icon} /></button>
   // Desde David el número depende de la lista que se siga

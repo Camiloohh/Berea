@@ -2,7 +2,7 @@
 import { createEffect, createMemo, createSignal, For, Show } from 'solid-js'
 import { EVENTS, eventAt, PARTS, SHORT, type Event, type Seg } from '../../shared/gospels'
 import { bookName, fromSpan, label, norm, parseQuery, span, unvid } from '../../shared/refs'
-import { head } from '../lib/head'
+import { head, headOf } from '../lib/head'
 import { t } from '../lib/i18n'
 import { prefs } from '../lib/prefs'
 import { RefLink } from '../lib/rich'
@@ -18,7 +18,7 @@ const title = (e: Event) => e[prefs.lang]
 function Index() {
   const [q, setQ] = createSignal('')
   const [only, setOnly] = createSignal<'all' | 'many'>('many')
-  createEffect(() => head(`${t('gsp')} | Berea`, '/evangelios'))
+  createEffect(() => headOf('/evangelios', t('gsp')))
   const shown = createMemo(() => {
     const r = parseQuery(q()), s = norm(q()).trim()
     const at = r?.c && r.v1 ? eventAt(span(r)[0]) : undefined

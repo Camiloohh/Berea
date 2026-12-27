@@ -5,7 +5,7 @@ import { t, type Key } from './lib/i18n'
 import { forget, sync } from './lib/marks'
 import { saving } from './lib/notebooks'
 import { prefs, verName, verShort, version } from './lib/prefs'
-import { head } from './lib/head'
+import { head, headOf } from './lib/head'
 import { go, home, path, resume, section, url } from './lib/router'
 import { Back } from './lib/Back'
 import { refreshApp } from './lib/offline'
@@ -126,8 +126,8 @@ function App() {
   createEffect(on([path, () => prefs.lang], ([p]) => {
     if (p.startsWith('/biblia') || p.startsWith('/aporte/') || tool()) return
     if (home()) head(t('seo_home'), p)
-    else if (p === '/comunidad') head(`${t('community')} | Berea`, p)
-    else if (p === '/acerca') head(`${t('about')} | Berea`, p)
+    else if (p === '/comunidad') headOf(p, t('community'))
+    else if (p === '/acerca') headOf(p, t('about'))
     else head(`Berea · ${t('tagline')}`) // personal o inexistente: fuera de los buscadores
   }))
   addEventListener('keydown', (e) => {
@@ -157,7 +157,7 @@ function App() {
         <Match when={/^\/apocalipsis(\/\d+)?$/.test(path())}><Revelation /></Match>
         <Match when={/^\/posturas(\/[\w-]+)?$/.test(path())}><Views /></Match>
         <Match when={path() === '/linea-de-tiempo'}><Timeline /></Match>
-        <Match when={path() === '/mapas'}><Maps /></Match>
+        <Match when={/^\/mapas(\/[\w-]+)?$/.test(path())}><Maps /></Match>
         <Match when={path() === '/arbol'}><Tree /></Match>
         <Match when={/^\/planes(\/[\w-]+)?$/.test(path())}><Plans /></Match>
         <Match when={/^\/(grupos|grupo\/\d+|unirse\/\w+)$/.test(path())}><Groups /></Match>

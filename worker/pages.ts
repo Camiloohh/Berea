@@ -1,7 +1,11 @@
 // Lo que leen los buscadores y las redes: robots.txt, mapas del sitio y los aportes con su propio título.
 import { BOOKS } from '../shared/books'
+import { EVENTS } from '../shared/gospels'
 import { PLACES } from '../shared/places'
 import { slug, type Lang } from '../shared/refs'
+import { CHAPTERS } from '../shared/revelation'
+import { enPath, TITLE } from '../shared/seo'
+import { tripPath, TRIPS } from '../shared/trips'
 import type { Env } from './env'
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
@@ -13,7 +17,8 @@ function bible(site: string) {
   const pair = (es: string, en: string) => [es, en].map((x) => `<url><loc>${site}${x}</loc><xhtml:link rel="alternate" hreflang="es" href="${site}${es}"/><xhtml:link rel="alternate" hreflang="en" href="${site}${en}"/></url>`)
   const at = (b: number, c: number, l: Lang) => `/biblia/${slug(b, l)}/${c}`
   return urls([
-    `<url><loc>${site}/</loc></url>`, ...pair('/es', '/en'), `<url><loc>${site}/comunidad</loc></url>`, ...['/evangelios', '/apocalipsis', '/posturas', ...PLACES.map((p) => `/posturas/${p.id}`), '/linea-de-tiempo', '/mapas', '/arbol', '/planes'].map((x) => `<url><loc>${site}${x}</loc></url>`), `<url><loc>${site}/acerca</loc></url>`,
+    `<url><loc>${site}/</loc></url>`, ...pair('/es', '/en'),
+    ...[...Object.keys(TITLE), ...Object.keys(TRIPS).map(tripPath), ...PLACES.map((p) => `/posturas/${p.id}`), ...CHAPTERS.map((_, i) => `/apocalipsis/${i + 1}`), ...EVENTS.map((e) => `/evangelios/${e.id}`)].flatMap((p) => pair(p, enPath(p))),
     ...BOOKS.flatMap((b) => Array.from({ length: b.ch }, (_, i) => pair(at(b.n, i + 1, 'es'), at(b.n, i + 1, 'en'))).flat()),
   ], ' xmlns:xhtml="http://www.w3.org/1999/xhtml"')
 }

@@ -87,7 +87,7 @@ Las pruebas crean usuarios y aportes en la base **local**. Para vaciarla: borra 
 - `public/geo`: mapas ya preparados. `scripts/places.tsv` tiene los nombres en español.
 - `scripts/people.txt`: quién es hijo de quién en el árbol, escrito a mano con sangrías. `node scripts/people.mjs --ver` lo convierte en `src/study/tree` y avisa si un padre y un hijo no se nombran juntos en el texto. `shared/people.ts` tiene las fichas.
 - `shared`: libros, citas y tipos que usan ambos lados.
-- `worker/pages.ts`, `scripts/prerender.mjs`: lo que leen los buscadores.
+- `worker/pages.ts`, `scripts/prerender.mjs`: lo que leen los buscadores. Los títulos están en `shared/seo.ts` y los de cada recorrido, en `shared/trips.ts`; la aplicación usa los mismos.
 - `shared/versions.ts`: catálogo de versiones, con su idioma y su licencia.
 - `src/lib/logo.tsx`: el logo, que toma el color del sitio donde se pone. El original está en `docs/logo`.
 - `android`: la aplicación.
@@ -121,7 +121,7 @@ Los mapas sí están en el repositorio (`public/geo`, unos 400 KB). Solo hay que
 - `ne_10m_land`, `ne_10m_minor_islands`, `ne_10m_lakes` y `ne_10m_rivers_lake_centerlines` (`.geojson`): de [Natural Earth](https://www.naturalearthdata.com).
 - `relief/<z>-<x>-<y>.png`: teselas `terrarium` de [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), nivel 6 (x 33-41, y 23-27) y nivel 8 (x 152-154, y 102-106).
 
-Para añadir una versión: una línea en `shared/versions.ts`, otra en `SRC` y `npm run data`. Antes, lee su página de licencia: que esté en eBible no significa que se pueda redistribuir. El plan gratuito de Cloudflare admite 20.000 archivos por publicación; ahora son unos 13.600.
+Para añadir una versión: una línea en `shared/versions.ts`, otra en `SRC` y `npm run data`. Antes, lee su página de licencia: que esté en eBible no significa que se pueda redistribuir. El plan gratuito de Cloudflare admite 20.000 archivos por publicación; ahora son unos 14.200.
 
 Todas las versiones usan la numeración más común, para que el mismo versículo coincida al compararlas.
 
@@ -147,7 +147,7 @@ Después crea `android/firma.properties` con `archivo=berea.jks`, `alias=berea` 
 
 ## Buscadores
 
-- Al compilar, `scripts/prerender.mjs` crea una página por capítulo e idioma (2.378), con su título, descripción, dirección oficial y texto. Son estáticas.
+- Al compilar, `scripts/prerender.mjs` crea una página por capítulo e idioma (2.378), con su título, descripción, dirección oficial y texto, y otra por herramienta, recorrido, relato de los Evangelios y capítulo de Apocalipsis (en inglés, con `/en` delante). Son estáticas.
 - `worker/pages.ts` sirve `/robots.txt` y `/sitemap.xml`, y pone título y descripción a cada aporte para que se vea bien al compartirlo.
 - Sin `SITE_URL` las páginas no llevan imagen para redes ni enlaces entre idiomas, que exigen la dirección completa.
 

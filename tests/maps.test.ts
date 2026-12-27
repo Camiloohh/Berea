@@ -3,6 +3,7 @@ import { expect, test } from 'vitest'
 import { book } from '../shared/books'
 import { JOURNEYS } from '../shared/journeys'
 import { unvid } from '../shared/refs'
+import { PAUL, tripAt, tripPath, TRIPS } from '../shared/trips'
 
 type Row = [string, string, string, number, number, number, number, number]
 const read = <T,>(f: string) => JSON.parse(readFileSync(`public/geo/${f}.json`, 'utf8')) as T
@@ -35,6 +36,14 @@ test('los recorridos pasan por lugares que existen y citan bien', () => {
       for (const [a, z] of s.refs) expect(z >= a && unvid(a).c <= book(unvid(a).b).ch, `${j.id}: ${a}`).toBe(true)
       for (const [x, y] of s.via) expect(x > 5.7 && x < 56 && y > 22 && y < 45, `${j.id}: ${x},${y}`).toBe(true)
     }
+  }
+})
+test('cada recorrido tiene su propia página, con título y presentación', () => {
+  expect(Object.keys(TRIPS).sort()).toEqual([PAUL.id, ...JOURNEYS.map((j) => j.id)].sort())
+  for (const [id, x] of Object.entries(TRIPS)) {
+    expect(x.slug).toMatch(/^[a-z]+(-[a-z]+)*$/)
+    expect(tripAt(tripPath(id).split('/')[2]!)).toBe(id)
+    for (const l of ['es', 'en'] as const) { expect(x.title[l].length, id).toBeLessThan(66); expect(x.intro[l].length, id).toBeLessThan(170) }
   }
 })
 test('casi todas las paradas se nombran en el pasaje que citan', () => {

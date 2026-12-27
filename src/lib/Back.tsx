@@ -14,7 +14,7 @@ function text(f: From) {
   if (!section(f.to.split('?')[0]!)) return t('back_to', { x: t('home') })
   if (!f.name) return t('back')
   // Los títulos (un recorrido, un aporte, un cuaderno…) van entre comillas; los nombres propios y las secciones, no
-  const title = /^\/(aporte|grupo|posturas|planes|evangelios|apocalipsis)\/|\/cuaderno\/|ruta=/.test(f.to)
+  const title = /^\/(aporte|grupo|posturas|planes|evangelios|apocalipsis|mapas)\/|\/cuaderno\//.test(f.to)
   return t('back_to', { x: title ? (prefs.lang === 'es' ? `«${f.name}»` : `“${f.name}”`) : f.name })
 }
 export function Back(p: { reading: boolean }) {

@@ -3,7 +3,7 @@ import { createEffect, createSignal, For, Show } from 'solid-js'
 import { BOOKS } from '../../shared/books'
 import { chapterCount, minutes, planName, PLANS, readings, type Own } from '../../shared/plans'
 import { Fold } from '../bible/Forms'
-import { head } from '../lib/head'
+import { head, headOf } from '../lib/head'
 import { shortDate, t, tn } from '../lib/i18n'
 import { active, dayStr, drop, mask, full, mine, plusDays, reschedule, start, type Active } from '../lib/plans'
 import { prefs } from '../lib/prefs'
@@ -91,6 +91,6 @@ function Index() {
   )
 }
 export default function Plans() {
-  createEffect(() => { const id = path().split('/')[2]; head(`${(id && active(id)?.name) || t('pl')} | Berea`, id ? undefined : '/planes') })
+  createEffect(() => { const id = path().split('/')[2]; if (id) head(`${active(id)?.name || t('pl')} | Berea`); else headOf('/planes', t('pl')) })
   return <Show when={path().split('/')[2]} keyed fallback={<Index />}>{(id) => <One id={id} />}</Show>
 }

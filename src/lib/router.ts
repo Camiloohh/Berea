@@ -1,5 +1,6 @@
 import { createSignal } from 'solid-js'
 import { fromSlug, slug, type Ref } from '../../shared/refs'
+import { called } from './head'
 import { prefs } from './prefs'
 
 /** De dónde se venía: `i` es su sitio en el historial y `v`, el versículo si era la Biblia. */
@@ -9,6 +10,9 @@ interface Left { y: number; open?: string[]; inner?: number; at?: number; sel?: 
 interface State extends Partial<Left> { i?: number; from?: From }
 
 const state = () => (history.state ?? {}) as State
+// «/en/mapas» es la dirección en inglés para los buscadores; dentro, el idioma es una preferencia (prefs.ts ya lo ha leído)
+const en = location.pathname.match(/^\/en(\/.+)/)
+if (en) history.replaceState(history.state, '', en[1] + location.search + location.hash)
 const [url, setUrl] = createSignal(new URL(location.href), { equals: false })
 export { url }
 export const path = () => url().pathname
@@ -24,7 +28,7 @@ export function section(p: string) {
 }
 /** Mapas y Árbol se retoman donde se dejaron al tocar su pestaña, igual que la Biblia. */
 const last = new Map<string, string>()
-const note = () => { if (/^\/(mapas|arbol)$/.test(location.pathname)) last.set(section(location.pathname), location.pathname + location.search) }
+const note = () => { if (/^\/(mapas|arbol)(\/|$)/.test(location.pathname)) last.set(section(location.pathname), location.pathname + location.search) }
 note()
 export const resume = (root: string) => (section(path()) !== section(root) && last.get(section(root))) || root
 
@@ -32,6 +36,7 @@ let where: () => { name: string; v?: number } & Partial<Left> = () => ({ name: '
 /** La Biblia cuenta aquí por dónde va; las demás páginas se nombran por su título. */
 export const setWhere = (f: typeof where) => { const old = where; where = f; return () => { where = old } }
 export const plainName = () => {
+  if (called) return called
   const [a] = document.title.replace(/ \| Berea$/, '').split(' · ')
   // El título de un cuaderno es un campo que se edita
   return a && a !== 'Berea' && section(location.pathname) ? a : document.querySelector('main h1')?.textContent || document.querySelector<HTMLInputElement>('main :is(input, textarea)')?.value || ''

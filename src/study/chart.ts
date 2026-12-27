@@ -3,7 +3,8 @@ import type { Box, Shape, Spot } from './geo'
 import { shade } from './relief'
 
 export interface Mark { x: number; y: number; n: number; spot: Spot }
-export interface Track { marks: Mark[]; legs: [number, number][][]; at: number }
+/** `plain`: varios recorridos a la vez, con puntos en lugar de números. */
+export interface Track { marks: Mark[]; legs: [number, number][][]; at: number; plain?: boolean }
 interface Opts { shape: Shape; spots: Spot[]; name: (s: Spot) => string; pick: (s: Spot | null, stop?: number) => void; still: () => boolean }
 
 const TAU = Math.PI * 2, clamp = (x: number, a: number, z: number) => Math.min(z, Math.max(a, x))
@@ -144,7 +145,7 @@ export function chart(cv: HTMLCanvasElement, o: Opts) {
     t.marks.forEach((m, i) => {
       if (m.spot === cur?.spot || t.marks.findIndex((x) => x.spot === m.spot) !== i) return
       const x = sx(m.x), y = sy(m.y)
-      if (kept.some((o) => Math.hypot(sx(o.x) - x, sy(o.y) - y) < (o === cur ? 24 : 21))) tiny(x, y); else kept.push(m)
+      if (t.plain || kept.some((o) => Math.hypot(sx(o.x) - x, sy(o.y) - y) < (o === cur ? 24 : 21))) tiny(x, y); else kept.push(m)
     })
     for (const m of kept) if (m !== cur) badge(m, false)
     if (cur) badge(cur, true)

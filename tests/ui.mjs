@@ -285,7 +285,7 @@ const parts = [
   }],
   ['elegir pasaje y leer en celular', async () => {
     const p = await page({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }, none); await p.at('/biblia/juan/3'); await p.tap('.pill >> nth=0'); await p.tap('.pick >> text=Romanos'); await p.tap('.pick-c >> text="8"'); await p.waitForURL('**/romanos/8'); await p.waitForSelector('.half .v, .scr .v'); await p.tap('text=Capítulo siguiente'); await p.waitForURL('**/romanos/9')
-    for (const path of ['/', '/biblia/juan/3', '/comunidad', '/comunidad/nuevo', '/mi-estudio', '/evangelios', '/evangelios/98', '/planes', '/grupos', '/mapas', '/mapas?ruta=pablo-3', '/mapas?lugar=jerusalem', '/arbol', '/arbol?persona=jesus', '/arbol?persona=jacob', '/acerca']) { await p.goto(U + path); await p.waitForTimeout(350); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'desborda a lo ancho: ' + path) } return p
+    for (const path of ['/', '/biblia/juan/3', '/comunidad', '/comunidad/nuevo', '/mi-estudio', '/evangelios', '/evangelios/98', '/planes', '/grupos', '/mapas', '/mapas/viajes-de-pablo', '/mapas/tercer-viaje-de-pablo', '/mapas?lugar=jerusalem', '/arbol', '/arbol?persona=jesus', '/arbol?persona=jacob', '/acerca']) { await p.goto(U + path); await p.waitForTimeout(350); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'desborda a lo ancho: ' + path) } return p
   }],
   ['celular: la barra del versículo se quita y no vuelve sola', async () => {
     const p = await page({ viewport: { width: 360, height: 664 }, isMobile: true, hasTouch: true }, none), bars = () => p.locator('.bar').count()
@@ -317,7 +317,7 @@ const parts = [
     const p = await page({ serviceWorkers: 'allow' }, none); await p.at('/biblia/juan/1'); await p.evaluate(() => navigator.serviceWorker.ready); await p.reload(); await p.waitForSelector('.half .v')
     await p.click('.pill.thin'); await p.click('.dlg >> text=Usar sin internet'); await p.click('[aria-label="Descargar: Reina-Valera 1909"]'); await p.waitForSelector('[aria-label="Borrar: Reina-Valera 1909"], [aria-label="Eliminar: Reina-Valera 1909"]', { timeout: 45000 })
     await p.context().setOffline(true)
-    for (const [path, sel] of [['/biblia/job/3', '.half .v[data-c="3"]'], ['/biblia/apocalipsis/22', '.half .v'], ['/planes', '.pl-g .card'], ['/mapas?ruta=exodo', '.mp canvas'], ['/arbol?persona=moses', '.tr-i >> text=Séfora'], ['/linea-de-tiempo', '.tl-b']]) { await p.goto(U + path); await p.waitForSelector(sel, { timeout: 8000 }) }
+    for (const [path, sel] of [['/biblia/job/3', '.half .v[data-c="3"]'], ['/biblia/apocalipsis/22', '.half .v'], ['/planes', '.pl-g .card'], ['/mapas/exodo', '.mp canvas'], ['/arbol?persona=moses', '.tr-i >> text=Séfora'], ['/linea-de-tiempo', '.tl-b']]) { await p.goto(U + path); await p.waitForSelector(sel, { timeout: 8000 }) }
     await p.keyboard.press('/'); await p.goto(U + '/biblia/juan/3'); await p.waitForSelector('.half .v'); await p.keyboard.press('/'); await p.fill('.find input', 'de tal manera amó'); await p.waitForSelector('.hits >> text=Juan 3:16', { timeout: 8000 }); await p.context().setOffline(false); return p
   }],
   ['planes: empezar, leer desde el inicio, marcar en la Biblia, atrasarse y ponerse al día', async () => {
@@ -337,12 +337,29 @@ const parts = [
     const r = await page({}, none); await r.at(new URL(p.url()).pathname); await r.waitForTimeout(500); assert.equal(await r.locator('text=para el viernes').count(), 0); await r.context().close()
     assert.deepEqual(q.errors, []); await q.context().close(); await p.click('[role=radio] >> text=Miembros'); await p.click('text=Eliminar grupo'); await p.click('dialog .btn.danger'); await p.waitForURL('**/grupos'); return p
   }],
+  ['mapas: los cuatro viajes de Pablo juntos, cada uno con su dirección, y las direcciones de antes', async () => {
+    const p = await page({}, none), at = () => p.evaluate(() => decodeURIComponent(location.pathname + location.search)), back = async () => (await p.textContent('.backto button >> nth=0')).trim()
+    await p.at('/mapas'); await p.click('.mp-l >> text="Viajes de Pablo"'); await p.waitForURL('**/mapas/viajes-de-pablo'); await p.waitForSelector('.mp-i >> text=Hechos 13-14'); assert.equal(await p.locator('.mp-n').count(), 0); assert.equal(await p.locator('.mp-i .mp-l a').count(), 4)
+    await p.click('.mp-l >> text=El viaje de Pablo a Roma'); await p.waitForURL('**/mapas/viaje-de-pablo-a-roma'); await p.click('.mp-o button >> text=Malta'); await p.waitForURL('**parada=9'); await p.click('.mp-o .on a.ref >> nth=0'); await p.waitForSelector('.tip .btn, .half .v'); if (await p.locator('.tip .btn').count()) await p.click('.tip .btn'); await p.waitForSelector('.half .v'); assert.equal(await back(), 'Volver a «El viaje de Pablo a Roma»')
+    await p.click('.backto button >> nth=0'); await p.waitForSelector('.mp-o .on >> text=Malta'); assert.equal(await at(), '/mapas/viaje-de-pablo-a-roma?parada=9'); await p.click('.mp-i .chips >> text=Los cuatro juntos'); await p.waitForURL('**/viajes-de-pablo')
+    await p.goto(U + '/mapas?ruta=pablo-1&parada=4'); await p.waitForSelector('.mp-o .on >> text=Pafos'); assert.equal(await at(), '/mapas/primer-viaje-de-pablo?parada=4'); await p.goto(U + '/mapas/no-existe'); await p.waitForSelector('.mp-l'); assert.equal(await at(), '/mapas'); return p
+  }],
+  ['buscadores: cada página conserva su idioma, título y dirección al abrirse la aplicación', async () => {
+    // Google abre las páginas con un navegador en inglés y sin nada guardado
+    let p; for (const [path, h1, words] of [['/mapas', 'Mapa de la Biblia', /^Mapa de la Biblia: /], ['/mapas/viajes-de-pablo', 'Viajes de Pablo', /^Viajes de Pablo: mapa/], ['/en/mapas/viajes-de-pablo', 'Paul’s journeys', /^Paul’s missionary journeys/], ['/arbol', 'Árbol de la Vida', /^Árbol genealógico de la Biblia/], ['/evangelios/98', '', /Evangelios en paralelo/], ['/en/apocalipsis/13', '', /^Revelation 13/], ['/comunidad', '', /^Comunidad bíblica/]]) {
+      await p?.context().close(); p = await page({ locale: 'en-US' }); const raw = await (await fetch(U + path)).text(); await p.goto(U + path); await p.waitForSelector('main h1')
+      if (h1) { await p.waitForSelector(`main h1 >> text=${h1}`); assert.equal(await p.locator('main h1').count(), 1, path) }
+      const title = raw.match(/<title>(.*?)<\/title>/)[1]; assert.match(title, words); await p.waitForFunction((t) => document.title === t, title, { timeout: 5000 }).catch(async () => assert.equal(await p.title(), title))
+      assert.equal(await p.evaluate(() => new URL(document.querySelector('link[rel=canonical]').href).pathname), path); assert.equal(await p.locator('meta[name=robots]').count(), 0); assert.ok(raw.includes('google-site-verification')); assert.deepEqual(p.errors, [])
+    }
+    return p
+  }],
   ['mapas: buscar un lugar, tocarlo, ver sus versículos y seguir un recorrido', async () => {
     const p = await page({}, none); await p.at('/mapas'); await p.waitForSelector('.mp canvas'); await p.waitForTimeout(700)
     const inks = () => p.evaluate(() => { const c = document.querySelector('.mp canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, s = new Set(); for (let i = 0; i < d.length; i += 4 * 97) s.add((d[i] >> 3) * 1024 + (d[i + 1] >> 3) * 32 + (d[i + 2] >> 3)); return s.size }); assert.ok(await inks() > 25, 'el mapa se dibuja con relieve')
-    await p.fill('.mp input', 'belen'); await p.click('.mp-l a >> nth=0'); await p.waitForURL('**/mapas?lugar=bethlehem-1'); await p.waitForSelector('.mp-i h2 >> text=Belén'); await p.click('.mp-b summary >> text=Miqueas'); await p.waitForSelector('.mp-b a.ref >> text=Miqueas 5:2')
+    await p.fill('.mp input', 'belen'); await p.click('.mp-l a >> nth=0'); await p.waitForURL('**/mapas?lugar=bethlehem-1'); await p.waitForSelector('.mp-i h1 >> text=Belén'); await p.click('.mp-b summary >> text=Miqueas'); await p.waitForSelector('.mp-b a.ref >> text=Miqueas 5:2')
     const box = await p.locator('.mp canvas').boundingBox(), mid = [box.x + box.width / 2, box.y + box.height / 2]; await p.mouse.click(box.x + 40, box.y + box.height / 2); await p.waitForURL((u) => !u.search); await p.waitForTimeout(400); await p.mouse.click(...mid); await p.waitForURL('**/mapas?lugar=bethlehem-1')
-    await p.goto(U + '/mapas'); await p.click('.mp-l >> text=Primer viaje de Pablo'); await p.waitForURL('**ruta=pablo-1'); await p.click('[aria-label="Parada siguiente"]'); await p.waitForURL('**parada=2'); assert.equal((await p.textContent('.mp-o .on b')).trim(), 'Seleucia'); await p.click('.mp-o button >> text=Pafos'); await p.waitForURL('**parada=4')
+    await p.goto(U + '/mapas'); await p.click('.mp-l >> text=Primer viaje de Pablo'); await p.waitForURL('**/mapas/primer-viaje-de-pablo'); await p.click('[aria-label="Parada siguiente"]'); await p.waitForURL('**parada=2'); assert.equal((await p.textContent('.mp-o .on b')).trim(), 'Seleucia'); await p.click('.mp-o button >> text=Pafos'); await p.waitForURL('**parada=4')
     await p.focus('.mp canvas'); for (const k of ['+', 'ArrowLeft', '-']) await p.keyboard.press(k); await p.click('[aria-label="Agrandar el mapa"]'); await p.waitForTimeout(200); assert.ok((await p.locator('.mp canvas').boundingBox()).width > 1300)
     await p.at('/biblia/hechos/13/13'); await p.click('.bar >> text=Estudiar'); await p.click('.tabs >> text=Referencias'); await p.click('.study .chips a >> text=Perge'); await p.waitForURL('**/mapas?lugar=perga'); return p
   }],

@@ -4,7 +4,7 @@ import { FACTS, inPeriod, LANES, PERIODS, pos, PROPHECIES, rows, type Fact, type
 import { passageAt } from '../../shared/places'
 import { norm } from '../../shared/refs'
 import { VerseText } from '../bible/Tip'
-import { head } from '../lib/head'
+import { headOf } from '../lib/head'
 import { t, type Key } from '../lib/i18n'
 import { prefs } from '../lib/prefs'
 import { Cited } from '../lib/rich'
@@ -76,7 +76,7 @@ function Prophecies() {
   )
 }
 export default function Timeline() {
-  createEffect(() => head(`${t('tl')} | Berea`, '/linea-de-tiempo'))
+  createEffect(() => headOf('/linea-de-tiempo', t('tl')))
   const q = (k: string) => url().searchParams.get(k)
   const tab = () => (q('t') === 'profecias' ? 'pr' : 'tl')
   // La ficha abierta va en la dirección: así se puede compartir, y sigue abierta al volver de la Biblia

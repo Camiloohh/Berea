@@ -4,7 +4,7 @@ import { findRefs, label } from '../../shared/refs'
 import { DEBATES, PASSAGES, SCHOOLS, SOURCES, type Passage, type School, type Source, type SourceId } from '../../shared/views'
 import { Fold } from '../bible/Forms'
 import { VerseText } from '../bible/Tip'
-import { head } from '../lib/head'
+import { head, headOf } from '../lib/head'
 import { t } from '../lib/i18n'
 import { prefs } from '../lib/prefs'
 import { Cited, RefLink } from '../lib/rich'
@@ -24,7 +24,7 @@ function Work(p: { id: SourceId; at?: string }) {
 }
 const Order = (p: { s: School }) => <ol class="vw-o"><For each={p.s.order}>{(x) => <li>{x[prefs.lang]}</li>}</For></ol>
 function Index() {
-  createEffect(() => head(`${t('vw')} | Berea`, '/posturas'))
+  createEffect(() => headOf('/posturas', t('vw')))
   return (
     <main class="page">
       <header><h1>{t('vw')}</h1><p class="dim">{t('vw_sub')}</p></header>
@@ -36,7 +36,7 @@ function Index() {
 }
 function One(p: { x: Passage }) {
   const i = PASSAGES.indexOf(p.x), q = () => p.x.q[prefs.lang], at = () => refLabel(p.x.a, p.x.z)
-  createEffect(() => head(`${q()} ${at()} · ${t('vw')} | Berea`, `/posturas/${p.x.id}`))
+  createEffect(() => head(`${q()} ${at()} | Berea`, `/posturas/${p.x.id}`))
   const near = (n: number) => PASSAGES[i + n]
   return (
     <main class="page wide">

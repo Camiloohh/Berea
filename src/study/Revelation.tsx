@@ -2,7 +2,7 @@
 import { createEffect, createMemo, For, Show } from 'solid-js'
 import { ALLUSIONS, CHAPTERS, REV, type Allusion } from '../../shared/revelation'
 import { bookName, unvid } from '../../shared/refs'
-import { head } from '../lib/head'
+import { head, headOf } from '../lib/head'
 import { t, tn, type Key } from '../lib/i18n'
 import { prefs } from '../lib/prefs'
 import { go, path, url } from '../lib/router'
@@ -14,7 +14,7 @@ const DEGREE: Record<number, Key> = { 0: 'rev_echo', 2: 'rev_same' }
 const books = (() => { const n = new Map<number, Set<number>>(); for (const x of ALLUSIONS) for (const o of x.ot) { const b = unvid(o.a).b; n.set(b, (n.get(b) ?? new Set()).add(x.id)) } return [...n].map(([b, s]) => [b, s.size] as const).sort((a, z) => z[1] - a[1] || a[0] - z[0]) })()
 
 function Index() {
-  createEffect(() => head(`${t('rev')} | Berea`, '/apocalipsis'))
+  createEffect(() => headOf('/apocalipsis', t('rev')))
   const only = () => +(url().searchParams.get('libro') ?? 0)
   const pick = (b: number) => go(b ? `/apocalipsis?libro=${b}` : '/apocalipsis', true)
   const rows = createMemo(() => ALLUSIONS.filter((x) => x.ot.some((o) => unvid(o.a).b === only())))
